@@ -27,7 +27,7 @@ ${i?'Expression: "'+i+`"
         and engineering stack gets its own dedicated <strong><code>&lt;project&gt;.raggiesoft.dev</code></strong> portal—starting with
         <strong><a href="https://raggiescript.raggiesoft.dev"><code>raggiescript.raggiesoft.dev</code></a></strong> and
         <strong><a href="https://finsharp.raggiesoft.dev"><code>finsharp.raggiesoft.dev</code></a></strong> (both dogfooded &amp;
-        compiled by <strong>RaggieSoft Help Studio v0.7.0</strong>!).
+        compiled by <strong>RaggieSoft Help Studio v0.7.1</strong>!).
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://raggiescript.raggiesoft.dev">RaggieScript Docs (raggiescript.raggiesoft.dev) &rarr;</a>
@@ -39,7 +39,7 @@ ${i?'Expression: "'+i+`"
     </section>
 
     <section aria-labelledby="subdomains-heading" style="margin-bottom: 2rem;">
-      <span class="eyebrow">Dogfooded Standalone RaggieSoft Reference Portals • Compiled by Help Studio v0.7.0 (rshbuild.exe)</span>
+      <span class="eyebrow">Dogfooded Standalone RaggieSoft Reference Portals • Compiled by Help Studio v0.7.1 (rshbuild.exe)</span>
       <h2 id="subdomains-heading" style="margin-top: 0.25rem;">Live <code>*.raggiesoft.dev</code> Language &amp; API Portals</h2>
       <div class="lab-grid-2x2">
         <article class="card" style="border: 2px solid var(--primary);">
@@ -97,7 +97,7 @@ ${i?'Expression: "'+i+`"
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Flagship • Static /MT Win32 C++20 • x64 &amp; ARM64</span>
-            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v0.9.2 Shipping • Archive v0.5.0&ndash;v0.9.2)</h3>
+            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v0.9.3 Shipping • Archive v0.5.0&ndash;v0.9.3)</h3>
             <p>
               Zero-dependency Windows packaging &amp; servicing suite: <strong>Interactive Dialog Sampler (<code>DialogSampler.exe</code>)</strong>,
               <strong>All 11 Wizard Styles Across Every Project Type</strong>, <strong>Host-Aware Add-On Installers</strong>
@@ -108,7 +108,7 @@ ${i?'Expression: "'+i+`"
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.9.2) &rarr;</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.9.3) &rarr;</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/download/previous-versions">Previous Versions</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Installer Hub</a>
             <a class="btn btn-outline" href="https://github.com/raggiesoft/installer-studio">GitHub</a>
@@ -156,11 +156,11 @@ ${i?'Expression: "'+i+`"
             <span class="eyebrow">8-Tool Suite • Community, Essentials, Developer &amp; Architect</span>
             <h3>RaggieSoft Studio Showcase, Compliance, Help &amp; Training</h3>
             <p>
-              Alongside Installer Studio: <strong>Showcase Studio v0.5.1</strong> (static <code>/MT</code> C++20 1990s <code>.BMP</code>,
-              <code>FluentMica</code> &amp; <code>_support\\</code> canvas installers sharing DRY <code>RaggieSoftVisualCanvas.hpp</code>),
+              Alongside Installer Studio: <strong>Showcase Studio v0.5.2</strong> (static <code>/MT</code> C++20 1990s <code>.BMP</code>,
+              Windows 11 Fluent Mica &amp; <code>_support\\</code> canvas installers sharing DRY <code>RaggieSoftVisualCanvas.hpp</code>),
               <strong>Accessibility Studio v1.0.1</strong> (.NET 11 + Monaco + SARIF CLI),
-              <strong>Help Studio v0.7.0</strong> (static <code>/MT</code> C++20 9-view IDE, <code>use help;</code> <code>RaggieScript</code>, federated search, <code>.CHM</code> &amp; WinHelp <code>.HLP</code>/<code>.CNT</code> decompilers &amp; <code>&lt;5ms</code> <code>F1</code> IPC),
-              <strong>Training Studio v0.7.0</strong> (<code>&lt;50 KB</code> proxy-proof SCORM 1.2/2004, xAPI &amp; cmi5 + <code>.pptx</code> importer), <strong>Document Studio</strong>,
+              <strong>Help Studio v0.7.1</strong> (static <code>/MT</code> C++20 9-view IDE, <code>use help;</code> <code>RaggieScript</code>, federated search, <code>.CHM</code> &amp; WinHelp <code>.HLP</code>/<code>.CNT</code> decompilers &amp; <code>&lt;5ms</code> <code>F1</code> IPC),
+              <strong>Training Studio v0.7.1</strong> (<code>&lt;50 KB</code> proxy-proof SCORM 1.2/2004, xAPI &amp; cmi5 + <code>.pptx</code> importer), <strong>Document Studio</strong>,
               <strong>Localization Studio</strong>, and <strong>Launcher Studio</strong>.
             </p>
           </div>
@@ -719,15 +719,15 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
 
       <article class="card">
         <div>
-          <span class="eyebrow">Win32 UX &amp; Suite Architecture • Shipped in v0.9.2</span>
-          <h3>Interactive Dialog Sampler (DialogSampler.exe), All-11-Style Verified Add-Ons &amp; Multi-Step Suites</h3>
+          <span class="eyebrow">Win32 UX &amp; Suite Architecture • Shipped in v0.9.3</span>
+          <h3>Interactive Dialog Sampler (DialogSampler.exe), Friendly Studio UX &amp; Verified Add-Ons</h3>
           <p>
             Matching any parent application's wizard chrome across <code>addon</code> (strict read-only location verification),
-            <code>sfx</code>, <code>suite</code>, and <code>raggiescript-msi</code>—paired with <code>DialogSampler.exe</code> for
-            zero-mutation click-testing of all 11 styles &times; 7 personas, Maintenance Mode, and 100% Cancel LIFO rollback.
+            <code>sfx</code>, <code>suite</code>, and <code>raggiescript-msi</code>—paired with <code>DialogSampler.exe</code> and
+            suite-wide human-friendly Studio property controls, Maintenance Mode, and 100% Cancel LIFO rollback.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Studio Suite v0.9.2</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Studio Suite v0.9.3</a>
       </article>
 
       <article class="card">
@@ -853,7 +853,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
           <a href="https://raggiesoftstudio.com/editions">Studio Editions</a>
           <a href="https://raggiesoftstudio.com/raggiescript">RaggieScript Playground</a>
           <a href="https://raggiesoftstudio.com/download">Studio Download Center</a>
-          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.9.2)</a>
+          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.9.3)</a>
           <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio (v1.0.1)</a>
           <a href="https://raggiesoft.com">RaggieSoft Consumer Hub</a>
           <a href="https://michaelpragsdale.com">Michael P. Ragsdale Portfolio</a>
