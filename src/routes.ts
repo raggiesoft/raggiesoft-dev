@@ -280,12 +280,12 @@ function renderLabsBody(): string {
       <div class="btn-row">
         <a class="btn btn-primary" href="/labs/finsharp">Enter Fin# (Financial Sharp) Lab &rarr;</a>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/raggiescript">RaggieScript (.rssc) Playground &rarr;</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/screenshots#v060-lab-previews">v0.6.0 Win32 Lab Previews &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/screenshots#v060-lab-previews">v0.9.3 Win32 Captures &amp; Stages &rarr;</a>
       </div>
     </section>
 
     <section aria-labelledby="active-labs-heading">
-      <h2 id="active-labs-heading">Active Incubator Tracks</h2>
+      <h2 id="active-labs-heading">Active Incubator &amp; Graduated Compiler Tracks</h2>
       <div class="lab-grid-2x2">
         <article class="card" style="border: 2px solid var(--primary);">
           <div>
@@ -307,24 +307,25 @@ function renderLabsBody(): string {
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 02 • Built &amp; Verified in C++20 (x64 &amp; ARM64)</span>
-            <h3>RaggieScript (<code>.rssc</code>), Deferred UAC, MSI SQL &amp; <code>msiprism.exe</code></h3>
+            <span class="status-pill">Lab Track 02 • Shipped in RaggieScript v1.3 (C++20, .NET &amp; ES2022)</span>
+            <h3>RaggieScript (<code>.rssc</code>), <code>RsscMsiCa.dll</code> &amp; <code>msiprism.exe</code></h3>
             <p>
-              Static <code>/MT</code> C++20 compiler &amp; 16-namespace Win32 VM enforcing <code>RSW701</code> wizard phase
-              isolation (powering zero-upfront-prompt <code>Uac.Deferred</code> commit elevation), direct relational
-              <code>msi.*</code> SQL table surgery, 64-bit <code>ffi.call</code>, Windows Restart Manager, standalone read/write
-              <strong>RaggieSoft MSI Prism</strong>, and official VS Code <code>.vsix</code> + multi-editor syntax highlighting.
+              Static <code>/MT</code> C++20 compiler &amp; 31-namespace VM enforcing <code>RSW701</code>&ndash;<code>RSW715</code>
+              phase &amp; capability isolation (powering zero-upfront-prompt <code>Uac.Deferred</code> elevation, hybrid
+              <strong>RaggieScript MSI</strong> <code>RsscMsiCa.dll</code> Custom Actions, <code>StoreScript</code>, &amp;
+              <code>Story Crossroads</code>), direct relational <code>msi.*</code> SQL surgery, standalone read/write
+              <strong>RaggieSoft MSI Prism v0.9.3</strong>, and two-way <code>.NET</code> Host SDK.
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/raggiescript">Try 6-Profile Playground &amp; Stdlib &rarr;</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/EDITIONS_AND_RAGGIESCRIPT.md">Spec (.md)</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/raggiescript">Try 7-Profile Playground &amp; Stdlib &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiescript.raggiesoft.dev">Full Reference Portal</a>
           </div>
         </article>
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 03 • Shipped in Showcase Studio v0.5.0 (x64 &amp; ARM64)</span>
+            <span class="status-pill">Lab Track 03 • Shipped in Showcase Studio v0.5.2 (x64 &amp; ARM64)</span>
             <h3>Bespoke Full-Canvas Self-Extracting Installers (<code>_support\\</code>)</h3>
             <p>
               Static <code>/MT</code> C++20 runtime (<code>ShowcaseStub.exe</code>) &amp; compiler (<code>rssbuild.exe</code>)
@@ -340,18 +341,17 @@ function renderLabsBody(): string {
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio v0.7.0&ndash;v0.9.1</span>
-            <h3>Multi-Step Workload Suites (<code>embedded | side-by-side | web</code>), Maintenance Mode, Add-Ons &amp; <code>RsPatch.exe</code></h3>
+            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio v0.7.0&ndash;v0.9.3</span>
+            <h3>Multi-Step Workload Suites, Read-Only Verified Add-Ons, <code>DialogSampler.exe</code> &amp; <code>RsPatch.exe</code></h3>
             <p>
-              Combines <code>v0.9.1</code>'s <strong>Multi-Step Suite Wizard &amp; Maintenance Hub</strong> (<code>PackageKind = suite</code>
-              with Express/Typical/Compact/Complete/Custom Setup Types, DVD-scale <code>packages\\</code> staging, live HTTPS Workload
-              streaming, <code>--suite-uninstall</code>, &amp; 100% Cancel LIFO session rollback) and <strong>Host-Aware Add-On
-              Installers</strong> (<code>PackageKind = addon</code> + <code>[HostApp]</code>) with <code>v0.8.0</code>'s
-              <code>RsPatch.exe</code> <code>msdelta.dll</code> deltas and DRY <code>RsUpdate.exe</code>!
+              Combines <code>v0.9.3</code>'s <strong>Interactive Dialog Sampler</strong> (all 11 Wizard Styles &times; 7 personas with
+              friendly Studio labels), <strong>Multi-Step Suite Wizard &amp; Maintenance Hub</strong> (<code>embedded | side-by-side | web</code>
+              + 100% Cancel LIFO session rollback), and <strong>Host-Aware Read-Only Verified Add-On Installers</strong>
+              (<code>PackageKind = addon</code>) with <code>RsPatch.exe</code> <code>msdelta.dll</code> deltas and DRY <code>RsUpdate.exe</code>!
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.9.1) &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.9.3) &rarr;</a>
           </div>
         </article>
       </div>
@@ -599,14 +599,14 @@ function renderReposBody(): string {
           <tr>
             <th scope="row">RaggieSoft Training, Help, Document, Localization, Launcher &amp; Showcase Studio</th>
             <td>Win32 C++20 &amp; .NET 11</td>
-            <td>Bandwidth-proof <code>&lt;50 KB</code> SCORM 1.2/2004 (<code>rstbuild</code>), legacy <code>.CHM</code>/<code>F1</code> migration, Tagged <code>PDF/UA-1</code>, multilingual <code>.vtt</code> gates, &amp; <code>_support\\</code> canvas installers.</td>
+            <td>Bandwidth-proof <code>&lt;50 KB</code> SCORM 1.2/2004/xAPI/cmi5 + <code>.pptx</code> import (<code>rstbuild v0.7.1</code>), <code>.CHM</code>/<code>.HLP</code> rescue &amp; 3-column Reference Portals (<code>Help Studio v0.7.1</code>), Tagged <code>PDF/UA-1</code>, multilingual <code>.vtt</code> gates, &amp; <code>_support\\</code> canvas installers (<code>Showcase v0.5.2</code>).</td>
             <td><a href="https://raggiesoftstudio.com">8-Tool Suite</a> &bull; <a href="https://raggiesoftstudio.com/editions">Editions</a></td>
           </tr>
           <tr>
             <th scope="row">RaggieSoft Labs: <code>Fin#</code> &amp; <code>RaggieScript</code></th>
             <td>C# / .NET 11 &amp; Win32 C++20 VM</td>
-            <td>Experimental linear-type double-entry financial compiler (<code>finsc</code>) + unified <code>RSWBC1</code> Studio scripting VM (<code>.rssc</code>).</td>
-            <td><a href="/labs/finsharp">Fin# Lab</a> &bull; <a href="https://raggiesoftstudio.com/raggiescript">RaggieScript</a></td>
+            <td>Experimental linear-type double-entry financial compiler (<code>finsc</code>) + unified 31-namespace <code>RSWBC2</code> Studio scripting VM (<code>.rssc</code>).</td>
+            <td><a href="/labs/finsharp">Fin# Lab</a> &bull; <a href="https://raggiescript.raggiesoft.dev">RaggieScript Docs</a></td>
           </tr>
           <tr>
             <th scope="row"><code>raggiesoft/stardust-engine-cms</code></th>
@@ -689,7 +689,7 @@ function renderAiSkillsBody(): string {
                 <a href="https://raggiesoftstudio.com/installer-studio/SKILL.md">SKILL.md</a> &bull;
                 <a href="https://raggiesoftstudio.com/installer-studio/EDITIONS_AND_RAGGIESCRIPT.md">Editions &amp; RaggieScript</a>
               </td>
-              <td>Author, JSON-lint (<code>instbuild --validate --diagnostics=json</code>), and compile <code>x64</code>/<code>ARM64</code> <code>.msi</code>, <code>.msm</code>, <code>.msp</code>, <code>sfx</code>, <code>[HostApp]</code> Add-On Installers, &amp; <code>embedded | side-by-side | web</code> Workload Suites.</td>
+              <td>Author, JSON-lint (<code>instbuild --validate --diagnostics=json</code>), and compile <code>x64</code>/<code>ARM64</code> <code>.msi</code>, <code>.msm</code>, <code>.msp</code>, <code>sfx</code>, <code>Engine = raggiescript-msi</code> (<code>RsscMsiCa.dll</code>), read-only verified <code>[HostApp]</code> Add-On Installers, &amp; 11-style <code>embedded | side-by-side | web</code> Workload Suites.</td>
             </tr>
             <tr>
               <th scope="row">Help Studio (<code>.rshp</code> + <code>.CHM</code> / <code>.HLP</code> Rescue)</th>
@@ -697,7 +697,7 @@ function renderAiSkillsBody(): string {
                 <a href="https://raggiesoftstudio.com/help-studio/llms-full.txt">llms-full.txt</a> &bull;
                 <a href="https://raggiesoftstudio.com/help-studio/SKILL.md">SKILL.md</a>
               </td>
-              <td>Decompile raw <code>.chm</code> (<code>ITSF/LZX</code>) and WinHelp <code>.hlp</code>/<code>.cnt</code> archives, scrub Word <code>MsoNormal</code> HTML, and compile C++20 <code>F1</code> viewers, SDKs, web portals, &amp; VPAT 2.5.</td>
+              <td>Decompile raw <code>.chm</code> (<code>ITSF/LZX</code>) and WinHelp <code>.hlp</code>/<code>.cnt</code> archives, scrub Word <code>MsoNormal</code> HTML, and compile C++20 <code>F1</code> viewers, SDKs, 3-column RaggieSoft Reference Portals, &amp; VPAT 2.5.</td>
             </tr>
             <tr>
               <th scope="row">Showcase Studio (<code>.rssp</code> + <code>_support\\</code> Canvas Installers)</th>
@@ -708,12 +708,12 @@ function renderAiSkillsBody(): string {
               <td>Author, validate WCAG 2.2 AA (<code>RSS010</code>&ndash;<code>RSS095</code>), and compile zero-dependency static <code>/MT</code> C++20 1990s <code>.BMP</code>, <code>FluentMica</code>, Kiosk, &amp; Bespoke <code>_support\\</code> installers.</td>
             </tr>
             <tr>
-              <th scope="row">Training Studio (<code>.rstp</code> SCORM 1.2 &amp; 2004)</th>
+              <th scope="row">Training Studio (<code>.rstp</code> SCORM 1.2, 2004, xAPI &amp; cmi5)</th>
               <td>
                 <a href="https://raggiesoftstudio.com/training-studio/llms-full.txt">llms-full.txt</a> &bull;
                 <a href="https://raggiesoftstudio.com/training-studio/SKILL.md">SKILL.md</a>
               </td>
-              <td>Compile bandwidth-resilient <code>&lt;50 KB</code> WCAG 2.2 AA SCORM packages and audit legacy third-party SCORM <code>.zip</code> archives.</td>
+              <td>Import PowerPoint <code>.pptx</code> decks, compile bandwidth-resilient <code>&lt;50 KB</code> WCAG 2.2 AA SCORM 1.2/2004/xAPI/cmi5 packages, and audit legacy SCORM <code>.zip</code> archives.</td>
             </tr>
             <tr>
               <th scope="row">RaggieScript v1.3 Language &amp; Multi-Target SDK (<code>.rssc</code>)</th>

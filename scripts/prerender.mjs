@@ -183,7 +183,7 @@ async function main() {
     fs.copyFileSync(rsscSpecSrc, path.join(rsscOutDir, 'llms-raggiescript.txt'));
   }
 
-  // 4B. Stage Help Studio v0.6.0 standalone `*.raggiesoft.dev` portals into `build/{raggiescript,finsharp}`!
+  // 4B. Stage Help Studio v0.7.1 standalone `*.raggiesoft.dev` portals into `build/{raggiescript,finsharp}`!
   const rsscWebSrc = path.join(desktopAppsDir, 'raggiescript', 'help', 'out', 'web');
   const rsscSubOut = path.join(buildSubdomainsDir, 'raggiescript');
   if (syncCleanDirectory(rsscWebSrc, rsscSubOut)) {
@@ -223,7 +223,9 @@ async function main() {
     '- [5. RaggieSoft Training Studio (v0.7.1)](https://raggiesoftstudio.com/training-studio): `<50 KB` proxy-proof WCAG 2.2 AA SCORM 1.2, 2004, xAPI & cmi5 compiler (`rstbuild`).',
     '- [6. RaggieSoft Document Studio](https://raggiesoftstudio.com/document-studio): Deterministic ISO 14289-1 Tagged `PDF/UA-1` & Section 508 form compiler.',
     '- [7. RaggieSoft Localization Studio](https://raggiesoftstudio.com/localization-studio): Multilingual `.RESX`, `XLIFF 2.1`, `.rsip`, `.rstp` & `<=22 CPS` WebVTT compliance IDE.',
-    '- [8. RaggieSoft Accessibility Studio (v1.0.0)](https://raggiesoftstudio.com/accessibility-studio): `.NET 11` + Monaco WCAG 2.2 AA refactoring IDE & SARIF 2.1.0 CLI (`a11y.raggiesoft.com` 301s here).',
+    '- [8. RaggieSoft Accessibility Studio (v1.0.1)](https://raggiesoftstudio.com/accessibility-studio): `.NET 11` + Monaco WCAG 2.2 AA refactoring IDE & SARIF 2.1.0 CLI (`a11y.raggiesoft.com` 301s here).',
+    '- [9. RaggieSoft Publishing Studio (v1.0.0 — 100% Free MIT)](https://raggiesoftstudio.com/publishing-studio): Static `/MT` Win32 C++20 creator IDE & CLI (`rspub.exe`) for RaggieSoft Book Reader with `.epub`/`.docx`/Markdown import, Story Crossroads branch graph, and BYO-Authenticode (`RSP040`) Add-On packaging.',
+    '- [10. RaggieSoft Audio Studio (Architecture Preview — 100% Free MIT)](https://raggiesoftstudio.com/audio-studio): Creator IDE & CLI (`rsaudio.exe`) for The Listening Room with visual waveform `.vtt` sync and BYO-Authenticode (`RSA040`) HQ Album Add-On packaging.',
     '',
     '## RaggieSoft Labs (`/labs` & `/labs/finsharp`)',
     '- [RaggieSoft Labs Overview](https://raggiesoft.dev/labs)',
@@ -231,11 +233,15 @@ async function main() {
     '- [Fin# Cold-Start Compiler Blueprint](https://raggiesoft.dev/labs/finsharp/llms-finsharp.txt)',
     '',
     '## AI Agent Skills & Machine-Readable Endpoints',
-    '- [8-Tool Studio Suite Summary](https://raggiesoftstudio.com/llms.txt)',
+    '- [RaggieSoft Studio Suite Summary](https://raggiesoftstudio.com/llms.txt)',
     '- [Installer Studio Full Schema Reference](https://raggiesoftstudio.com/installer-studio/llms-full.txt)',
     '- [Installer Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/installer-studio/SKILL.md)',
     '- [Help Studio Full Schema Reference](https://raggiesoftstudio.com/help-studio/llms-full.txt)',
     '- [Help Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/help-studio/SKILL.md)',
+    '- [Showcase Studio Full Schema Reference](https://raggiesoftstudio.com/showcase-studio/llms-full.txt)',
+    '- [Showcase Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/showcase-studio/SKILL.md)',
+    '- [Publishing Studio Full Schema Reference](https://raggiesoftstudio.com/publishing-studio/llms-full.txt)',
+    '- [Publishing Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/publishing-studio/SKILL.md)',
     '- [Training Studio Full Schema Reference](https://raggiesoftstudio.com/training-studio/llms-full.txt)',
     '',
     '## Public GitHub Repositories (@raggiesoft)',
