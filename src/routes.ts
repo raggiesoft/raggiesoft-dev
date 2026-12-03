@@ -60,10 +60,10 @@ function renderHomeBody(): string {
         </p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Download v1.0.0 GA Suite &rarr;</a>
+        <a class="btn btn-primary" href="https://raggiesoftstudio.com/press">Press Release &amp; Guided Tour &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Community Edition (v1.0.0 GA)</a>
         <a class="btn btn-outline" href="/agents.json">Inspect /agents.json</a>
         <a class="btn btn-outline" href="/ai-skills">Formal Grammars &amp; Skills</a>
-        <a class="btn btn-outline" href="/notes">Read Launch Dispatch</a>
       </div>
     </aside>
 
@@ -639,8 +639,8 @@ function renderReposBody(): string {
           </tr>
           <tr>
             <th scope="row"><code>raggiesoft/storetrainer</code></th>
-            <td>C# / .NET 11 + Classic VB6 Archive</td>
-            <td>Desktop PC game &amp; companion trainer organizer with custom <code>.stfx</code> profile associations.</td>
+            <td>Static /MT Win32 C++20 + StoreScript + Classic VB6 SP6</td>
+            <td>Multi-generation PC game &amp; companion trainer organizer (<code>.stfx</code> profiles, embedded <code>use storescript;</code> save patcher, &amp; Win95 VB6 Retro Edition).</td>
             <td><a href="https://github.com/raggiesoft/storetrainer">GitHub</a> &bull; <a href="https://storetrainer.raggiesoft.com">Portal</a></td>
           </tr>
           <tr>
