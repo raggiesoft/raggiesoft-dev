@@ -10,7 +10,7 @@
  *     Defines the 6 canonical pre-rendered routes for `https://raggiesoft.dev`
  *     (kept in permanent 1:1 lockstep with `https://raggiesoftstudio.com`,
  *     our GitHub repositories, AI agent specifications, and RaggieSoft Labs):
- *       1. `/`              — Engineering Hub: 8-Tool RaggieSoft Studio,
+ *       1. `/`              — Engineering Hub: 10-Tool RaggieSoft Studio,
  *                             RaggieScript, Fin#, Stardust CMS, & Native Apps
  *       2. `/labs`          — RaggieSoft Labs: Experimental Compilers,
  *                             RaggieScript VM, _support\ Canvas Packager, & R&D
@@ -57,6 +57,8 @@ function renderHomeBody(): string {
           formal ISO 14977 EBNF &amp; Draft 2020-12 JSON Schemas (<code>raggiesoftstudio.com/schemas/v1/</code>), 6 <code>RSG001</code>-guarded
           Clean-Room Importers, Zero-DLL <code>winsqlite3.dll</code> / <code>odbc32.dll</code> <code>sql.*</code> &amp; <code>[SqlScript.*]</code>,
           Win32 Touch/Trackpad swipe, 15 Microsoft runtime presets, and Dual-Layer Azure Artifact Signing.
+          <strong>Community Edition is free with 100% Architect parity (not a time-limited or feature-limited trial)</strong>, with commercial
+          licensing options in preparation under Michael P. Ragsdale's <strong>RaggieSoft Media</strong> personal imprint.
         </p>
       </div>
       <div class="btn-row">
@@ -147,7 +149,7 @@ function renderHomeBody(): string {
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Flagship • Static /MT Win32 C++20 • x64 &amp; ARM64</span>
-            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v1.0.0 GA Shipping • Archive v0.5.0&ndash;v1.0.0)</h3>
+            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v1.0.0 GA Shipping • Archive v0.5.0&ndash;v0.9.3)</h3>
             <p>
               Zero-dependency AI-First Windows packaging &amp; servicing suite: <strong>Local JSON-RPC 2.0 MCP Server (<code>instbuild --mcp</code>)</strong>,
               <strong>6 Clean-Room Importers</strong> (<code>RSG001</code>-guarded <code>.msi</code>/<code>.msm</code>, <code>.slnx</code>/<code>.csproj</code>/<code>.vcxproj</code>,
@@ -155,7 +157,8 @@ function renderHomeBody(): string {
               <strong>Zero-DLL SQLite/ODBC SQL Engine</strong> (<code>sql.*</code> &amp; <code>[SqlScript.*]</code>),
               <strong>Win32 Touch/Trackpad Swipe</strong>, <strong>15 Microsoft Runtime Presets (<code>VcRedist2026</code>, <code>.NET 8&ndash;11</code>)</strong>,
               <code>--emit-winget</code>, <code>DialogSampler.exe</code>, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>),
-              Unified Suites, Verified Add-Ons, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, &amp; offline <code>.rswlic</code> licensing.
+              Unified Suites, Verified Add-Ons, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, &amp; offline <code>.rswlic</code> licensing
+              (free unrestricted <strong>Community Edition</strong> = <code>100% Architect parity</code>, not a trial).
             </p>
           </div>
           <div class="btn-row">
@@ -205,15 +208,16 @@ function renderHomeBody(): string {
 
         <article class="card" x-show="filter === 'all' || filter === 'desktop'">
           <div>
-            <span class="eyebrow">RaggieSoft Studio Suite • Community, Essentials, Developer &amp; Architect</span>
-            <h3>RaggieSoft Studio Showcase, Help, Publishing, Compliance &amp; Training</h3>
+            <span class="eyebrow">10-Tool RaggieSoft Studio Lineup • Community, Commercial &amp; Free MIT Creator Tools</span>
+            <h3>RaggieSoft Studio Showcase, Help, Publishing, Audio, Compliance &amp; Training</h3>
             <p>
               Alongside Installer Studio v1.0.0 GA: <strong>Showcase Studio v0.6.0</strong> (static <code>/MT</code> C++20 1990s <code>.BMP</code>,
               Windows 11 Fluent Mica, <code>rssbuild --mcp</code> &amp; <code>_support\\</code> canvas installers),
               <strong>Help Studio v0.8.0</strong> (static <code>/MT</code> C++20 9-view IDE, <code>rshbuild --mcp</code>, <code>use help;</code> <code>RaggieScript</code>, federated search &amp; <code>.CHM</code>/<code>.HLP</code> decompilers),
               <strong>Publishing Studio v1.0.1</strong> (100% Free MIT static <code>/MT</code> C++20 Digital Press IDE, <code>rspub --mcp</code>, Story Crossroads &amp; BYO-Authenticode Add-Ons),
-              <strong>Accessibility Studio v1.0.1</strong> (.NET 11 + Monaco + SARIF CLI), and
-              <strong>Training Studio v0.7.1</strong> (<code>&lt;50 KB</code> proxy-proof SCORM 1.2/2004, xAPI &amp; cmi5).
+              <strong>Audio Studio</strong> (100% Free MIT creator IDE &amp; <code>rsaudio.exe</code> waveform <code>.vtt</code> + HQ Album Add-On packager),
+              <strong>Accessibility Studio v1.0.1</strong> (.NET 11 + Monaco + SARIF CLI), <strong>Training Studio v0.7.1</strong> (<code>&lt;50 KB</code> SCORM 1.2/2004, xAPI &amp; cmi5),
+              plus <strong>Document</strong>, <strong>Localization</strong>, and <strong>Launcher Studio</strong>.
             </p>
           </div>
           <div class="btn-row">
@@ -620,9 +624,9 @@ function renderReposBody(): string {
             <td><a href="https://github.com/raggiesoft/accessibility-studio">GitHub</a> &bull; <a href="https://raggiesoftstudio.com/accessibility-studio">Portal</a></td>
           </tr>
           <tr>
-            <th scope="row">RaggieSoft Training, Help, Publishing, Document, Localization, Launcher &amp; Showcase Studio</th>
+            <th scope="row">RaggieSoft Showcase, Help, Publishing, Audio, Training, Document, Localization &amp; Launcher Studio</th>
             <td>Win32 C++20 &amp; .NET 11</td>
-            <td>Bandwidth-proof <code>&lt;50 KB</code> SCORM 1.2/2004/xAPI/cmi5 + <code>.pptx</code> import (<code>rstbuild v0.7.1</code>), <code>.CHM</code>/<code>.HLP</code> rescue, <code>rshbuild --mcp</code> &amp; 3-column Reference Portals (<code>Help Studio v0.8.0</code>), Free MIT Digital Press &amp; Story Crossroads (<code>Publishing Studio v1.0.1</code>), &amp; <code>_support\\</code> canvas installers (<code>Showcase v0.6.0</code>).</td>
+            <td><code>_support\\</code> canvas installers &amp; <code>rssbuild --mcp</code> (<code>Showcase v0.6.0</code>), <code>.CHM</code>/<code>.HLP</code> rescue, <code>rshbuild --mcp</code> &amp; 3-column Reference Portals (<code>Help Studio v0.8.0</code>), Free MIT Digital Press &amp; Story Crossroads (<code>Publishing Studio v1.0.1</code>), Free MIT waveform <code>.vtt</code> &amp; HQ Album Add-Ons (<code>Audio Studio</code> / <code>rsaudio.exe</code>), &amp; <code>&lt;50 KB</code> SCORM 1.2/2004/xAPI/cmi5 (<code>rstbuild v0.7.1</code>).</td>
             <td><a href="https://raggiesoftstudio.com">Studio Suite</a> &bull; <a href="https://raggiesoftstudio.com/editions">Editions</a></td>
           </tr>
           <tr>
@@ -700,7 +704,18 @@ function renderAiSkillsBody(): string {
             <tr>
               <th scope="row">Domain AI Capability &amp; MCP Map (<code>agents.json</code>)</th>
               <td><a href="/agents.json">https://raggiesoft.dev/agents.json</a> &bull; <a href="https://raggiesoftstudio.com/agents.json">raggiesoftstudio.com/agents.json</a></td>
-              <td>Maps all local <code>--mcp</code> JSON-RPC 2.0 <code>stdio</code> servers, formal EBNF grammars, Draft 2020-12 JSON Schemas, and <code>RSG001</code> Clean-Room guardrails in one request.</td>
+              <td>Maps all 7 Studio &amp; language CLIs, local <code>--mcp</code> JSON-RPC 2.0 <code>stdio</code> servers, formal EBNF grammars, Draft 2020-12 JSON Schemas, and <code>RSG001</code> Clean-Room guardrails in one request.</td>
+            </tr>
+            <tr>
+              <th scope="row">Formal ISO 14977 EBNF &amp; Draft 2020-12 JSON Schemas (<code>/schemas/v1/</code>)</th>
+              <td>
+                <a href="https://raggiesoftstudio.com/schemas/v1/rsip.ebnf">rsip.ebnf</a> &bull;
+                <a href="https://raggiesoftstudio.com/schemas/v1/rsis.ebnf">rsis.ebnf</a> &bull;
+                <a href="https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf">raggiescript-v1.ebnf</a> &bull;
+                <a href="https://raggiesoftstudio.com/schemas/v1/rsip-ast.schema.json">rsip-ast.schema.json</a> &bull;
+                <a href="https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json">cli-diagnostics.schema.json</a>
+              </td>
+              <td>Deterministic formal grammars across all 8 Studio formats (<code>rsip</code>, <code>rsis</code>, <code>raggiescript-v1</code>, <code>rshp</code>, <code>rssp</code>, <code>rspub</code>, <code>rstp</code>, <code>rsw-manifest-core</code>) and 7 Draft 2020-12 JSON Schemas for zero-hallucination codegen.</td>
             </tr>
             <tr>
               <th scope="row">Umbrella Engineering &amp; Labs Index (<code>llms.txt</code>)</th>
@@ -749,9 +764,10 @@ function renderAiSkillsBody(): string {
               <td>Local <code>rspub --mcp</code> server, import <code>.epub</code>/<code>.docx</code>, audit Story Crossroads branch graphs, &amp; compile BYO-Authenticode (<code>RSP040</code>) Book Reader Add-On installers.</td>
             </tr>
             <tr>
-              <th scope="row">Training Studio (<code>.rstp</code> SCORM 1.2, 2004, xAPI &amp; cmi5)</th>
+              <th scope="row">Training Studio v0.7.1 (<code>rstp.ebnf</code> / SCORM 1.2, 2004, xAPI &amp; cmi5)</th>
               <td>
                 <a href="https://raggiesoftstudio.com/training-studio/llms-full.txt">llms-full.txt</a> &bull;
+                <a href="https://raggiesoftstudio.com/schemas/v1/rstp.ebnf">rstp.ebnf</a> &bull;
                 <a href="https://raggiesoftstudio.com/training-studio/SKILL.md">SKILL.md</a>
               </td>
               <td>Import PowerPoint <code>.pptx</code> decks, compile bandwidth-resilient <code>&lt;50 KB</code> WCAG 2.2 AA SCORM 1.2/2004/xAPI/cmi5 packages, and audit legacy SCORM <code>.zip</code> archives.</td>
@@ -908,7 +924,7 @@ export const DEV_ROUTES: readonly DevRoute[] = [
     navLabel: 'Engineering Hub',
     seoTitle: 'raggiesoft.dev — Open-Source Compilers, Studio & Labs',
     seoDescription:
-      'Official RaggieSoft engineering portal: 8-tool RaggieSoft Studio, RaggieScript (.rssc), Fin# linear-type compiler lab, Stardust CMS, and llms.txt skills.',
+      'Official RaggieSoft engineering portal: 10-tool RaggieSoft Studio, RaggieScript (.rssc), Fin# linear-type compiler lab, Stardust CMS, and llms.txt skills.',
     renderBody: renderHomeBody
   },
   {
@@ -932,7 +948,7 @@ export const DEV_ROUTES: readonly DevRoute[] = [
     navLabel: 'GitHub Repos',
     seoTitle: 'Open-Source GitHub Repositories | raggiesoft.dev',
     seoDescription:
-      'Browse MIT-licensed RaggieSoft repositories on GitHub: 8-tool RaggieSoft Studio, Installer Studio (C++20), Accessibility Studio, and Fin# compiler R&D.',
+      'Browse MIT-licensed RaggieSoft repositories on GitHub: 10-tool RaggieSoft Studio, Installer Studio (C++20), Accessibility Studio, and Fin# compiler R&D.',
     renderBody: renderReposBody
   },
   {

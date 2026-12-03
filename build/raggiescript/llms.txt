@@ -1,6 +1,6 @@
 # RaggieScript (v1.3.0) — Documentation & API Index
 
-> Complete language, gradual type system, defer/optional-chaining/test runner, 31-namespace Standard Library (incl. StoreScript for StoreTrainer, Story Crossroads, 23-method archive.*, & Reg-Free COM), Declarative Win32 Wizard UI, Two-Way .NET Host SDK, RSWBC2 bytecode, and RSW700-RSW715 reference.
+> Complete language, gradual type system, defer/optional-chaining/test runner, 32-namespace Standard Library (incl. Zero-DLL sql.*, StoreScript for StoreTrainer, Story Crossroads, 23-method archive.*, & Reg-Free COM), Declarative Win32 Wizard UI, Two-Way .NET Host SDK, RSWBC2 bytecode, and RSW700-RSW715 reference.
 > Compiled by RaggieSoft Help Studio v0.8.0 (MIT Code / CC BY-SA 4.0 Docs)
 
 ## Full Machine-Readable Corpus
@@ -8,7 +8,7 @@
 - [Master A-Z API & Symbol Index](https://raggiescript.raggiesoft.dev/api-index)
 
 ## Chapters & Reference Topics
-- [Welcome & 60-Second Quick Start](https://raggiescript.raggiesoft.dev/): Overview of RaggieScript v1.0 (.rssc), gradual static typing, RSW701/RSW702 safety, and 21-namespace standard library map.
+- [Welcome & 60-Second Quick Start](https://raggiescript.raggiesoft.dev/): Overview of RaggieScript v1.3 (.rssc), gradual static typing, RSW701/RSW702 safety, and 32-namespace standard library map.
 - [CLI (raggiescript.exe), LSP, VS Code & SDKs](https://raggiescript.raggiesoft.dev/cli-and-sdk): Reference for check, compile, disasm, run, fmt, lsp, transpile-es2022, pack-exe, init, KEY:VAL locks, C++20 SDK, and .NET RaggieScript.Core.
 - [Lexical Grammar, Preprocessor & Expressions](https://raggiescript.raggiesoft.dev/syntax-and-preprocessor): Preprocessor directives (#define, #ifdef, include), interpolated/raw/SemVer literals, path-join '/', '??' coalesce, and control-flow statements.
 - [Gradual Type System, struct, enum, match & Closures](https://raggiescript.raggiesoft.dev/types-structs-enums): Static type annotations, type inference, struct records, string/int enums, match pattern matching, typed fn, and first-class '=>' closures.

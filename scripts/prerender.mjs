@@ -105,7 +105,7 @@ function buildSeoHead({ seoTitle, seoDescription, canonicalUrl, noindex = false 
     `<meta property="og:description" content="${escapeHtml(seoDescription)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
     `<meta property="og:image" content="${escapeHtml(OG_IMAGE)}" />`,
-    `<meta property="og:image:alt" content="raggiesoft.dev — RaggieSoft Open-Source Compilers, 8-Tool Studio Suite, Fin# Labs & AI Skills" />`,
+    `<meta property="og:image:alt" content="raggiesoft.dev — RaggieSoft Open-Source Compilers, 10-Tool Studio Suite, Fin# Labs & AI Skills" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(seoTitle)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(seoDescription)}" />`,
@@ -184,7 +184,7 @@ async function main() {
     fs.copyFileSync(rsscSpecSrc, path.join(rsscOutDir, 'llms-raggiescript.txt'));
   }
 
-  // 4B. Stage Help Studio v0.7.1 standalone `*.raggiesoft.dev` portals into `build/{raggiescript,finsharp}`!
+  // 4B. Stage Help Studio v0.8.0 standalone `*.raggiesoft.dev` portals into `build/{raggiescript,finsharp}`!
   const rsscWebSrc = path.join(desktopAppsDir, 'raggiescript', 'help', 'out', 'web');
   const rsscSubOut = path.join(buildSubdomainsDir, 'raggiescript');
   if (syncCleanDirectory(rsscWebSrc, rsscSubOut)) {
@@ -259,6 +259,24 @@ async function main() {
         skillMd: 'https://raggiesoftstudio.com/publishing-studio/SKILL.md',
         ebnfGrammar: 'https://raggiesoftstudio.com/schemas/v1/rspub.ebnf',
         jsonSchema: 'https://raggiesoftstudio.com/schemas/v1/crossroads.schema.json'
+      },
+      {
+        slug: 'training-studio',
+        name: 'RaggieSoft Training Studio',
+        version: '0.7.1',
+        cliBinary: 'rstbuild.exe',
+        llmsFullTxt: 'https://raggiesoftstudio.com/training-studio/llms-full.txt',
+        skillMd: 'https://raggiesoftstudio.com/training-studio/SKILL.md',
+        ebnfGrammar: 'https://raggiesoftstudio.com/schemas/v1/rstp.ebnf',
+        jsonSchema: 'https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json'
+      },
+      {
+        slug: 'accessibility-studio',
+        name: 'RaggieSoft Accessibility Studio',
+        version: '1.0.1',
+        cliBinary: 'a11y-studio-cli.exe',
+        llmsFullTxt: 'https://raggiesoftstudio.com/accessibility-studio/docs',
+        jsonSchema: 'https://raggiesoftstudio.com/schemas/v1/cli-diagnostics.schema.json'
       },
       {
         slug: 'raggiescript',

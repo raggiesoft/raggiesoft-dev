@@ -1,6 +1,6 @@
 # RaggieScript v1.3.0 — Complete Technical Reference (llms-full.txt)
 
-> Complete language, gradual type system, defer/optional-chaining/test runner, 31-namespace Standard Library (incl. StoreScript for StoreTrainer, Story Crossroads, 23-method archive.*, & Reg-Free COM), Declarative Win32 Wizard UI, Two-Way .NET Host SDK, RSWBC2 bytecode, and RSW700-RSW715 reference.
+> Complete language, gradual type system, defer/optional-chaining/test runner, 32-namespace Standard Library (incl. Zero-DLL sql.*, StoreScript for StoreTrainer, Story Crossroads, 23-method archive.*, & Reg-Free COM), Declarative Win32 Wizard UI, Two-Way .NET Host SDK, RSWBC2 bytecode, and RSW700-RSW715 reference.
 
 ================================================================================
 TOPIC: Welcome & 60-Second Quick Start [welcome] (Getting Started)
@@ -8,7 +8,7 @@ TOPIC: Welcome & 60-Second Quick Start [welcome] (Getting Started)
 
 # Welcome to RaggieScript v1.3 (`.rssc`) {#welcome}
 
-**RaggieScript (`v1.3.0`, `.rssc`)** is RaggieSoft's open-source (**MIT License**), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, **StoreScript** trainer DSL, **Story Crossroads** branching narrative engine, and multi-target SDK powering all eight **RaggieSoft Studio** developer tools, consumer desktop apps, and standalone zero-dependency Windows `x64` and `ARM64` micro-applications.
+**RaggieScript (`v1.3.0`, `.rssc`)** is RaggieSoft's open-source (**MIT License**), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, **StoreScript** trainer DSL, **Story Crossroads** branching narrative engine, and multi-target SDK powering all ten **RaggieSoft Studio** developer tools, consumer desktop apps, and standalone zero-dependency Windows `x64` and `ARM64` micro-applications.
 
 > [!TIP] Press `Ctrl+K` (or `/`) anywhere on **raggiescript.raggiesoft.dev** to search every namespace, function signature, property, and `RSW700`–`RSW715` diagnostic instantaneously, or browse the [Master A–Z API Index](api-index.html).
 
@@ -97,9 +97,9 @@ raggiescript.exe pack-exe hello-setup.rssc PatchLibrarianSetup.exe
 
 ## RaggieSoft Reference Portal — Dogfooded with Help Studio {#dogfooded-help-studio}
 
-**raggiescript.raggiesoft.dev** is an official **RaggieSoft Reference Portal**—our three-column, zero-database technical documentation and API specification format authored as a plain-text `.rshp` manifest + Markdown topic tree and compiled directly by **RaggieSoft Help Studio (`rshbuild.exe` v0.6.0)**. A single build emits this searchable Reference Portal (with live TOC filtering, `Ctrl+K` symbol search, and *"In this article"* navigation), our offline Windows `F1` viewer (`RaggieScriptHelp.exe`), `module.rshm.json`, `F1` Context-ID SDK headers, `llms-full.txt`, and an HTML5 VPAT 2.5 report from one source of truth.
+**raggiescript.raggiesoft.dev** is an official **RaggieSoft Reference Portal**—our three-column, zero-database technical documentation and API specification format authored as a plain-text `.rshp` manifest + Markdown topic tree and compiled directly by **RaggieSoft Help Studio (`rshbuild.exe` v0.8.0)**. A single build emits this searchable Reference Portal (with live TOC filtering, `Ctrl+K` symbol search, and *"In this article"* navigation), our offline Windows `F1` viewer (`RaggieScriptHelp.exe`), `module.rshm.json`, `F1` Context-ID SDK headers, `llms-full.txt`, and an HTML5 VPAT 2.5 report from one source of truth.
 
-## Standard Library Map (31 Namespaces) {#namespace-map}
+## Standard Library Map (32 Namespaces) {#namespace-map}
 
 | Namespace | Capability Profile | Primary Role | Reference |
 | :--- | :--- | :--- | :--- |
@@ -111,10 +111,12 @@ raggiescript.exe pack-exe hello-setup.rssc PatchLibrarianSetup.exe
 | [`fs.*` & `reg.*`](ns-fs-and-reg.html) | `use installer;` / `showcase` | Rollback-journaled filesystem, `RSWPAK1` extraction, Authenticode check, & stateless 64/32-bit Registry | [View `fs` & `reg`](ns-fs-and-reg.html) |
 | [`archive.*`, `crypto.*`, `net.*`, `log.*`](ns-archive-crypto-net-log.html) | `crypto`/`log` Always; `archive`/`net` Host | 23-method `archive.*` (`.7z`, `.zip`, `.rswpak`, `.iso`, `.wim`), `bcrypt.dll` SHA-256, `WinHTTP` + `net.isPortFree` | [View Archive/Net](ns-archive-crypto-net-log.html) |
 | [`proc.*`, `ffi.*`, `rm.*`, `com.*`, `font.*`, `sign.*`, `cert.*`, `mutex.*`, `activesetup.*`, `shortcut.*`, `shell.*`, `env.*`, `arp.*`, `svc.*`, `task.*`, `firewall.*`, `acl.*`](ns-proc-ffi-rm-system.html) | `use installer;` | Reg-Free COM `.manifest`s, zero-reboot fonts, X.509/Authenticode inspection, mutexes, Active Setup, Services, & ACLs | [View System & COM](ns-proc-ffi-rm-system.html) |
-| [`msi.*` & `prereq.*`](ns-msi-and-prereq.html) | `use installer;` | Direct 64-bit MSI relational SQL DDL/DML, `.mst` transforms, `MsiSetExternalUIRecord`, `.NET` 8–11 presets | [View `msi.*`](ns-msi-and-prereq.html) |
+| [`msi.*`, `sql.*` & `prereq.*`](ns-msi-and-prereq.html) | `use installer;` | Direct 64-bit MSI relational SQL DDL/DML, `RsscMsiCa.dll`, Zero-DLL `sql.*` (`winsqlite3.dll` & `odbc32.dll`), `.NET` 8–11 & `VcRedist2026` presets | [View `msi.*` & `sql.*`](ns-msi-and-prereq.html) |
 | [`ui.*`, `wizard.*`, `showcase.*`](ns-ui-and-wizard.html) | `use ui;` / `installer` / `showcase` | 14 declarative in-window Win32 controls, `TaskDialogIndirect`, 11 themes, & 12 Showcase canvas/UIA methods | [View `ui.*`](ns-ui-and-wizard.html) |
 | [`training.*`, `a11y.*`, `localization.*`, `document.*`, `launcher.*`, `help.*`](studio-sandbox-profiles.html) | Sandboxed Studio Profiles | SCORM 1.2/2004 state, Guided Fix diffs & WebVTT cues, locked token/RTL checks, PDF/UA-1 tables, & `F1` routing | [View Studio APIs](studio-sandbox-profiles.html) |
 | [`storescript.*` & `crossroads.*`](storescript-and-crossroads.html) | Sandboxed Consumer Profiles | **StoreScript** binary/JSON save-file trainer DSL (*StoreTrainer*) & **Story Crossroads** interactive branching novels | [View StoreScript & Crossroads](storescript-and-crossroads.html) |
+
+> [!NOTE] **Fictitious Entities & Personal Imprint Notice**: Sample corporation and product names in documentation examples (such as *Sainte-Claire* and *OmniCorp*) are works of fiction. In real life, **RaggieSoft**, **RaggieSoft Studio**, **RaggieSoft Media**, and **RaggieSoft Story Crossroads** are unincorporated personal creative and software imprints of Michael P. Ragsdale (not registered corporations or LLCs).
 
 
 ================================================================================
@@ -1274,7 +1276,7 @@ In **RaggieSoft Installer Studio v0.9.1+**, setting `[Package] Engine = raggiesc
 
 ## `msi.*` — Direct 64-Bit Relational MSI SQL Table & `.MST` Transform Engine (`11` Methods) {#msi-sql}
 
-Every SQL operation opens `msi.dll` handles cleanly with RAII scope guards (`MsiOpenDatabaseW` -> `MsiDatabaseOpenViewW` -> `MsiViewExecute` -> `MsiDatabaseCommit`), supporting Schema `500` (`x64;1033` and `Arm64;1033`) with zero 32-bit `orca.exe` limits:
+Every SQL operation opens `msi.dll` handles cleanly with RAII scope guards (`MsiOpenDatabaseW` -> `MsiDatabaseOpenViewW` -> `MsiViewExecute` -> `MsiDatabaseCommit`), supporting Schema `500` (`x64;1033` and `Arm64;1033`) with zero legacy 32-bit table-editor limits:
 
 | Method | Signature | Return | Mutating? | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1451,7 +1453,7 @@ TOPIC: Studio Profiles (training.*, a11y.*, localization.*, document.*, launcher
 
 # Studio Sandbox Profiles (`training.*`, `a11y.*`, `localization.*`, `document.*`, `launcher.*`, `help.*`) {#studio-sandbox-profiles}
 
-Because RaggieScript powers **all eight RaggieSoft Studio tools**, scripts authored for compliance, e-learning, localization, PDF generation, or help routing run inside **strict compile-time capability sandboxes (`RSW702`)**.
+Because RaggieScript powers **all ten RaggieSoft Studio tools**, scripts authored for compliance, e-learning, localization, PDF generation, or help routing run inside **strict compile-time capability sandboxes (`RSW702`)**.
 
 > [!IMPORTANT] **Zero Host Escape Guarantee (`RSW702`)**: Whenever a script declares `use training;`, `use a11y;`, `use localization;`, `use document;`, `use storescript;`, or `use crossroads;` (without `use installer;`), the RaggieScript static binder rejects **at compile time** any call to `fs.*`, `reg.*`, `proc.*`, `ffi.*`, `rm.*`, `svc.*`, `net.*`, `msi.*`, `prereq.*`, `shortcut.*`, `shell.*`, `firewall.*`, `acl.*`, `task.*`, `env.*`, `arp.*`, `ini.*`, `archive.*`, `com.*`, `font.*`, `cert.*`, `sign.*`, `mutex.*`, or `activesetup.*`. *(For consumer profiles `storescript.*` and `crossroads.*`, see [StoreScript & Story Crossroads](storescript-and-crossroads.html).)*
 
