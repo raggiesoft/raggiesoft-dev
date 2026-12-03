@@ -1327,7 +1327,7 @@ All `prereq.*` detectors automatically check **true host silicon** (`ARM64` vs. 
 
 ## `sql.*` — Zero-DLL SQLite (`winsqlite3.dll`) & ODBC (`odbc32.dll`) SQL Engine (`6` Methods) {#sql-namespace}
 
-Introduced with **Installer Studio v1.0.0**, `sql.*` executes transactional database migrations during `install { ... }`, `uninstall { ... }`, or `RsscMsiCa.dll` Deferred Custom Actions using **only OS-resident Windows 11 system libraries** (`C:\Windows\System32\winsqlite3.dll` loaded via `LOAD_LIBRARY_SEARCH_SYSTEM32` and `C:\Windows\System32\odbc32.dll` for PostgreSQL, MariaDB, MySQL, SQL Server, Firebird, and DB2)—shipping **zero** bundled third-party database DLLs:
+Introduced in **RaggieScript v1.3**, `sql.*` executes transactional database migrations during `install { ... }`, `uninstall { ... }`, or `RsscMsiCa.dll` Deferred Custom Actions using **only OS-resident Windows 11 system libraries** (`C:\Windows\System32\winsqlite3.dll` loaded via `LOAD_LIBRARY_SEARCH_SYSTEM32` and `C:\Windows\System32\odbc32.dll` for PostgreSQL, MariaDB, MySQL, SQL Server, Firebird, and DB2)—shipping **zero** bundled third-party database DLLs:
 
 | Method | Signature | Return | Phase Safety | Description |
 | :--- | :--- | :--- | :--- | :--- |
