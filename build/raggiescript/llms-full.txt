@@ -1229,7 +1229,7 @@ const pid = ffi.call("kernel32.dll", "GetCurrentProcessId", "uint", []);
 
 
 ================================================================================
-TOPIC: msi.*, msi.session.* & prereq.* — RaggieScript MSI, SQL, .MST & Runtimes [ns-msi-and-prereq] (Windows, MSI SQL & Native FFI)
+TOPIC: msi.*, msi.session.*, sql.* & prereq.* — RaggieScript MSI, Zero-DLL SQL & Runtimes [ns-msi-and-prereq] (Windows, MSI SQL & Native FFI)
 ================================================================================
 
 # `msi.*` & `prereq.*` — Direct 64-Bit MSI SQL Engine, `.MST` Transforms & Runtime Presets {#ns-msi-and-prereq}
@@ -1320,8 +1320,22 @@ All `prereq.*` detectors automatically check **true host silicon** (`ARM64` vs. 
 | `prereq.isDotNetRuntimeInstalled` | `prereq.isDotNetRuntimeInstalled(majorVer?: int, minVersion?: version)` | `bool` | Read-Only | Detects base `Microsoft.NETCore.App` (`8`..`11`). |
 | `prereq.isWebView2Installed` | `prereq.isWebView2Installed()` | `bool` | Read-Only | Detects Microsoft Edge WebView2 Evergreen Runtime across machine & per-user `Clients` keys. |
 | `prereq.isVcRedist2022Installed` | `prereq.isVcRedist2022Installed(archOverride?: string)` | `bool` | Read-Only | Detects Microsoft Visual C++ 2015–2022 Redistributable (`14.30+`) for `arm64` or `x64`. |
-| `prereq.isSatisfied` | `prereq.isSatisfied(presetId: string, arch?: string)` | `bool` | Read-Only | Checks curated preset IDs: `"DotNet8Desktop"`..`"DotNet11Desktop"`, `"DotNet10Runtime"`, `"DotNet11Runtime"`, `"WebView2"`, `"VcRedist2022"`. |
+| `prereq.isSatisfied` | `prereq.isSatisfied(presetId: string, arch?: string)` | `bool` | Read-Only | Checks all 15 curated preset IDs: `"DotNet8Desktop"`..`"DotNet11Desktop"`, `"DotNet8AspNet"`..`"DotNet11AspNet"`, `"DotNet8Runtime"`..`"DotNet11Runtime"`, `"EdgeWebView2"`, `"VcRedist2026"` (`v14.50+`), and `"VcRedist2022"`. |
 | `prereq.installPreset` | `prereq.installPreset(presetId: string, extraSilentArgs?: string)` | `bool` | **Mutating (`RSW701`)** | Extracts bundled or downloads official Microsoft HTTPS bootstrapper, verifies Authenticode, runs silently, and latches `3010` if reboot is requested! |
+
+## `sql.*` — Zero-DLL SQLite (`winsqlite3.dll`) & ODBC (`odbc32.dll`) SQL Engine (`6` Methods) {#sql-namespace}
+
+Introduced with **Installer Studio v1.0.0**, `sql.*` executes transactional database migrations during `install { ... }`, `uninstall { ... }`, or `RsscMsiCa.dll` Deferred Custom Actions using **only OS-resident Windows 11 system libraries** (`C:\Windows\System32\winsqlite3.dll` loaded via `LOAD_LIBRARY_SEARCH_SYSTEM32` and `C:\Windows\System32\odbc32.dll` for PostgreSQL, MariaDB, MySQL, SQL Server, Firebird, and DB2)—shipping **zero** bundled third-party database DLLs:
+
+| Method | Signature | Return | Phase Safety | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `sql.drivers` | `sql.drivers()` | `string` | **Wizard-Safe** | Probes `System32\winsqlite3.dll` and enumerates installed 64-bit ODBC drivers (`SQLDriversW`), returning a JSON summary string. |
+| `sql.querySqlite` | `sql.querySqlite(dbPath: path, selectSql: string)` | `string` | **Wizard-Safe** | Runs a read-only SQLite `SELECT` query via `winsqlite3.dll` and returns a JSON array of row objects. |
+| `sql.execSqlite` | `sql.execSqlite(dbPath: path, sqlBatch: string)` | `bool` | **Mutating (`RSW701`)** | Executes DDL/DML statements inside an explicit `BEGIN IMMEDIATE ... COMMIT` transaction (automatically rolling back on error). |
+| `sql.execSqliteFile` | `sql.execSqliteFile(dbPath: path, scriptPath: path)` | `bool` | **Mutating (`RSW701`)** | Reads a UTF-8 `.sql` migration file and executes it transactionally against `dbPath`. |
+| `sql.execOdbc` | `sql.execOdbc(connectionString: string, sqlBatch: string)` | `bool` | **Mutating (`RSW701`)** | Connects via `SQLDriverConnectW` (`SQL_DRIVER_NOPROMPT`), splits `;`/`GO` batches with `SQL_AUTOCOMMIT_OFF`, and issues `SQL_ROLLBACK` on failure! |
+| `sql.execOdbcFile` | `sql.execOdbcFile(connectionString: string, scriptPath: path)` | `bool` | **Mutating (`RSW701`)** | Executes an external `.sql` schema script over any installed 64-bit ODBC driver (`PostgreSQL`, `MariaDB`, `SQL Server`, `Firebird`, `DB2`). |
+
 
 
 ================================================================================
