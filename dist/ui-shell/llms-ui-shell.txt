@@ -89,9 +89,13 @@ Every platform stores preferences in a clean, comment-free JSON/storage model su
 
 ---
 
-## 4. Mandatory `.ico` Resources & Private `ai-staging/` QA Gate
+## 4. Mandatory `.ico` Resources, Rightmost `&Help` Menu, `SW_SHOWMAXIMIZED` Startup & Private `ai-staging/` QA Gate
 
 1. **100% Multi-Resolution `.ico` Coverage on Windows**:
    - Every compiled `.exe` binary MUST embed a multi-resolution (`16`–`256px` 32-bit ARGB PNG-compressed) `.ico` via `101 ICON "..."` in its `.rc` file, bind `SM_CXICON` + `SM_CXSMICON`, register distinct document-badge `.ico` icons (`DocumentIcon_<Ext>.ico`) for project file associations, and verify `RT_GROUP_ICON >= 1` in automated `*tests.exe` suites.
-2. **Stage Strictly to `ai-staging/` First**:
+2. **Windows Menu-Bar Convention (`&Help` Strictly Rightmost) & Unclipped Modal Buttons**:
+   - Across **every** RaggieSoft Studio and Consumer desktop application, **`&Help` MUST always be the rightmost top-level menu** (`File  View  ...  Help`). When `RaggieSoftStudioShell.hpp` auto-injects a missing `&View` menu, it inserts `&View` right after `&File` / `&Edit` and runs `std::stable_partition` so `&Help` stays rightmost. Modal dialogs (`View -> User Interface...`) MUST measure button text via `GetTextExtentPoint32W` at active DPI so product-specific labels (`"Apply to RaggieSoft Installer Studio"`) never clip horizontally.
+3. **Default `SW_SHOWMAXIMIZED` Startup Across Studio Tools**:
+   - All RaggieSoft Studio IDEs and desktop tools (`InstallerStudio.exe`, `msiprism.exe`, `DialogSampler.exe`, `rswsfx.exe`, `RaggieSoftHelp.exe`, `HelpStudio.exe`, `PublishingStudio.exe`, `ShowcaseStudio.exe`, `AccessibilityStudio.exe`, `TrainingStudio.exe`) MUST open maximized (`SW_SHOWMAXIMIZED` / `FormWindowState.Maximized`) by default on interactive launches while honoring explicit `SW_SHOWMINIMIZED` / `SW_HIDE` automation flags.
+4. **Stage Strictly to `ai-staging/` First**:
    - Sign all first-party Windows builds with Azure Artifact Signing, pass `*tests.exe` (`x64` + `ARM64`), and stage into `$HOME/Developer/ai-staging/raggiesoft-apps/{studio,consumer}/<slug>/v<X.Y.Z>/` for Michael's hands-on VM inspection **before** promoting any binary to public `raggiesoft-assets`!

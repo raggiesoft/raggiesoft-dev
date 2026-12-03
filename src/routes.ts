@@ -147,18 +147,19 @@ function renderHomeBody(): string {
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Flagship • Static /MT Win32 C++20 • x64 &amp; ARM64</span>
-            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v0.9.3 Shipping • Archive v0.5.0&ndash;v0.9.3)</h3>
+            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v0.10.0 Shipping • Archive v0.5.0&ndash;v0.10.0)</h3>
             <p>
-              Zero-dependency Windows packaging &amp; servicing suite: <strong>Interactive Dialog Sampler (<code>DialogSampler.exe</code>)</strong>,
-              <strong>All 11 Wizard Styles Across Every Project Type</strong>, <strong>Host-Aware Add-On Installers</strong>
-              (<code>PackageKind = addon</code> + read-only verified <code>[HostApp]</code> locations), <strong>RaggieScript MSI</strong>
-              (<code>RsscMsiCa.dll</code>), <strong>Multi-Step Unified Workload Suites</strong> (<code>PackageKind = suite</code> +
-              Maintenance Mode &amp; <code>rollback_new</code> LIFO undo), <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>,
+              Zero-dependency Windows packaging &amp; servicing suite: <strong>Live Convertible Commercial UI</strong>
+              (<em>Workstation Classic</em>, <em>Fluent Compact <code>Ctrl+P</code></em>, &amp; <em>Tabbed Ribbon</em>),
+              <strong>11 Multi-DPI <code>16px</code>&ndash;<code>256px</code> <code>.ico</code> Assets</strong>,
+              <strong>Interactive Dialog Sampler (<code>DialogSampler.exe</code>)</strong>, <strong>All 11 Wizard Styles</strong>,
+              <strong>Read-Only Verified Add-Ons</strong>, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>),
+              <strong>Multi-Step Unified Suites</strong>, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>,
               offline ECDSA <code>.rswlic</code> licensing, <code>msiprism.exe</code>, <code>rswsfx.exe</code>, &amp; <code>RaggieSoftHelp.exe</code>.
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.9.3) &rarr;</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.10.0) &rarr;</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/download/previous-versions">Previous Versions</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Installer Hub</a>
             <a class="btn btn-outline" href="https://github.com/raggiesoft/installer-studio">GitHub</a>
@@ -301,7 +302,7 @@ function renderLabsBody(): string {
       <div class="btn-row">
         <a class="btn btn-primary" href="/labs/finsharp">Enter Fin# (Financial Sharp) Lab &rarr;</a>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/raggiescript">RaggieScript (.rssc) Playground &rarr;</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/screenshots#v060-lab-previews">v0.9.3 Win32 Captures &amp; Stages &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/screenshots">v0.10.0 Convertible UI &amp; Icon Tour &rarr;</a>
       </div>
     </section>
 
@@ -335,7 +336,7 @@ function renderLabsBody(): string {
               phase &amp; capability isolation (powering zero-upfront-prompt <code>Uac.Deferred</code> elevation, hybrid
               <strong>RaggieScript MSI</strong> <code>RsscMsiCa.dll</code> Custom Actions, <code>StoreScript</code>, &amp;
               <code>Story Crossroads</code>), direct relational <code>msi.*</code> SQL surgery, standalone read/write
-              <strong>RaggieSoft MSI Prism v0.9.3</strong>, and two-way <code>.NET</code> Host SDK.
+              <strong>RaggieSoft MSI Prism v0.10.0</strong>, and two-way <code>.NET</code> Host SDK.
             </p>
           </div>
           <div class="btn-row">
@@ -362,17 +363,17 @@ function renderLabsBody(): string {
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio v0.7.0&ndash;v0.9.3</span>
-            <h3>Multi-Step Workload Suites, Read-Only Verified Add-Ons, <code>DialogSampler.exe</code> &amp; <code>RsPatch.exe</code></h3>
+            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio v0.7.0&ndash;v0.10.0</span>
+            <h3>Convertible Commercial UI Shell, 11-Asset <code>.ico</code> Suite, Suites, Add-Ons &amp; <code>DialogSampler.exe</code></h3>
             <p>
-              Combines <code>v0.9.3</code>'s <strong>Interactive Dialog Sampler</strong> (all 11 Wizard Styles &times; 7 personas with
-              friendly Studio labels), <strong>Multi-Step Suite Wizard &amp; Maintenance Hub</strong> (<code>embedded | side-by-side | web</code>
-              + 100% Cancel LIFO session rollback), and <strong>Host-Aware Read-Only Verified Add-On Installers</strong>
-              (<code>PackageKind = addon</code>) with <code>RsPatch.exe</code> <code>msdelta.dll</code> deltas and DRY <code>RsUpdate.exe</code>!
+              Combines <code>v0.10.0</code>'s <strong>3-Mode Convertible UI Shell</strong> (per-tool or suite-wide live morphing +
+              11 multi-DPI Windows 11 <code>.ico</code> emblems), <strong>Interactive Dialog Sampler</strong> (all 11 Wizard Styles
+              &times; 7 personas), <strong>Multi-Step Suite Wizard &amp; Maintenance Hub</strong> (+ 100% Cancel LIFO rollback),
+              and <strong>Read-Only Verified Add-On Installers</strong> with <code>RsPatch.exe</code> and DRY <code>RsUpdate.exe</code>!
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.9.3) &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.10.0) &rarr;</a>
           </div>
         </article>
       </div>
@@ -804,15 +805,15 @@ function renderNotesBody(): string {
 
       <article class="card">
         <div>
-          <span class="eyebrow">Win32 UX &amp; Suite Architecture • Shipped in v0.9.3</span>
-          <h3>Interactive Dialog Sampler (DialogSampler.exe), Friendly Studio UX &amp; Verified Add-Ons</h3>
+          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Shipped in v0.10.0</span>
+          <h3>Convertible Commercial UI Shell, Multi-DPI .ico Suite &amp; DialogSampler.exe</h3>
           <p>
-            Matching any parent application's wizard chrome across <code>addon</code> (strict read-only location verification),
-            <code>sfx</code>, <code>suite</code>, and <code>raggiescript-msi</code>—paired with <code>DialogSampler.exe</code> and
-            suite-wide human-friendly Studio property controls, Maintenance Mode, and 100% Cancel LIFO rollback.
+            Live zero-restart switching across <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and
+            <em>Tabbed Ribbon</em> (synced per-tool or suite-wide via <code>HWND_BROADCAST</code>), 11 7-frame ARGB <code>.ico</code>
+            assets, default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 11-style verified Add-Ons.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Studio Suite v0.9.3</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Studio Suite v0.10.0</a>
       </article>
 
       <article class="card">
@@ -1011,7 +1012,7 @@ export function renderDevPage(routePath: string): { html: string } {
           <a href="https://raggiesoftstudio.com/editions">Studio Editions</a>
           <a href="https://raggiesoftstudio.com/raggiescript">RaggieScript Playground</a>
           <a href="https://raggiesoftstudio.com/download">Studio Download Center</a>
-          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.9.3)</a>
+          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.10.0)</a>
           <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio (v1.0.1)</a>
           <a href="https://raggiesoft.com">RaggieSoft Consumer Hub</a>
           <a href="https://michaelpragsdale.com">Michael P. Ragsdale Portfolio</a>

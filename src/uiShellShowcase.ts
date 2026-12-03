@@ -82,7 +82,7 @@ const DEMO_PRESETS: Record<DemoPresetConfig['key'], DemoPresetConfig> = {
       'In Studio apps (family="studio"), the shell exposes technical engineering terminology, compiler shortcuts (F7 Build, F5 Run Setup), target architecture selectors, and multi-DPI procedural vector icons.',
     workspaceCodeOrExcerpt: `[Package]
 Name           = RaggieSoft Installer Studio
-Version        = 1.0.0
+Version        = 0.10.0
 Architecture   = $(ARCH)
 BuildUniversal = true
 
@@ -376,6 +376,79 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
       </div>
     </section>
 
+    <section aria-labelledby="v0100-native-tour-heading">
+      <span class="eyebrow">Shipped in v0.10.0 • Real Native Win32 C++20 Captures &amp; 11 Multi-DPI .ico Assets</span>
+      <h2 id="v0100-native-tour-heading" style="margin-top: 0.25rem;">v0.10.0 Visual Tour: Convertible UI Modes &amp; Custom Windows 11 Icon Suite</h2>
+      <p>
+        Captured directly from the shipping static <code>/MT</code> Win32 C++20 executables in <strong>RaggieSoft Installer Studio
+        <code>v0.10.0</code></strong> and <strong>MSI Prism <code>v0.10.0</code></strong>—opening maximized by default
+        (<code>SW_SHOWMAXIMIZED</code>), enforcing <code>&amp;Help</code> as the rightmost menu across every tool, and embedding
+        7-frame (<code>16px</code>&ndash;<code>256px</code>) 32-bit ARGB icons across all 12 executables and Explorer document types:
+      </p>
+      <div class="lab-grid-2x2">
+        <article class="card">
+          <a href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-classic-ui.png" target="_blank" rel="noopener">
+            <img src="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-classic-ui.png"
+                 alt="InstallerStudio.exe v0.10.0 in Mode 1 Workstation Classic showing Dark Menu Bar, grouped multi-DPI vector icon toolbar, Royal Cobalt Build split-button, flush 28px Features mini-toolbar, and 24px status bar."
+                 loading="lazy" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 0.75rem;" />
+          </a>
+          <span class="eyebrow">Mode 1 • Workstation Classic</span>
+          <h3>Owner-Drawn Menu Bar + Multi-DPI Vector Icon Toolbar</h3>
+          <p>
+            Replaces wide text-button grids with crisp DPI-scaled vector icons, vertical group dividers, split-dropdown build
+            actions, flush <code>28px</code> in-pane mini-toolbars, and a clickable <code>24px</code> status bar.
+          </p>
+        </article>
+
+        <article class="card">
+          <a href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-compact-ui.png" target="_blank" rel="noopener">
+            <img src="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-compact-ui.png"
+                 alt="InstallerStudio.exe v0.10.0 in Mode 2 Fluent Compact showing inline menu bar, centered Ctrl+P Quick Jump command search pill, and slim 38px command strip."
+                 loading="lazy" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 0.75rem;" />
+          </a>
+          <span class="eyebrow">Mode 2 • Fluent Compact (<code>Ctrl+P</code>)</span>
+          <h3>Unified Menu Row + Centered Quick Jump Search</h3>
+          <p>
+            Folds top menus and instant keyboard view/command search (<code>Ctrl+P</code>) into one compact row above a
+            <code>38px</code> action strip so tree hierarchies and code editors get maximum vertical screen space.
+          </p>
+        </article>
+
+        <article class="card">
+          <a href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-ribbon-ui.png" target="_blank" rel="noopener">
+            <img src="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-ide-ribbon-ui.png"
+                 alt="InstallerStudio.exe v0.10.0 in Mode 3 Tabbed Ribbon showing LibreOffice-style Home, Wizards, Packaging, RaggieScript, and Help category tabs with expanded 76px labeled vector command buttons."
+                 loading="lazy" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 0.75rem;" />
+          </a>
+          <span class="eyebrow">Mode 3 • Tabbed Ribbon (<code>42px</code> / <code>76px</code>)</span>
+          <h3>Toggleable Simplified &amp; Expanded Category Ribbon</h3>
+          <p>
+            Organizes authoring, wizards, packaging, signing, and scripting commands into clean category tabs—toggleable in one
+            click between a <code>42px</code> single-row strip and <code>76px</code> labeled icon tiles.
+          </p>
+        </article>
+
+        <article class="card">
+          <a href="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-icon-suite-sheet.png" target="_blank" rel="noopener">
+            <img src="https://assets.raggiesoft.com/desktop-apps/windows/apps/installer-studio/screenshots/v0100-icon-suite-sheet.png"
+                 alt="Complete 11-asset multi-DPI (16px to 256px 32-bit ARGB) Windows 11 .ico suite for InstallerStudio, SetupWizard, MsiPrism, DialogSampler, SelfExtractor, RsPatch, RsUpdate, HelpViewer, and .rsip, .rsis, and .rssc Explorer documents."
+                 loading="lazy" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 0.75rem;" />
+          </a>
+          <span class="eyebrow">11 Bespoke 7-Frame ARGB <code>.ico</code> Assets</span>
+          <h3>100% Custom App &amp; Explorer Document Icons</h3>
+          <p>
+            Every executable (<code>RT_GROUP_ICON &ge; 1</code> enforced in <code>insttests.exe</code>) and every registered
+            file type (<code>.rsip</code>, <code>.rsis</code>, <code>.rssc</code>) carries crisp <code>16px</code>&ndash;<code>256px</code>
+            Windows 11 artwork—zero generic Windows placeholder icons anywhere.
+          </p>
+        </article>
+      </div>
+      <div class="btn-row" style="margin-top: 1rem;">
+        <a class="btn btn-primary" href="https://raggiesoftstudio.com/installer-studio/screenshots">Full 24-Image v0.10.0 Visual Tour on raggiesoftstudio.com &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Installer Studio v0.10.0</a>
+      </div>
+    </section>
+
     <section aria-labelledby="vocabulary-heading">
       <span class="eyebrow">Dual-Audience UX Discipline • Technical Precision for Developers, Warm Clarity for Everyday Readers</span>
       <h2 id="vocabulary-heading" style="margin-top: 0.25rem;">Studio vs. Consumer Vocabulary Gate</h2>
@@ -433,10 +506,11 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
             <span class="eyebrow">Phase 1 Pilots Live • Suite-Wide Rollout Ready</span>
             <h3>15 Interactive Products Standardized</h3>
             <p>
-              <strong>Phase 1 Pilots Shipped:</strong> <strong>RaggieSoft Installer Studio</strong> (native static <code>/MT</code>
-              Win32 C++20 IDE + 11 bespoke multi-DPI Windows 11 icons including <code>.rsip</code>/<code>.rsis</code>/<code>.rssc</code>
-              document icons) and <strong>RaggieSoft Book Reader</strong> in <code>1:1:1</code> lockstep across
-              <code>books.raggiesoft.com</code>, Windows <code>BookReader.exe</code>, and macOS SwiftUI!
+              <strong>Phase 1 Pilots Shipped:</strong> <strong>RaggieSoft Installer Studio <code>v0.10.0</code></strong> &amp;
+              <strong>RaggieSoft MSI Prism <code>v0.10.0</code></strong> (native static <code>/MT</code> Win32 C++20 IDEs opening
+              <code>SW_SHOWMAXIMIZED</code> by default with <code>&amp;Help</code> rightmost + 11 bespoke multi-DPI Windows 11 icons
+              including <code>.rsip</code>/<code>.rsis</code>/<code>.rssc</code> document icons) and <strong>RaggieSoft Book Reader</strong>
+              in <code>1:1:1</code> lockstep across <code>books.raggiesoft.com</code>, Windows <code>BookReader.exe</code>, and macOS SwiftUI!
             </p>
             <p>
               <strong>Ready for Remaining Portfolio:</strong> Help Studio, Publishing Studio, Showcase Studio, Training Studio,
