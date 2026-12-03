@@ -1,0 +1,97 @@
+# RaggieSoft Switchable UI Shell — Portfolio Specification (`Windows` • `Web` • `Mac`) (`llms/llms-studio-adaptive-ui-modes.txt`)
+
+> **MANDATORY COLD-START INSTRUCTION FOR ALL RAGGIESOFT APP & WEB SESSIONS**:
+> Every interactive RaggieSoft application across **both** product families—all **10 RaggieSoft Studio tools** AND all **5 RaggieSoft Consumer apps** (*Book Reader*, *The Listening Room*, *Backstage*, *Launcher*, *StoreTrainer*) across **Windows**, **Web**, and **macOS / Apple**—standardizes on the **RaggieSoft Switchable UI Shell**. Never build raw Win32 text-button top grids or ad-hoc multi-row mobile button bars; wire the shared declarative command table into the platform shell below!
+> *(Note: Editorial, hub, and marketing web properties such as `raggiesoft.com`, `lore.`, `corporate.`, and `michaelpragsdale.com` remain on the slim single-row site header + `.rs-network-bar`.)*
+
+---
+
+## 1. Architectural Vision: One Declarative Command Table $\rightarrow$ Three Platforms & Three Modes (+ Focus)
+
+1. **Retiring Prototype Button Grids**:
+   - Early `v0.x` prototypes placed rows of wide text `BUTTON` controls across the top of the window (`Project Wizard...`, `New`, `Open...`, `Save`, `Validate`, `Build...`), consuming vertical laptop height and crowding mobile/split-screen layouts.
+2. **LibreOffice-Style User Choice (`Per-App` OR `Portfolio/Suite-Wide`, Zero Restart)**:
+   - Different workflows call for different top chrome: engineers love a **Classic Menu + Vector Icon Toolbar**, laptop/keyboard-first users love a **Compact Bar + `Ctrl+K`/`Ctrl+P`/`⌘K` Quick Jump**, and visual authors, readers, and listeners often prefer **Category Tabs** (Compact or Expanded)—plus a one-tap **Focus / Reading Mode** (`F11` / `⌃⌘F`) in media apps.
+   - Every interactive RaggieSoft product supports all **3 live-switchable modes** (+ optional Focus toggle) out of the box, allowing users to apply their choice **to the active app only** OR **across all RaggieSoft Studio / Consumer apps at once** with **zero restart**.
+3. **Strict Studio vs. Consumer Tone Separation (`family: "studio" | "consumer"`)**:
+   - Controlled by a single `family` flag on the shell configuration so Consumer apps **never** expose technical jargon (`AMD64`, `ARM64`, `x64`, `Windows 11`, `Registry`, `%LOCALAPPDATA%`, `.7z`, `.vtt`, `WebVTT`, `IPC`, `CDN`, `Flat-File`, `WCAG`, `Section 508`, `localStorage`, or `< / >` code brackets):
+
+| UI Element | **A. RaggieSoft Studio (`family: "studio"` — `10` Tools + `raggiesoft.dev/ui-shell`)** | **B. RaggieSoft Consumer Apps (`family: "consumer"` — `5` Apps, Zero Jargon)** |
+| :--- | :--- | :--- |
+| **Menu / Trigger** | `View -> User Interface...` (Status Bar: `UI: Workstation ▾`) | `View -> Layout Style...` (Toolbar pill: `Layout ▾`) |
+| **Mode 1 (`workstation_classic`)** | **Workstation Classic** — *Menu Bar + Grouped Vector Icon Toolbar* | **Classic Toolbar** — *Menus & Icon Buttons* |
+| **Mode 2 (`fluent_compact`)** | **Fluent Compact** — *Unified Bar + `Ctrl+P` / `⌘K` Command Search + Slim Strip* | **Compact Bar** — *Slim Bar + Quick Search* |
+| **Mode 3 (`tabbed_ribbon`)** | **Tabbed Ribbon** — *Category Tabs (`42px` Compact / `76px` Expanded)* | **Category Tabs** — *Organized Action Tabs (`Compact` / `Large Buttons`)* |
+| **Focus Toggle (`focusMode`)** | Optional distraction-free editor/canvas toggle (`F11`) | **Reading / Listening Focus** — *Hides chrome to a subtle hover/tap pill (`F11` / `⌃⌘F`)* |
+| **Apply Scope Buttons** | `Apply to <Tool>` • `Apply to All RaggieSoft Studio Apps` | `Use in <App>` • `Use Across All RaggieSoft Apps` |
+
+---
+
+## 2. Three Canonical Shared Libraries Across the Portfolio
+
+### Platform 1 — Windows Pure Win32 C++20 (`desktop-apps/studio-shared/include/`)
+Used by all 10 static `/MT` Win32 C++20 Studio IDEs (`InstallerStudio.exe`, `HelpStudio.exe`, `ShowcaseStudio.exe`, `PublishingStudio.exe`, plus `Document`, `Localization`, `Launcher`, `Audio`, and migrated `Accessibility`/`Training` Studios) and pure Win32 C++20 consumer apps (`StoreTrainer.exe`):
+- **`RaggieSoftStudioIcons.hpp`** (`raggiesoft::studio::icons`):
+  - Zero-dependency procedural GDI+ multi-DPI vector icon renderer (`16px`, `20px`, `24px`, `32px` at `100%`–`300%` Per-Monitor V2 DPI) that recolors automatically for Dark Mode, Light Mode, and Windows Contrast Themes (`SPI_GETHIGHCONTRAST`).
+  - **Zero Sparkle / Zero AI-Glyph Rule**: Uses crisp geometric domain emblems (`WizardCompass`, `PackageCubeMsi`, `SqlPrism`, `BookOpen`, `AudioWaveform`, `CheckShieldValidate`, `PlayBuild`, `UiLayoutGrid`, etc.)—NEVER `U+2728` sparkles or magic wands!
+- **`RaggieSoftStudioShell.hpp`** (`raggiesoft::studio::shell`):
+  - Projects `std::vector<StudioCommandDef>` into:
+    1. **`workstation_classic`**: `26px` owner-drawn Dark/Light/HC accessible menu bar (`Alt` mnemonics, arrow navigation, checkmarks, right-aligned shortcut hints) + `36px` vector icon toolbar with split-buttons (`[▶ Build (F5) ▾]`) and inline `COMBOBOX` slots.
+    2. **`fluent_compact`**: Unified menu bar + instant `Ctrl+P` / `Ctrl+K` Quick Jump command/view filter dialog + `38px` compact strip.
+    3. **`tabbed_ribbon`**: `30px` category tab bar + user-toggleable `42px` Compact Single-Row or `76px` Expanded Grouped Ribbon (plus optional `Show Menu Bar` toggle).
+  - Also provides reusable **flush `28px` in-pane mini-toolbars** (`MiniToolbarStrip`) and a **`24px` bottom status bar** (`StatusBarStrip`).
+
+### Platform 2 — Web & Hybrid Windows `WebView2` (`raggiesoft-servers/raggiesoft-assets/common/`)
+Used by interactive web applications (`books.raggiesoft.com`, `music.raggiesoft.com`, `backstage.raggiesoft.com`, `launcher.raggiesoft.com`, `storetrainer.raggiesoft.com`, and the top-level showcase at **`https://raggiesoft.dev/ui-shell`**) AND hybrid Windows `WebView2` desktop apps (`BookReader.exe`, `ListeningRoom.exe`, `Backstage.exe`, `RaggieSoftLauncher.exe`):
+- **`common/css/raggiesoft-ui-shell.css`** & **`common/js/raggiesoft-ui-shell.js`**:
+  - Framework-agnostic Custom Element (`<rs-ui-shell>`) + imperative `window.RaggieSoftUiShell` controller (works identically in PHP, Svelte 5, React 19, Vue 3, Lit 3, SolidJS, Alpine.js, Angular, and offline `https://*.raggiesoft.app` `WebView2` hosts).
+  - Mounts cleanly beneath `<nav class="rs-network-bar">` in standard browsers and runs full-bleed inside installed PWAs and `WebView2` desktop frames.
+  - Full WCAG 2.2 AA WAI-ARIA keyboard navigation (`role="menubar"`, roving `tabindex` `role="toolbar"`, `role="tablist"`, `Ctrl+K`/`⌘K` Quick Jump modal, `Escape` focus return), `prefers-color-scheme`, `forced-colors: active` High Contrast, and `< 768px` single-row mobile collapse.
+  - **Native `WebView2` Bridge**: Automatically detects `window.chrome.webview` to synchronize UI shell preferences with `%LOCALAPPDATA%\RaggieSoft\ui-preferences.json`, trigger native `F1` help and `F11` full-screen windowing, and match native DWM titlebar Dark/Light themes.
+
+### Platform 3 — macOS & Apple Multiplatform (`desktop-apps/mac/RaggieSoftApps/RaggieSoftCore/`)
+Used by native Apple apps (`BookReader`, `ListeningRoom`, `Backstage`, and future Mac targets):
+- **`RaggieSoftUiShell.swift`**:
+  - **Apple HIG Menu Bar Parity**: `RaggieSoftUiShellCommands: Commands` wires the exact same command table into macOS's native top-of-screen system Menu Bar (`.commands { ... }`, including `View -> Layout Style...`, `⌘K` Quick Search, and `⌃⌘F` Reading/Listening Focus) so Mac users keep standard system menus.
+  - **Switchable In-Window Mac Chrome**: `RaggieSoftUiShellContainer` live-switches the window chrome between **Classic SF Symbol Toolbar**, **Compact `⌘K` Search + Strip**, **Category Tabs (Compact / Large Buttons)**, and **Reading / Listening Focus**, while automatically adapting to native touch bars on iPhone/iPad (`horizontalSizeClass == .compact`) and Siri Remote rails on Apple TV (`#if os(tvOS)`).
+
+---
+
+## 3. Cross-App Preference Persistence & Live Sync
+
+Every platform stores preferences in a clean, comment-free JSON/storage model supporting per-app overrides (`"inherit"` default), Studio vs. Consumer family defaults, `ribbonExpanded`, and `focusMode`:
+
+```json
+{
+  "schemaVersion": 2,
+  "suiteDefaultUiMode": "workstation_classic",
+  "consumerDefaultUiMode": "workstation_classic",
+  "ribbonExpanded": false,
+  "ribbonShowMenuBar": false,
+  "toolbarDensity": "comfortable",
+  "perToolOverrides": {
+    "installer-studio": "inherit",
+    "help-studio": "inherit",
+    "showcase-studio": "inherit",
+    "publishing-studio": "inherit",
+    "book-reader": "inherit",
+    "listening-room": "inherit",
+    "backstage": "inherit",
+    "launcher": "inherit",
+    "storetrainer": "inherit"
+  }
+}
+```
+
+1. **Windows**: Persists to `%LOCALAPPDATA%\RaggieSoft\ui-preferences.json` (mirroring Studio keys to `%LOCALAPPDATA%\RaggieSoft\Studio\ui-preferences.json` for backward compatibility, with `<ExeDir>\portable-ui-preferences.json` portable override) and broadcasts `RegisterWindowMessageW(L"RaggieSoft.Studio.UiPreferencesChanged")` + `RegisterWindowMessageW(L"RaggieSoft.UiShell.PreferencesChanged")` via `HWND_BROADCAST` so all open apps morph instantaneously.
+2. **Web**: Persists to `localStorage["rs_ui_shell_prefs_v1"]` + a cross-subdomain `rs_ui_shell_prefs` cookie (`Domain=.raggiesoft.com; Path=/; Max-Age=31536000; SameSite=Lax`) and broadcasts over `BroadcastChannel("rs-ui-shell-sync")` across open tabs.
+3. **macOS**: Persists to `~/Library/Application Support/RaggieSoft/ui-preferences.json` + `@AppStorage` and broadcasts `"com.raggiesoft.uiShell.preferencesChanged"` via `DistributedNotificationCenter` across running Mac apps.
+
+---
+
+## 4. Mandatory `.ico` Resources & Private `ai-staging/` QA Gate
+
+1. **100% Multi-Resolution `.ico` Coverage on Windows**:
+   - Every compiled `.exe` binary MUST embed a multi-resolution (`16`–`256px` 32-bit ARGB PNG-compressed) `.ico` via `101 ICON "..."` in its `.rc` file, bind `SM_CXICON` + `SM_CXSMICON`, register distinct document-badge `.ico` icons (`DocumentIcon_<Ext>.ico`) for project file associations, and verify `RT_GROUP_ICON >= 1` in automated `*tests.exe` suites.
+2. **Stage Strictly to `ai-staging/` First**:
+   - Sign all first-party Windows builds with Azure Artifact Signing, pass `*tests.exe` (`x64` + `ARM64`), and stage into `$HOME/Developer/ai-staging/raggiesoft-apps/{studio,consumer}/<slug>/v<X.Y.Z>/` for Michael's hands-on VM inspection **before** promoting any binary to public `raggiesoft-assets`!

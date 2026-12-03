@@ -30,6 +30,7 @@ const buildSubdomainsDir = path.join(projectRoot, 'build');
 const ssrDir = path.join(projectRoot, '.ssr-temp');
 const workspaceLlmsDir = path.resolve(projectRoot, '../../../llms');
 const desktopAppsDir = path.resolve(projectRoot, '../../../desktop-apps');
+const commonAssetsDir = path.resolve(projectRoot, '../../raggiesoft-assets/common');
 
 /**
  * Recursively mirrors a Help Studio `out/web` static portal directory into
@@ -168,7 +169,24 @@ async function main() {
     'utf8'
   );
 
-  // 4. Copy `llms/llms-finsharp.txt` into `dist/labs/finsharp/llms-finsharp.txt` for cold-start AI sessions.
+  // 4. Copy `llms/*.txt` & production `raggiesoft-ui-shell.{js,css}` into `dist/` for `/ui-shell` & cold-start AI sessions.
+  const uiShellSpecSrc = path.join(workspaceLlmsDir, 'llms-studio-adaptive-ui-modes.txt');
+  if (fs.existsSync(uiShellSpecSrc)) {
+    const uiShellOutDir = path.join(distDir, 'ui-shell');
+    fs.mkdirSync(uiShellOutDir, { recursive: true });
+    fs.copyFileSync(uiShellSpecSrc, path.join(uiShellOutDir, 'llms-ui-shell.txt'));
+  }
+
+  const shellJsSrc = path.join(commonAssetsDir, 'js', 'raggiesoft-ui-shell.js');
+  const shellCssSrc = path.join(commonAssetsDir, 'css', 'raggiesoft-ui-shell.css');
+  if (fs.existsSync(shellJsSrc) && fs.existsSync(shellCssSrc)) {
+    for (const targetRoot of [path.join(projectRoot, 'public', 'shell'), path.join(distDir, 'shell')]) {
+      fs.mkdirSync(targetRoot, { recursive: true });
+      fs.copyFileSync(shellJsSrc, path.join(targetRoot, 'raggiesoft-ui-shell.js'));
+      fs.copyFileSync(shellCssSrc, path.join(targetRoot, 'raggiesoft-ui-shell.css'));
+    }
+  }
+
   const finSharpSpecSrc = path.join(workspaceLlmsDir, 'llms-finsharp.txt');
   if (fs.existsSync(finSharpSpecSrc)) {
     const finSharpOutDir = path.join(distDir, 'labs', 'finsharp');
@@ -208,7 +226,8 @@ async function main() {
     '',
     '> Official open-source code portal behind RaggieSoft projects (100% MIT License for code; CC BY-SA 4.0 for creative works), indexing `*.raggiesoft.dev` language portals, RaggieSoft Studio (8 Windows 11 x64 & ARM64 developer tools), and AI agent skills.',
     '',
-    '## Dedicated `*.raggiesoft.dev` RaggieSoft Reference Portals (Dogfooded via Help Studio v0.7.1)',
+    '## Dedicated `*.raggiesoft.dev` RaggieSoft Reference Portals & Top-Level Showcases',
+    '- [RaggieSoft Switchable UI Shell Showcase (`/ui-shell`)](https://raggiesoft.dev/ui-shell): Live interactive `<rs-ui-shell>` sandbox & architecture reference across Windows static `/MT` Win32 C++20 (`RaggieSoftStudioShell.hpp` + `RaggieSoftStudioIcons.hpp`), Web & Hybrid `WebView2` (`raggiesoft-ui-shell.{js,css}`), and macOS SwiftUI (`RaggieSoftUiShell.swift`) ([Cold-Start Spec](https://raggiesoft.dev/ui-shell/llms-ui-shell.txt)).',
     '- [RaggieScript v1.3 RaggieSoft Reference Portal](https://raggiescript.raggiesoft.dev): Complete three-column searchable reference documenting every function, property, global constant, `defer`, `?.`, `raggiescript.exe test`, **RaggieScript MSI** (`Engine = raggiescript-msi` + `RsscMsiCa.dll` `msi.session.*`), 23-method zero-DLL `archive.*` suite (`.7z`/`LZMA2`, `.zip`, `.rswpak`, `.cab`, `.tar.zst`, `.iso`, `.wim`), Reg-Free COM `com.generateRegFreeManifest`, `StoreScript` (`use storescript;` for StoreTrainer), `Story Crossroads` (`use crossroads;`), two-way `.NET` Host SDK (`RaggieScript.Core`), `RSWBC2` opcode, and `RSW700`-`RSW715` diagnostic across all 31 namespaces ([Portal llms.txt](https://raggiescript.raggiesoft.dev/llms.txt) | [Full Reference llms-full.txt](https://raggiescript.raggiesoft.dev/llms-full.txt)).',
     '- [Fin# (Financial Sharp) RaggieSoft Reference Portal](https://finsharp.raggiesoft.dev): Linear-type double-entry financial language (`Capital<T>`, `FIN0001`-`FIN0005`) with bidirectional narrative links to *The Eleventh Child* (`https://books.raggiesoft.com/aubrie`) ([Portal llms.txt](https://finsharp.raggiesoft.dev/llms.txt) | [Full Reference llms-full.txt](https://finsharp.raggiesoft.dev/llms-full.txt)).',
     '',

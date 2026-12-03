@@ -30,6 +30,8 @@
  * ============================================================================
  */
 
+import { renderUiShellBody } from './uiShellShowcase';
+
 export interface DevRoute {
   readonly path: string;
   readonly navLabel: string;
@@ -59,10 +61,11 @@ function renderHomeBody(): string {
         compiled by <strong>RaggieSoft Help Studio v0.7.1</strong>!).
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://raggiescript.raggiesoft.dev">RaggieScript Docs (raggiescript.raggiesoft.dev) &rarr;</a>
-        <a class="btn btn-outline" href="https://finsharp.raggiesoft.dev">Fin# Docs (finsharp.raggiesoft.dev) &rarr;</a>
+        <a class="btn btn-primary" href="/ui-shell">Switchable UI Shell Showcase &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiescript.raggiesoft.dev">RaggieScript Docs (raggiescript.raggiesoft.dev)</a>
+        <a class="btn btn-outline" href="https://finsharp.raggiesoft.dev">Fin# Docs (finsharp.raggiesoft.dev)</a>
         <a class="btn btn-outline" href="/labs">RaggieSoft Labs</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com">RaggieSoft Studio (8 Tools)</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com">RaggieSoft Studio (10 Tools)</a>
         <a class="btn btn-outline" href="https://github.com/raggiesoft">GitHub (@raggiesoft)</a>
       </div>
     </section>
@@ -116,13 +119,31 @@ function renderHomeBody(): string {
     <section aria-labelledby="projects-heading" x-data="{ filter: 'all' }">
       <h2 id="projects-heading">Flagship Engineering Suites, Compilers &amp; Platforms</h2>
       <div class="btn-row" style="margin-bottom: 1.25rem;" role="group" aria-label="Filter Engineering Efforts by Discipline">
-        <button type="button" class="btn" :class="filter === 'all' ? 'btn-primary' : 'btn-outline'" @click="filter = 'all'">All Efforts (8)</button>
+        <button type="button" class="btn" :class="filter === 'all' ? 'btn-primary' : 'btn-outline'" @click="filter = 'all'">All Efforts (9)</button>
         <button type="button" class="btn" :class="filter === 'compilers' ? 'btn-primary' : 'btn-outline'" @click="filter = 'compilers'">Compilers &amp; Labs (Fin# / RaggieScript)</button>
         <button type="button" class="btn" :class="filter === 'desktop' ? 'btn-primary' : 'btn-outline'" @click="filter = 'desktop'">RaggieSoft Studio &amp; Native Apps</button>
         <button type="button" class="btn" :class="filter === 'web' ? 'btn-primary' : 'btn-outline'" @click="filter = 'web'">Web Frameworks &amp; DevOps</button>
       </div>
 
       <div class="card-grid">
+        <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'web'" style="border: 2px solid var(--primary);">
+          <div>
+            <span class="eyebrow">Top-Level Showcase • Windows C++20 • Web &amp; WebView2 • macOS SwiftUI</span>
+            <h3>RaggieSoft Switchable UI Shell (<code>/ui-shell</code>)</h3>
+            <p>
+              Portfolio-wide adaptive menu, toolbar, and category-ribbon chrome powering all <strong>10 RaggieSoft Studio
+              workstations</strong> and all <strong>5 RaggieSoft Consumer apps</strong>. Switch live between <strong>Workstation
+              Classic</strong>, <strong>Fluent Compact (<code>Ctrl+P</code>/<code>Ctrl+K</code>/<code>&#8984;K</code>)</strong>,
+              and <strong>Tabbed Ribbon (<code>42px</code> &amp; <code>76px</code>)</strong> + <strong>Focus Mode</strong> with
+              strict zero-jargon Consumer copy and instant cross-app preference sync.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/ui-shell">Try Live UI Shell Showcase &rarr;</a>
+            <a class="btn btn-outline" href="/ui-shell/llms-ui-shell.txt">llms-ui-shell.txt</a>
+          </div>
+        </article>
+
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Flagship • Static /MT Win32 C++20 • x64 &amp; ARM64</span>
@@ -850,11 +871,19 @@ function renderNotesBody(): string {
 export const DEV_ROUTES: readonly DevRoute[] = [
   {
     path: '/',
-    navLabel: 'Engineering Hub',
-    seoTitle: 'raggiesoft.dev — Open-Source Compilers, Studio & Labs',
+    navLabel: 'Hub',
+    seoTitle: 'raggiesoft.dev — Open-Source Compilers, Studio & UI Shell',
     seoDescription:
-      'Official RaggieSoft engineering portal: 8-tool RaggieSoft Studio, RaggieScript (.rssc), Fin# linear-type compiler lab, Stardust CMS, and llms.txt skills.',
+      'Official RaggieSoft engineering portal: Switchable UI Shell, 10-tool RaggieSoft Studio, RaggieScript (.rssc), Fin# compiler lab, and llms.txt skills.',
     renderBody: renderHomeBody
+  },
+  {
+    path: '/ui-shell',
+    navLabel: 'UI Shell',
+    seoTitle: 'Switchable UI Shell (Win, Web & Mac) | raggiesoft.dev',
+    seoDescription:
+      'Live demo & architecture of the 3-mode RaggieSoft Switchable UI Shell across static C++20 Win32, Web Custom Elements, WebView2, and macOS SwiftUI.',
+    renderBody: renderUiShellBody
   },
   {
     path: '/labs',
@@ -874,26 +903,26 @@ export const DEV_ROUTES: readonly DevRoute[] = [
   },
   {
     path: '/repositories',
-    navLabel: 'GitHub Repos',
+    navLabel: 'Repos',
     seoTitle: 'Open-Source GitHub Repositories | raggiesoft.dev',
     seoDescription:
-      'Browse MIT-licensed RaggieSoft repositories on GitHub: 8-tool RaggieSoft Studio, Installer Studio (C++20), Accessibility Studio, and Fin# compiler R&D.',
+      'Browse MIT-licensed RaggieSoft repositories on GitHub: 10-tool RaggieSoft Studio, Installer Studio (C++20), Accessibility Studio, and Fin# compiler R&D.',
     renderBody: renderReposBody
   },
   {
     path: '/ai-skills',
-    navLabel: 'llms.txt & AI Skills',
+    navLabel: 'AI Skills',
     seoTitle: 'AI Agent Skills, llms.txt & SKILL.md | raggiesoft.dev',
     seoDescription:
-      'Machine-readable llms.txt, llms-full.txt, and SKILL.md endpoints for RaggieSoft Studio, RaggieScript, Training Studio, and Fin# compiler specifications.',
+      'Machine-readable llms.txt, llms-full.txt, and SKILL.md endpoints for RaggieSoft Studio, Switchable UI Shell, RaggieScript, Training Studio, and Fin#.',
     renderBody: renderAiSkillsBody
   },
   {
     path: '/notes',
-    navLabel: 'Dev Notes',
+    navLabel: 'Notes',
     seoTitle: 'Systems Architecture & Developer Notes | raggiesoft.dev',
     seoDescription:
-      'Engineering dispatches on Fin# linear-type compilers, RaggieScript bytecode VMs, monotonic Dual-Bar Suite progress, and Win32 C++20 MSI packaging.',
+      'Engineering dispatches on Switchable UI Shells, Fin# linear-type compilers, RaggieScript bytecode VMs, and static Win32 C++20 MSI packaging.',
     renderBody: renderNotesBody
   }
 ];
@@ -968,6 +997,7 @@ export function renderDevPage(routePath: string): { html: string } {
       <div class="footer-inner">
         <div class="footer-links">
           <a href="/">Engineering Hub</a>
+          <a href="/ui-shell">Switchable UI Shell</a>
           <a href="https://raggiescript.raggiesoft.dev">raggiescript.raggiesoft.dev</a>
           <a href="https://finsharp.raggiesoft.dev">finsharp.raggiesoft.dev</a>
           <a href="/labs">RaggieSoft Labs</a>

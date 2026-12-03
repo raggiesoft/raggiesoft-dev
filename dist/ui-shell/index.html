@@ -1,0 +1,447 @@
+<!doctype html>
+<!--
+  ============================================================================
+  FILE: index.html
+  PROPERTY: https://raggiesoft.dev (RaggieSoft Developer, Studio & Labs Hub)
+  STACK: Alpine.js 3 + TypeScript + Vite Static SSG
+  LICENSE: MIT License (Copyright (c) 2026 Michael P. Ragsdale / RaggieSoft)
+  ============================================================================
+  PLAIN-ENGLISH OVERVIEW FOR 100-LEVEL READERS:
+    Master HTML5 document template for `raggiesoft.dev` (updated in 1:1
+    lockstep with `raggiesoftstudio.com` and RaggieSoft's open-source & R&D
+    incubators, including `/labs` and `/labs/finsharp` for `Fin#`):
+      1. Integrates the shared RaggieSoft Network omnibar (`raggiesoft-network.css`
+         + `raggiesoft-network.js`) on desktop and collapses into a single slim
+         mobile hamburger drawer (`#header-navigation-panel`) below 768px.
+      2. Pre-rendered at build time by `scripts/prerender.mjs` so every route
+         serves complete semantic HTML5, WCAG 2.2 AA contrast tokens, and
+         OpenGraph metadata immediately.
+  ============================================================================
+-->
+<html lang="en">
+  <head>
+    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-P9RG9JVYB6');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Switchable UI Shell (Win, Web &amp; Mac) | raggiesoft.dev</title>
+    <meta name="description" content="Live demo &amp; architecture of the 3-mode RaggieSoft Switchable UI Shell across static C++20 Win32, Web Custom Elements, WebView2, and macOS SwiftUI." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://raggiesoft.dev/ui-shell" />
+    <link rel="icon" type="image/svg+xml" href="https://assets.raggiesoft.com/raggiesoft-studio/logo/raggiesoft-studio-logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="raggiesoft.dev" />
+    <meta property="og:title" content="Switchable UI Shell (Win, Web &amp; Mac) | raggiesoft.dev" />
+    <meta property="og:description" content="Live demo &amp; architecture of the 3-mode RaggieSoft Switchable UI Shell across static C++20 Win32, Web Custom Elements, WebView2, and macOS SwiftUI." />
+    <meta property="og:url" content="https://raggiesoft.dev/ui-shell" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg" />
+    <meta property="og:image:alt" content="raggiesoft.dev — RaggieSoft Open-Source Compilers, 8-Tool Studio Suite, Fin# Labs & AI Skills" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Switchable UI Shell (Win, Web &amp; Mac) | raggiesoft.dev" />
+    <meta name="twitter:description" content="Live demo &amp; architecture of the 3-mode RaggieSoft Switchable UI Shell across static C++20 Win32, Web Custom Elements, WebView2, and macOS SwiftUI." />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-studio/boxes/og-raggiesoft-studio-suite.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"raggiesoft.dev — RaggieSoft Open-Source, Studio & Compiler Engineering Hub","url":"https://raggiesoft.dev/","author":{"@type":"Person","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"}}</script>
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261203a" />
+    <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css" />
+    <script type="module" crossorigin src="/assets/index-BnT3SzYU.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CzynMS_0.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared RaggieSoft Ecosystem Network Bar (auto-hidden on < 768px in favor of single mobile hamburger) -->
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem Network">
+      <div class="rs-network-bar-inner">
+        <span class="rs-network-label">✦ RaggieSoft Network:</span>
+        <ul class="rs-network-links">
+          <li><a href="https://raggiesoft.com">🌐 Hub</a></li>
+          <li><a href="https://launcher.raggiesoft.com">🚀 Launcher</a></li>
+          <li><a href="https://raggiesoftstudio.com">🧰 RaggieSoft Studio</a></li>
+          <li><a href="https://raggiesoft.dev" aria-current="page" class="is-active">💻 Developer Hub</a></li>
+          <li><a href="https://waystation.raggiesoft.com">🔮 Directory</a></li>
+          <li><a href="https://michaelpragsdale.com">👔 Portfolio</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="app">
+    <header class="site-header" data-theme="dark">
+      <div class="header-inner">
+        <a class="brand-link" href="/" title="Open-Source Engineering • Compilers • Studio • Labs">
+          <span class="brand-title">raggiesoft.dev</span>
+        </a>
+
+        <button
+          type="button"
+          class="rs-mobile-header-toggle dev-mobile-toggle"
+          data-rs-mobile-toggle
+          data-open-label="Open developer portal and RaggieSoft network menu"
+          data-close-label="Close developer portal and RaggieSoft network menu"
+          aria-expanded="false"
+          aria-controls="header-navigation-panel"
+          aria-label="Open developer portal and RaggieSoft network menu"
+        >
+          <svg class="rs-icon-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="rs-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div id="header-navigation-panel" class="header-nav-panel" data-rs-collapsible="true">
+          <nav aria-label="Developer Portal Navigation">
+            <ul class="nav-list">
+              <li><a class="nav-link" href="/">Hub</a></li><li><a class="nav-link" href="/ui-shell" aria-current="page">UI Shell</a></li><li><a class="nav-link" href="/labs">Labs</a></li><li><a class="nav-link" href="/labs/finsharp">Fin# Lab</a></li><li><a class="nav-link" href="/repositories">Repos</a></li><li><a class="nav-link" href="/ai-skills">AI Skills</a></li><li><a class="nav-link" href="/notes">Notes</a></li>
+              <li><a class="nav-link" href="https://raggiesoftstudio.com">RaggieSoft Studio</a></li>
+              <li><a class="nav-link" href="https://github.com/raggiesoft">GitHub</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container" tabindex="-1">
+      
+    <section class="hero" aria-labelledby="ui-shell-hero">
+      <span class="eyebrow">Top-Level Cross-Platform Showcase • Windows C++20 • Web &amp; WebView2 • macOS SwiftUI</span>
+      <h1 id="ui-shell-hero">RaggieSoft Switchable UI Shell — One Adaptive Chrome Across Windows, Web &amp; Mac</h1>
+      <p class="lead">
+        Inspired by LibreOffice's <em>View &rarr; User Interface...</em> chooser and classic desktop engineering craft, the
+        <strong>RaggieSoft Switchable UI Shell</strong> replaces prototype button rows across all <strong>10 RaggieSoft Studio
+        workstations</strong> and all <strong>5 RaggieSoft Consumer apps</strong> with three live-switchable layouts—<strong>Workstation
+        Classic</strong>, <strong>Fluent Compact (<code>Ctrl+P</code> / <code>Ctrl+K</code> / <code>&#8984;K</code>)</strong>, and
+        <strong>Tabbed Ribbon (<code>42px</code> Compact &amp; <code>76px</code> Expanded)</strong>—plus distraction-free
+        <strong>Focus Mode (<code>F11</code> / <code>&#8963;&#8984;F</code>)</strong>.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#ui-shell-playground">Try Live Interactive Shell Below &darr;</a>
+        <a class="btn btn-outline" href="/ui-shell/llms-ui-shell.txt">Cold-Start Spec (llms-ui-shell.txt)</a>
+        <a class="btn btn-outline" href="https://books.raggiesoft.com/library">Live Consumer Pilot: Book Reader</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Studio Pilot: Installer Studio</a>
+      </div>
+    </section>
+
+    <section id="ui-shell-playground" aria-labelledby="playground-heading" style="margin-bottom: 2.5rem;">
+      <span class="eyebrow">Live Custom Element Sandbox • Powered by Production raggiesoft-ui-shell.{js,css}</span>
+      <h2 id="playground-heading" style="margin-top: 0.25rem;">Interactive Switchable UI Shell Playground</h2>
+      <p>
+        Every button below drives a real, live <code>&lt;rs-ui-shell&gt;</code> instance inside the preview frame. Toggle between
+        <strong>Studio (<code>family="studio"</code>)</strong> and <strong>Consumer Zero-Jargon (<code>family="consumer"</code>)</strong>
+        presets, switch UI modes or Ribbon density without reloading, press <strong>Quick Jump</strong> or <strong>UI Chooser Modal...</strong>,
+        and inspect the cross-platform <code>ui-preferences.json</code> payload in real time.
+      </p>
+
+      <div class="ui-shell-control-deck" role="region" aria-label="Interactive UI Shell Sandbox Controls">
+        <div class="ui-shell-control-row">
+          <span class="ui-shell-control-label" id="preset-group-label">1. App Family &amp; Preset:</span>
+          <div class="btn-row" role="group" aria-labelledby="preset-group-label">
+            <button type="button" class="btn btn-primary" data-shell-preset="installer-studio" aria-pressed="true">
+              Studio: Installer Studio
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-preset="book-reader" aria-pressed="false">
+              Consumer: Book Reader (Zero Jargon)
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-preset="listening-room" aria-pressed="false">
+              Consumer: Listening Room (Zero Jargon)
+            </button>
+          </div>
+        </div>
+
+        <div class="ui-shell-control-row">
+          <span class="ui-shell-control-label" id="mode-group-label">2. Live UI Mode:</span>
+          <div class="btn-row" role="group" aria-labelledby="mode-group-label">
+            <button type="button" class="btn btn-outline" data-shell-mode="workstation_classic" aria-pressed="false">
+              <span data-mode-label="classic">Workstation Classic</span>
+            </button>
+            <button type="button" class="btn btn-primary" data-shell-mode="fluent_compact" aria-pressed="true">
+              <span data-mode-label="compact">Fluent Compact</span>
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-mode="tabbed_ribbon_compact" aria-pressed="false">
+              <span data-mode-label="ribbon-compact">Tabbed Ribbon (42px)</span>
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-mode="tabbed_ribbon_expanded" aria-pressed="false">
+              <span data-mode-label="ribbon-expanded">Tabbed Ribbon (76px)</span>
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-action="quick-jump">
+              Quick Jump
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-action="chooser">
+              UI Chooser Modal...
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-action="focus" aria-pressed="false">
+              Toggle Focus Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="ui-shell-control-row">
+          <span class="ui-shell-control-label" id="palette-group-label">3. Surface Palette:</span>
+          <div class="btn-row" role="group" aria-labelledby="palette-group-label">
+            <button type="button" class="btn btn-primary" data-shell-palette="dark" aria-pressed="true">Dark Workstation</button>
+            <button type="button" class="btn btn-outline" data-shell-palette="light" aria-pressed="false">Light Paper</button>
+            <button type="button" class="btn btn-outline" data-shell-palette="sepia" aria-pressed="false">Warm Sepia</button>
+            <button type="button" class="btn btn-outline" data-shell-palette="dark-sepia" aria-pressed="false">Evening Sepia</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ui-shell-demo-window" class="ui-shell-demo-window" data-demo-palette="dark">
+        <rs-ui-shell
+          id="rs-demo-shell"
+          family="studio"
+          app-slug="demo-installer-studio"
+          app-name="RaggieSoft Installer Studio"
+          brand-icon="package-cube"
+          default-mode="fluent_compact"
+          data-rs-shell-theme="dark"
+        ></rs-ui-shell>
+
+        <div class="ui-shell-demo-workspace">
+          <div class="ui-shell-demo-main">
+            <span class="eyebrow" id="demo-ws-eyebrow">Simulated Studio Workstation Canvas • Static /MT Win32 C++20 Parity</span>
+            <h3 id="demo-ws-heading" style="margin-top: 0.2rem;">installer-studio.rsip — Visual Package Designer &amp; Validator</h3>
+            <p id="demo-ws-summary">
+              In Studio apps (<code>family="studio"</code>), the shell exposes technical engineering terminology, compiler shortcuts
+              (<code>F7</code> Build, <code>F5</code> Run Setup), target architecture selectors, and multi-DPI procedural vector icons.
+            </p>
+            <pre class="code-block" id="demo-ws-code" style="margin: 0.75rem 0 0;">[Package]
+Name           = RaggieSoft Installer Studio
+Version        = 1.0.0
+Architecture   = $(ARCH)
+BuildUniversal = true
+
+[UI]
+WizardLayout   = aerowizard
+IconFile       = ..\..\..\assets\InstallerStudio.ico</pre>
+          </div>
+
+          <aside class="ui-shell-demo-telemetry" aria-label="Live Shell State and Sync Payload">
+            <span class="eyebrow">Live Event &amp; Sync Inspector</span>
+            <p id="demo-last-event" class="ui-shell-event-pill" aria-live="polite">
+              Ready — click any menu item, toolbar icon, Ribbon tab, or Quick Jump command above.
+            </p>
+            <pre class="code-block" id="demo-prefs-json" style="margin: 0; font-size: 0.78rem;">{
+  "schemaVersion": 2,
+  "suiteDefaultUiMode": "fluent_compact",
+  "consumerDefaultUiMode": "fluent_compact",
+  "ribbonExpanded": false,
+  "perToolOverrides": {}
+}</pre>
+          </aside>
+        </div>
+
+        <div class="ui-shell-demo-statusbar" role="status" aria-live="polite">
+          <span id="demo-status-left">Ready • 0 Errors, 0 Warnings (RSG001 Clean-Room Guard Active)</span>
+          <span id="demo-status-right">Target: Universal (ARM64 + x64) • Static /MT</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="platforms-heading">
+      <span class="eyebrow">Three Native &amp; Web Stacks • Zero Bloated Frameworks • 100% Keyboard &amp; Screen-Reader Parity</span>
+      <h2 id="platforms-heading" style="margin-top: 0.25rem;">Cross-Platform Engineering Architecture</h2>
+      <div class="card-grid">
+        <article class="card" style="border: 2px solid var(--primary);">
+          <div>
+            <span class="eyebrow">Platform 1 • Windows 11 x64 &amp; ARM64 • Zero External DLLs</span>
+            <h3>Static <code>/MT</code> Win32 C++20 (<code>RaggieSoftStudioShell.hpp</code>)</h3>
+            <p>
+              Header-only native Win32 shell paired with <strong><code>RaggieSoftStudioIcons.hpp</code></strong> (40 procedural GDI+
+              vector icons rendered into crisp 32-bit premultiplied ARGB <code>HIMAGELIST</code> strips across <code>100%..250%</code>
+              <code>WM_DPICHANGED</code> scaling). Includes owner-drawn Dark/Light/High-Contrast <code>MenuBarStrip</code>,
+              <code>MiniToolbarStrip</code> (<code>28px</code>), <code>StatusBarStrip</code> (<code>24px</code>), hosted Win32
+              <code>COMBOBOX</code> slots, in-memory modal <code>Ctrl+P</code>/<code>Ctrl+K</code> Quick Jump &amp; UI Chooser dialogs,
+              and instant cross-process live sync via <code>RegisterWindowMessageW</code> (<code>HWND_BROADCAST</code>).
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/installer-studio">Pilot: Installer Studio &rarr;</a>
+            <a class="btn btn-outline" href="/ui-shell/llms-ui-shell.txt">Read C++20 API Spec</a>
+          </div>
+        </article>
+
+        <article class="card" style="border: 2px solid var(--primary);">
+          <div>
+            <span class="eyebrow">Platform 2 • Browser Subdomains &amp; Windows Hybrid WebView2</span>
+            <h3>Framework-Agnostic Custom Element (<code>&lt;rs-ui-shell&gt;</code>)</h3>
+            <p>
+              Zero-dependency Vanilla ES2022 + CSS Custom Element (<code>raggiesoft-ui-shell.{js,css}</code>) mounting cleanly inside
+              PHP 8.5 SSR (<em>Book Reader</em>), SvelteKit 2 (<em>The Listening Room</em>), Web Awesome PWA (<em>Backstage</em>),
+              Fluent UI WC (<em>Launcher</em>), and TypeScript (<em>StoreTrainer</em>). Implements WAI-ARIA <code>menubar</code>,
+              <code>toolbar</code>, and <code>tablist</code> roving <code>tabindex</code>, collapses cleanly below <code>768px</code>
+              into our single-hamburger mobile drawer, and bridges <code>window.chrome.webview</code> in hybrid Windows apps directly to
+              <code>%LOCALAPPDATA%\RaggieSoft\ui-preferences.json</code> and native Win32 <code>F11</code> fullscreen!
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://books.raggiesoft.com/library">Pilot: Web Book Reader &rarr;</a>
+            <a class="btn btn-outline" href="/shell/raggiesoft-ui-shell.js">Inspect ES2022 Source</a>
+          </div>
+        </article>
+
+        <article class="card" style="border: 2px solid var(--primary);">
+          <div>
+            <span class="eyebrow">Platform 3 • macOS, iPadOS, iOS &amp; Apple Multiplatform</span>
+            <h3>Native Apple HIG SwiftUI (<code>RaggieSoftUiShell.swift</code>)</h3>
+            <p>
+              Respects Apple Human Interface Guidelines by keeping macOS's native top-of-screen system Menu Bar intact via
+              SwiftUI <code>.commands { RaggieSoftUiShellCommands(...) }</code> while live-switching the in-window Mac toolbar
+              chrome (<code>RaggieSoftUiShellContainer</code>) between <strong>Classic Toolbar</strong>, <strong>Compact Bar
+              (<code>&#8984;K</code>)</strong>, <strong>Category Tabs</strong>, and <strong>Reading Focus
+              (<code>&#8963;&#8984;F</code>)</strong>. Synchronizes across open Mac apps via
+              <code>~/Library/Application Support/RaggieSoft/ui-preferences.json</code> + <code>DistributedNotificationCenter</code>.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="https://books.raggiesoft.com">1:1:1 Book Reader Sync</a>
+            <a class="btn btn-outline" href="/repositories">Browse Source Repos</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="vocabulary-heading">
+      <span class="eyebrow">Dual-Audience UX Discipline • Technical Precision for Developers, Warm Clarity for Everyday Readers</span>
+      <h2 id="vocabulary-heading" style="margin-top: 0.25rem;">Studio vs. Consumer Vocabulary Gate</h2>
+      <p>
+        One shared UI Shell engine powers both product families while enforcing a strict copy boundary: <strong>RaggieSoft Studio</strong>
+        uses exact engineering labels, whereas <strong>RaggieSoft Consumer</strong> properties never expose developer jargon
+        (no <em>Workstation</em>, <em>Fluent</em>, <em>76px</em>, <em>WCAG</em>, <em>ARM64</em>, or <em>localStorage</em> in consumer UI).
+      </p>
+      <div class="table-wrap">
+        <table role="table" class="rs-mobile-cards">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Shell Surface / Control</th>
+              <th scope="col" role="columnheader">RaggieSoft Studio (<code>family="studio"</code>)</th>
+              <th scope="col" role="columnheader">RaggieSoft Consumer (<code>family="consumer"</code>)</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Mode 1 (Traditional)</th>
+              <td role="cell" data-label="RaggieSoft Studio ( family=&quot;studio&quot; )"><strong>Workstation Classic</strong> (Menu Bar + 28px Icon Toolbar)</td>
+              <td role="cell" data-label="RaggieSoft Consumer ( family=&quot;consumer&quot; )"><strong>Classic Toolbar</strong> (Familiar top menus &amp; icon buttons)</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Mode 2 (Modern Default)</th>
+              <td role="cell" data-label="RaggieSoft Studio ( family=&quot;studio&quot; )"><strong>Fluent Compact</strong> (Unified Bar + <code>Ctrl+P</code> Quick Jump)</td>
+              <td role="cell" data-label="RaggieSoft Consumer ( family=&quot;consumer&quot; )"><strong>Compact Bar</strong> (Slim bar with <code>Ctrl+K</code> Quick Search)</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Mode 3 (Categorized)</th>
+              <td role="cell" data-label="RaggieSoft Studio ( family=&quot;studio&quot; )"><strong>Tabbed Ribbon</strong> (<code>42px</code> Compact Strip &amp; <code>76px</code> Expanded Tiles)</td>
+              <td role="cell" data-label="RaggieSoft Consumer ( family=&quot;consumer&quot; )"><strong>Category Tabs</strong> (Compact or Large Labeled Buttons by Activity)</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Distraction-Free Toggle</th>
+              <td role="cell" data-label="RaggieSoft Studio ( family=&quot;studio&quot; )"><strong>Focus Mode (<code>F11</code>)</strong> — Maximizes code, AST, or dialog canvas</td>
+              <td role="cell" data-label="RaggieSoft Consumer ( family=&quot;consumer&quot; )"><strong>Reading Focus (<code>F11</code> / <code>&#8963;&#8984;F</code>)</strong> — Hides toolbars while reading</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Switcher Dialog Entry</th>
+              <td role="cell" data-label="RaggieSoft Studio ( family=&quot;studio&quot; )"><em>View &rarr; User Interface...</em> (Apply to Tool vs. All Studio Apps)</td>
+              <td role="cell" data-label="RaggieSoft Consumer ( family=&quot;consumer&quot; )"><em>View &rarr; Layout Style...</em> (Use in App vs. Use Across All RaggieSoft Apps)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="rollout-heading">
+      <span class="eyebrow">Portfolio-Wide Adoption • 10 Studio Tools + 5 Consumer Apps</span>
+      <h2 id="rollout-heading" style="margin-top: 0.25rem;">Portfolio Adoption &amp; Shared Preference Schema (<code>schemaVersion: 2</code>)</h2>
+      <div class="lab-grid-2x2">
+        <article class="card">
+          <div>
+            <span class="eyebrow">Phase 1 Pilots Live • Suite-Wide Rollout Ready</span>
+            <h3>15 Interactive Products Standardized</h3>
+            <p>
+              <strong>Phase 1 Pilots Shipped:</strong> <strong>RaggieSoft Installer Studio</strong> (native static <code>/MT</code>
+              Win32 C++20 IDE + 11 bespoke multi-DPI Windows 11 icons including <code>.rsip</code>/<code>.rsis</code>/<code>.rssc</code>
+              document icons) and <strong>RaggieSoft Book Reader</strong> in <code>1:1:1</code> lockstep across
+              <code>books.raggiesoft.com</code>, Windows <code>BookReader.exe</code>, and macOS SwiftUI!
+            </p>
+            <p>
+              <strong>Ready for Remaining Portfolio:</strong> Help Studio, Publishing Studio, Showcase Studio, Training Studio,
+              Accessibility Studio, Document Studio, Localization Studio, Launcher Studio, Audio Studio, The Listening Room,
+              Backstage, RaggieSoft Launcher, and StoreTrainer. (Editorial sites like <code>raggiesoft.com</code> and
+              <code>michaelpragsdale.com</code> intentionally keep their slim single-row site headers.)
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="eyebrow">Cross-Process Sync • Windows, Web &amp; macOS</span>
+            <h3>Canonical <code>ui-preferences.json</code> Contract</h3>
+            <p>
+              Stored at <code>%LOCALAPPDATA%\RaggieSoft\ui-preferences.json</code> on Windows,
+              <code>~/Library/Application Support/RaggieSoft/ui-preferences.json</code> on macOS, and mirrored to
+              <code>.raggiesoft.com</code> + <code>BroadcastChannel</code> on the Web:
+            </p>
+            <pre class="code-block" style="margin: 0.5rem 0 0; font-size: 0.8rem;">{
+  "schemaVersion": 2,
+  "suiteDefaultUiMode": "fluent_compact",
+  "consumerDefaultUiMode": "fluent_compact",
+  "ribbonExpanded": false,
+  "perToolOverrides": {
+    "installer-studio": "workstation_classic",
+    "book-reader": "tabbed_ribbon"
+  }
+}</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+  
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="/">Engineering Hub</a>
+          <a href="/ui-shell">Switchable UI Shell</a>
+          <a href="https://raggiescript.raggiesoft.dev">raggiescript.raggiesoft.dev</a>
+          <a href="https://finsharp.raggiesoft.dev">finsharp.raggiesoft.dev</a>
+          <a href="/labs">RaggieSoft Labs</a>
+          <a href="/labs/finsharp">Fin# (Financial Sharp) Lab</a>
+          <a href="https://books.raggiesoft.com/aubrie">The Eleventh Child (/books/aubrie)</a>
+          <a href="/repositories">GitHub Repositories</a>
+          <a href="/ai-skills">llms.txt &amp; AI Skills</a>
+          <a href="/notes">Dev Notes</a>
+          <a href="/llms.txt">/llms.txt</a>
+          <a href="https://raggiesoftstudio.com">RaggieSoft Studio (8 Tools)</a>
+          <a href="https://raggiesoftstudio.com/editions">Studio Editions</a>
+          <a href="https://raggiesoftstudio.com/raggiescript">RaggieScript Playground</a>
+          <a href="https://raggiesoftstudio.com/download">Studio Download Center</a>
+          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.9.3)</a>
+          <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio (v1.0.1)</a>
+          <a href="https://raggiesoft.com">RaggieSoft Consumer Hub</a>
+          <a href="https://michaelpragsdale.com">Michael P. Ragsdale Portfolio</a>
+          <a href="https://raggiesoft.com/about/privacy">Privacy Policy</a>
+          <a href="https://raggiesoft.com/about/terms">Terms of Service</a>
+          <a href="https://raggiesoft.com/about/ai-disclaimer">AI &amp; Creative Process | RaggieSoft Governance</a>
+        </div>
+        <p>
+          Copyright &copy; 2026 Michael P. Ragsdale / RaggieSoft. All RaggieSoft code is open source under the <strong>MIT License</strong>; all creative and narrative works are licensed under <strong>CC BY-SA 4.0</strong>.
+        </p>
+        <p class="disclaimer-box">Fictitious Persons & Entities Disclaimer: All narrative characters (including Zoë Wren Brooks, Jordan Fuller, and Daniel Brooks), bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including Vectron Energy Corp., OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events across RaggieSoft creative works are works of fiction. In real life, RaggieSoft, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal creative and software imprints of Michael P. Ragsdale (not registered corporations or LLCs).</p>
+      </div>
+    </footer>
+  </div>
+    <script src="/shell/raggiesoft-ui-shell.js" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261203a" defer></script>
+  </body>
+</html>

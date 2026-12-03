@@ -12,6 +12,7 @@
 
 import Alpine from 'alpinejs';
 import { renderDevPage } from './routes';
+import { bootUiShellShowcase } from './uiShellShowcase';
 
 declare global {
   interface Window {
@@ -24,6 +25,9 @@ if (appEl && appEl.innerHTML.includes('SSR_OUTLET')) {
   const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
   appEl.innerHTML = renderDevPage(cleanPath).html;
 }
+
+// Hydrate the interactive `/ui-shell` live Custom Element playground when on `/ui-shell`.
+bootUiShellShowcase();
 
 window.Alpine = Alpine;
 Alpine.start();
