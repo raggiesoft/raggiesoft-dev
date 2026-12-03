@@ -206,7 +206,7 @@ async function main() {
   // 5. Emit umbrella `dist/llms.txt` & `dist/agents.json` in 1:1 lockstep with `raggiesoftstudio.com` & `*.raggiesoft.dev`.
   const devAgentsJson = {
     schemaVersion: '1.0',
-    publisher: 'RaggieSoft',
+    publisher: 'Michael P. Ragsdale (RaggieSoft)',
     domain: 'raggiesoft.dev',
     llmsTxt: 'https://raggiesoft.dev/llms.txt',
     llmsFullTxt: 'https://raggiesoftstudio.com/installer-studio/llms-full.txt',
