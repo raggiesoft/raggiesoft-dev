@@ -635,12 +635,12 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
             <h3>Offline-First Companion Apps &amp; Launcher</h3>
             <p>
               Cross-platform Windows 11 and Apple (macOS, iOS, iPadOS SwiftUI) consumer apps (<em>Launcher</em>, <em>Book Reader</em>,
-              <em>The Listening Room</em>, <em>Backstage</em>, and <em>StoreTrainer</em>) engineered to run 100% offline from first boot.
+              <em>The Listening Room</em>, <em>Backstage</em>, and <em>StoreTrainer 2.0</em>) engineered to run 100% offline from first boot.
             </p>
           </div>
           <div class="btn-row">
             <a class="btn btn-outline" href="https://launcher.raggiesoft.com">RaggieSoft Launcher</a>
-            <a class="btn btn-outline" href="https://storetrainer.raggiesoft.com">StoreTrainer</a>
+            <a class="btn btn-outline" href="https://storetrainer.raggiesoft.com">StoreTrainer 2.0</a>
           </div>
         </article>
 
