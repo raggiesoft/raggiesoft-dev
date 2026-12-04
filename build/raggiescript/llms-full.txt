@@ -1,4 +1,4 @@
-# RaggieScript v1.3.0 — Complete Technical Reference (llms-full.txt)
+# RaggieScript v0.1.0 — Complete Technical Reference (llms-full.txt)
 
 > Complete language, gradual type system, defer/optional-chaining/test runner, 32-namespace Standard Library (incl. Zero-DLL sql.*, StoreScript for StoreTrainer, Story Crossroads, 23-method archive.*, & Reg-Free COM), Declarative Win32 Wizard UI, Two-Way .NET Host SDK, RSWBC2 bytecode, and RSW700-RSW715 reference.
 

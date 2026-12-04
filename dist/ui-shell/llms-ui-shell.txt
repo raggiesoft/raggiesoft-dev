@@ -52,8 +52,14 @@ Used by interactive web applications (`books.raggiesoft.com`, `music.raggiesoft.
 ### Platform 3 — macOS & Apple Multiplatform (`desktop-apps/mac/RaggieSoftApps/RaggieSoftCore/`)
 Used by native Apple apps (`BookReader`, `ListeningRoom`, `Backstage`, and future Mac targets):
 - **`RaggieSoftUiShell.swift`**:
-  - **Apple HIG Menu Bar Parity**: `RaggieSoftUiShellCommands: Commands` wires the exact same command table into macOS's native top-of-screen system Menu Bar (`.commands { ... }`, including `View -> Layout Style...`, `⌘K` Quick Search, and `⌃⌘F` Reading/Listening Focus) so Mac users keep standard system menus.
+  - **Apple HIG Menu Bar Parity**: `RaggieSoftUiShellCommands: Commands` wires the exact same command table into macOS's native top-of-screen system `View` menu (`CommandGroup(after: .toolbar)`, including `View -> Layout Style...`, `⌘K` Quick Search, and `⌃⌘F` Reading/Listening Focus) so Mac users keep standard system menus (`(App Name) -> File -> Edit -> Format -> View -> [Domain] -> Window -> Help`).
   - **Switchable In-Window Mac Chrome**: `RaggieSoftUiShellContainer` live-switches the window chrome between **Classic SF Symbol Toolbar**, **Compact `⌘K` Search + Strip**, **Category Tabs (Compact / Large Buttons)**, and **Reading / Listening Focus**, while automatically adapting to native touch bars on iPhone/iPad (`horizontalSizeClass == .compact`) and Siri Remote rails on Apple TV (`#if os(tvOS)`).
+
+### Platform 4 — Linux Across All Window Managers & Desktop Environments (`desktop-apps/linux/include/`)
+Used by native `x86_64` and `aarch64` Linux applications (`GTK4`, `Qt6/KDE`, and `WebKitGTK` targets):
+- **`RaggieSoftLinuxShell.hpp`** (`raggiesoft::linux_shell`):
+  - **All-Window-Manager Survival Rule (`RSG-LINUX-WM-001`)**: `DetectWindowManagerEnvironment()` classifies Wayland & X11 tiling/standalone WMs (`Hyprland`, `Sway`, `i3`, `bspwm`, `dwm`, `awesome`, `river`, `niri`, `Openbox`, `Fluxbox`, `IceWM`, `Labwc`) as well as `KDE Plasma`, `GNOME`, `COSMIC`, `XFCE`, `Cinnamon`, `MATE`, and `LXQt`. Because tiling and standalone WMs have no global desktop menu bar and frequently disable titlebars, `LinuxShellHost` **always keeps the in-window Switchable UI Shell active** (`alwaysKeepInWindowShell = true`) while optionally exporting `GMenuModel` / `DBusMenu` on `KDE Plasma`, `MATE`, `XFCE`, and `Budgie`.
+  - **Canonical GTK4 & KDE Emitters + XDG Sync**: `EmitGtk4MenuBarXml()` and `EmitKdeXmlGuiRc()` emit canonical `_File -> _Edit -> _View -> _Go -> [Domain] -> _Tools -> _Settings -> _Window -> _Help` XML, persisted to `$XDG_CONFIG_HOME/raggiesoft/ui-preferences.json` (`~/.config/raggiesoft/ui-preferences.json` fallback, rejecting relative `XDG_CONFIG_HOME` paths per Freedesktop spec).
 
 ---
 
@@ -86,6 +92,8 @@ Every platform stores preferences in a clean, comment-free JSON/storage model su
 1. **Windows**: Persists to `%LOCALAPPDATA%\RaggieSoft\ui-preferences.json` (mirroring Studio keys to `%LOCALAPPDATA%\RaggieSoft\Studio\ui-preferences.json` for backward compatibility, with `<ExeDir>\portable-ui-preferences.json` portable override) and broadcasts `RegisterWindowMessageW(L"RaggieSoft.Studio.UiPreferencesChanged")` + `RegisterWindowMessageW(L"RaggieSoft.UiShell.PreferencesChanged")` via `HWND_BROADCAST` so all open apps morph instantaneously.
 2. **Web**: Persists to `localStorage["rs_ui_shell_prefs_v1"]` + a cross-subdomain `rs_ui_shell_prefs` cookie (`Domain=.raggiesoft.com; Path=/; Max-Age=31536000; SameSite=Lax`) and broadcasts over `BroadcastChannel("rs-ui-shell-sync")` across open tabs.
 3. **macOS**: Persists to `~/Library/Application Support/RaggieSoft/ui-preferences.json` + `@AppStorage` and broadcasts `"com.raggiesoft.uiShell.preferencesChanged"` via `DistributedNotificationCenter` across running Mac apps.
+4. **Linux (All Window Managers)**: Persists to `$XDG_CONFIG_HOME/raggiesoft/ui-preferences.json` (`~/.config/raggiesoft/ui-preferences.json` fallback) and syncs via `inotify` + `com.raggiesoft.UiShell.PreferencesChanged` D-Bus signal.
+5. **Mandatory Build-Time Gate (`raggiesoft-deployment-tools/verify-ui-shell-compliance.mjs`)**: Invoked automatically during Windows (`build-and-verify.ps1`, MSBuild `Directory.Build.props`), macOS (`scripts/verify-ui-shell.sh`), Linux (`CMakeLists.txt` `ALL` target, `build-and-verify.sh`), Web (`prerender.mjs`), and `jenna-sync.sh` builds—exiting `1` on any `RSG-MENU-ORDER`, `RSG-MAC-HIG-001`, `RSG-LINUX-WM-001`, or `RSG-CONSUMER-001` violation!
 
 ---
 
@@ -93,8 +101,11 @@ Every platform stores preferences in a clean, comment-free JSON/storage model su
 
 1. **100% Multi-Resolution `.ico` Coverage on Windows**:
    - Every compiled `.exe` binary MUST embed a multi-resolution (`16`–`256px` 32-bit ARGB PNG-compressed) `.ico` via `101 ICON "..."` in its `.rc` file, bind `SM_CXICON` + `SM_CXSMICON`, register distinct document-badge `.ico` icons (`DocumentIcon_<Ext>.ico`) for project file associations, and verify `RT_GROUP_ICON >= 1` in automated `*tests.exe` suites.
-2. **Windows Menu-Bar Convention (`&Help` Strictly Rightmost) & Unclipped Modal Buttons**:
-   - Across **every** RaggieSoft Studio and Consumer desktop application, **`&Help` MUST always be the rightmost top-level menu** (`File  View  ...  Help`). When `RaggieSoftStudioShell.hpp` auto-injects a missing `&View` menu, it inserts `&View` right after `&File` / `&Edit` and runs `std::stable_partition` so `&Help` stays rightmost. Modal dialogs (`View -> User Interface...`) MUST measure button text via `GetTextExtentPoint32W` at active DPI so product-specific labels (`"Apply to RaggieSoft Installer Studio"`) never clip horizontally.
+2. **Mandatory Cross-Platform Menu Bar Order (`RSG-MENU-ORDER` — Apple HIG, Microsoft Windows UX, Linux GNOME/KDE HIG & IBM CUA)**:
+   - Across **every** RaggieSoft Web/PWA, Windows, macOS, and Linux application, top-level menus MUST strictly obey monotonic canonical left-to-right order:
+     - **macOS System Menu Bar**: `(App Name) -> File -> Edit -> Format -> View -> [App-Specific Domain Menus] -> Window -> Help` (inject shell layout/focus controls directly into macOS's native `View` menu via `CommandGroup(after: .toolbar)`).
+     - **Windows, Web/PWA & Linux Menu Bars**: `File (10) / Library|Catalog|Music (12) -> Edit (20) -> Selection (25) -> View (30) -> Go (40) -> [App-Specific Domain Menus (50)] -> Tools (70) -> Settings/Options (80) -> Window (90) -> Help (100, STRICTLY RIGHTMOST)`.
+   - Both `RaggieSoftStudioShell.hpp` and `raggiesoft-ui-shell.js` (`buildCanonicalMenuGroups`) normalize `"Appearance"` into `"View"`, auto-create `"View"` when absent, and run a deterministic stable sort by canonical rank so **`View` NEVER renders after `Help` or domain menus** and **`Help` is ALWAYS the rightmost menu**—enforced fatally at deploy time by `jenna-sync.sh` (`RSG-MENU-ORDER`). Modal dialogs (`View -> User Interface...`) MUST measure button text via `GetTextExtentPoint32W` at active DPI so product-specific labels (`"Apply to RaggieSoft Installer Studio"`) never clip horizontally.
 3. **Default `SW_SHOWMAXIMIZED` Startup Across Studio Tools**:
    - All RaggieSoft Studio IDEs and desktop tools (`InstallerStudio.exe`, `msiprism.exe`, `DialogSampler.exe`, `rswsfx.exe`, `RaggieSoftHelp.exe`, `HelpStudio.exe`, `PublishingStudio.exe`, `ShowcaseStudio.exe`, `AccessibilityStudio.exe`, `TrainingStudio.exe`) MUST open maximized (`SW_SHOWMAXIMIZED` / `FormWindowState.Maximized`) by default on interactive launches while honoring explicit `SW_SHOWMINIMIZED` / `SW_HIDE` automation flags.
 4. **Stage Strictly to `ai-staging/` First**:

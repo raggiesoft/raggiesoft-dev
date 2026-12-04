@@ -58,7 +58,7 @@ function renderHomeBody(): string {
         and engineering stack gets its own dedicated <strong><code>&lt;project&gt;.raggiesoft.dev</code></strong> portal—starting with
         <strong><a href="https://raggiescript.raggiesoft.dev"><code>raggiescript.raggiesoft.dev</code></a></strong> and
         <strong><a href="https://finsharp.raggiesoft.dev"><code>finsharp.raggiesoft.dev</code></a></strong> (both dogfooded &amp;
-        compiled by <strong>RaggieSoft Help Studio v0.7.1</strong>!).
+        compiled by <strong>RaggieSoft Help Studio v0.1.0</strong>!).
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/ui-shell">Switchable UI Shell Showcase &rarr;</a>
@@ -71,13 +71,13 @@ function renderHomeBody(): string {
     </section>
 
     <section aria-labelledby="subdomains-heading" style="margin-bottom: 2rem;">
-      <span class="eyebrow">Dogfooded Standalone RaggieSoft Reference Portals • Compiled by Help Studio v0.7.1 (rshbuild.exe)</span>
+      <span class="eyebrow">Dogfooded Standalone RaggieSoft Reference Portals • Compiled by Help Studio v0.1.0 (rshbuild.exe)</span>
       <h2 id="subdomains-heading" style="margin-top: 0.25rem;">Live <code>*.raggiesoft.dev</code> Language &amp; API Portals</h2>
       <div class="lab-grid-2x2">
         <article class="card" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Canonical Language Reference • 17 Chapters • 275+ Indexed Calls, RaggieScript MSI, StoreScript &amp; .NET SDK</span>
-            <h3><a href="https://raggiescript.raggiesoft.dev">raggiescript.raggiesoft.dev</a> — RaggieScript v1.3 (<code>.rssc</code>)</h3>
+            <h3><a href="https://raggiescript.raggiesoft.dev">raggiescript.raggiesoft.dev</a> — RaggieScript v0.1.0 (<code>.rssc</code>)</h3>
             <p>
               Complete three-column <strong>RaggieSoft Reference Portal</strong> documenting all <strong>31 built-in namespaces</strong>,
               <code>defer</code> LIFO cleanup, <code>?.</code> optional chaining, built-in <code>raggiescript.exe test</code> runner,
@@ -147,7 +147,7 @@ function renderHomeBody(): string {
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Flagship • Static /MT Win32 C++20 • x64 &amp; ARM64</span>
-            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v0.10.0 Shipping • Archive v0.5.0&ndash;v0.10.0)</h3>
+            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v0.1.0 Shipping)</h3>
             <p>
               Zero-dependency Windows packaging &amp; servicing suite: <strong>Live Convertible Commercial UI</strong>
               (<em>Workstation Classic</em>, <em>Fluent Compact <code>Ctrl+P</code></em>, &amp; <em>Tabbed Ribbon</em>),
@@ -159,8 +159,8 @@ function renderHomeBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.10.0) &rarr;</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download/previous-versions">Previous Versions</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.1.0) &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download/previous-versions">Release Archive (v0.1.0)</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Installer Hub</a>
             <a class="btn btn-outline" href="https://github.com/raggiesoft/installer-studio">GitHub</a>
           </div>
@@ -187,7 +187,7 @@ function renderHomeBody(): string {
         <article class="card" x-show="filter === 'all' || filter === 'compilers' || filter === 'desktop'">
           <div>
             <span class="eyebrow">Shipped Multi-Target SDK • Static C++20, .NET &amp; ES2022</span>
-            <h3>RaggieScript v1.3 (.rssc) — 31-Namespace VM, StoreScript &amp; Wizard UI</h3>
+            <h3>RaggieScript v0.1.0 (.rssc) — 31-Namespace VM, StoreScript &amp; Wizard UI</h3>
             <p>
               Gradually typed curly-brace scripting &amp; declarative UI language (<code>struct</code>, <code>enum</code>,
               <code>match</code>, <code>=&gt;</code> closures, <code>defer</code>, <code>?.</code>, <code>raggiescript.exe test</code>,
@@ -207,11 +207,11 @@ function renderHomeBody(): string {
             <span class="eyebrow">8-Tool Suite • Community, Essentials, Developer &amp; Architect</span>
             <h3>RaggieSoft Studio Showcase, Compliance, Help &amp; Training</h3>
             <p>
-              Alongside Installer Studio: <strong>Showcase Studio v0.5.2</strong> (static <code>/MT</code> C++20 1990s <code>.BMP</code>,
+              Alongside Installer Studio: <strong>Showcase Studio v0.1.0</strong> (static <code>/MT</code> C++20 1990s <code>.BMP</code>,
               Windows 11 Fluent Mica &amp; <code>_support\\</code> canvas installers sharing DRY <code>RaggieSoftVisualCanvas.hpp</code>),
-              <strong>Accessibility Studio v1.0.1</strong> (.NET 11 + Monaco + SARIF CLI),
-              <strong>Help Studio v0.7.1</strong> (static <code>/MT</code> C++20 9-view IDE, <code>use help;</code> <code>RaggieScript</code>, federated search, <code>.CHM</code> &amp; WinHelp <code>.HLP</code>/<code>.CNT</code> decompilers &amp; <code>&lt;5ms</code> <code>F1</code> IPC),
-              <strong>Training Studio v0.7.1</strong> (<code>&lt;50 KB</code> proxy-proof SCORM 1.2/2004, xAPI &amp; cmi5 + <code>.pptx</code> importer), <strong>Document Studio</strong>,
+              <strong>Accessibility Studio v0.1.0</strong> (.NET 11 + Monaco + SARIF CLI),
+              <strong>Help Studio v0.1.0</strong> (static <code>/MT</code> C++20 9-view IDE, <code>use help;</code> <code>RaggieScript</code>, federated search, <code>.CHM</code> &amp; WinHelp <code>.HLP</code>/<code>.CNT</code> decompilers &amp; <code>&lt;5ms</code> <code>F1</code> IPC),
+              <strong>Training Studio v0.1.0</strong> (<code>&lt;50 KB</code> proxy-proof SCORM 1.2/2004, xAPI &amp; cmi5 + <code>.pptx</code> importer), <strong>Publishing Studio v0.1.0</strong>, <strong>Document Studio</strong>,
               <strong>Localization Studio</strong>, and <strong>Launcher Studio</strong>.
             </p>
           </div>
@@ -232,7 +232,7 @@ function renderHomeBody(): string {
           </div>
           <div class="btn-row">
             <a class="btn btn-outline" href="https://launcher.raggiesoft.com">RaggieSoft Launcher</a>
-            <a class="btn btn-outline" href="https://storetrainer.raggiesoft.com">StoreTrainer 2.0</a>
+            <a class="btn btn-outline" href="https://storetrainer.raggiesoft.com">StoreTrainer</a>
           </div>
         </article>
 
@@ -302,7 +302,7 @@ function renderLabsBody(): string {
       <div class="btn-row">
         <a class="btn btn-primary" href="/labs/finsharp">Enter Fin# (Financial Sharp) Lab &rarr;</a>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/raggiescript">RaggieScript (.rssc) Playground &rarr;</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/screenshots">v0.10.0 Convertible UI &amp; Icon Tour &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/screenshots">v0.1.0 Convertible UI &amp; Icon Tour &rarr;</a>
       </div>
     </section>
 
@@ -329,14 +329,14 @@ function renderLabsBody(): string {
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 02 • Shipped in RaggieScript v1.3 (C++20, .NET &amp; ES2022)</span>
+            <span class="status-pill">Lab Track 02 • Shipped in RaggieScript v0.1.0 (C++20, .NET &amp; ES2022)</span>
             <h3>RaggieScript (<code>.rssc</code>), <code>RsscMsiCa.dll</code> &amp; <code>msiprism.exe</code></h3>
             <p>
               Static <code>/MT</code> C++20 compiler &amp; 31-namespace VM enforcing <code>RSW701</code>&ndash;<code>RSW715</code>
               phase &amp; capability isolation (powering zero-upfront-prompt <code>Uac.Deferred</code> elevation, hybrid
               <strong>RaggieScript MSI</strong> <code>RsscMsiCa.dll</code> Custom Actions, <code>StoreScript</code>, &amp;
               <code>Story Crossroads</code>), direct relational <code>msi.*</code> SQL surgery, standalone read/write
-              <strong>RaggieSoft MSI Prism v0.10.0</strong>, and two-way <code>.NET</code> Host SDK.
+              <strong>RaggieSoft MSI Prism v0.1.0</strong>, and two-way <code>.NET</code> Host SDK.
             </p>
           </div>
           <div class="btn-row">
@@ -347,7 +347,7 @@ function renderLabsBody(): string {
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 03 • Shipped in Showcase Studio v0.5.2 (x64 &amp; ARM64)</span>
+            <span class="status-pill">Lab Track 03 • Shipped in Showcase Studio v0.1.0 (x64 &amp; ARM64)</span>
             <h3>Bespoke Full-Canvas Self-Extracting Installers (<code>_support\\</code>)</h3>
             <p>
               Static <code>/MT</code> C++20 runtime (<code>ShowcaseStub.exe</code>) &amp; compiler (<code>rssbuild.exe</code>)
@@ -363,17 +363,17 @@ function renderLabsBody(): string {
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio v0.7.0&ndash;v0.10.0</span>
+            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio v0.1.0</span>
             <h3>Convertible Commercial UI Shell, 11-Asset <code>.ico</code> Suite, Suites, Add-Ons &amp; <code>DialogSampler.exe</code></h3>
             <p>
-              Combines <code>v0.10.0</code>'s <strong>3-Mode Convertible UI Shell</strong> (per-tool or suite-wide live morphing +
+              Combines <code>v0.1.0</code>'s <strong>3-Mode Convertible UI Shell</strong> (per-tool or suite-wide live morphing +
               11 multi-DPI Windows 11 <code>.ico</code> emblems), <strong>Interactive Dialog Sampler</strong> (all 11 Wizard Styles
               &times; 7 personas), <strong>Multi-Step Suite Wizard &amp; Maintenance Hub</strong> (+ 100% Cancel LIFO rollback),
               and <strong>Read-Only Verified Add-On Installers</strong> with <code>RsPatch.exe</code> and DRY <code>RsUpdate.exe</code>!
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.10.0) &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.1.0) &rarr;</a>
           </div>
         </article>
       </div>
@@ -621,7 +621,7 @@ function renderReposBody(): string {
           <tr>
             <th scope="row">RaggieSoft Training, Help, Document, Localization, Launcher &amp; Showcase Studio</th>
             <td>Win32 C++20 &amp; .NET 11</td>
-            <td>Bandwidth-proof <code>&lt;50 KB</code> SCORM 1.2/2004/xAPI/cmi5 + <code>.pptx</code> import (<code>rstbuild v0.7.1</code>), <code>.CHM</code>/<code>.HLP</code> rescue &amp; 3-column Reference Portals (<code>Help Studio v0.7.1</code>), Tagged <code>PDF/UA-1</code>, multilingual <code>.vtt</code> gates, &amp; <code>_support\\</code> canvas installers (<code>Showcase v0.5.2</code>).</td>
+            <td>Bandwidth-proof <code>&lt;50 KB</code> SCORM 1.2/2004/xAPI/cmi5 + <code>.pptx</code> import (<code>rstbuild v0.1.0</code>), <code>.CHM</code>/<code>.HLP</code> rescue &amp; 3-column Reference Portals (<code>Help Studio v0.1.0</code>), Tagged <code>PDF/UA-1</code>, multilingual <code>.vtt</code> gates, &amp; <code>_support\\</code> canvas installers (<code>Showcase v0.1.0</code>).</td>
             <td><a href="https://raggiesoftstudio.com">8-Tool Suite</a> &bull; <a href="https://raggiesoftstudio.com/editions">Editions</a></td>
           </tr>
           <tr>
@@ -738,7 +738,7 @@ function renderAiSkillsBody(): string {
               <td>Import PowerPoint <code>.pptx</code> decks, compile bandwidth-resilient <code>&lt;50 KB</code> WCAG 2.2 AA SCORM 1.2/2004/xAPI/cmi5 packages, and audit legacy SCORM <code>.zip</code> archives.</td>
             </tr>
             <tr>
-              <th scope="row">RaggieScript v1.3 Language &amp; Multi-Target SDK (<code>.rssc</code>)</th>
+              <th scope="row">RaggieScript v0.1.0 Language &amp; Multi-Target SDK (<code>.rssc</code>)</th>
               <td>
                 <a href="/raggiescript/llms-raggiescript.txt">llms-raggiescript.txt</a> &bull;
                 <a href="https://raggiescript.raggiesoft.dev">raggiescript.raggiesoft.dev</a>
@@ -805,7 +805,7 @@ function renderNotesBody(): string {
 
       <article class="card">
         <div>
-          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Shipped in v0.10.0</span>
+          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Shipped in v0.1.0</span>
           <h3>Convertible Commercial UI Shell, Multi-DPI .ico Suite &amp; DialogSampler.exe</h3>
           <p>
             Live zero-restart switching across <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and
@@ -813,12 +813,12 @@ function renderNotesBody(): string {
             assets, default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 11-style verified Add-Ons.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Studio Suite v0.10.0</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Studio Suite v0.1.0</a>
       </article>
 
       <article class="card">
         <div>
-          <span class="eyebrow">Zero-Telemetry Cryptography • Shipped in v0.8.0</span>
+          <span class="eyebrow">Zero-Telemetry Cryptography • Shipped in v0.1.0</span>
           <h3>Offline .rswlic Edition Licensing Without Activation Servers</h3>
           <p>
             How <code>RswLicensing.hpp</code> verifies NIST P-256 ECDSA <code>.rswlic</code> certificates in <code>&lt;0.2ms</code>
@@ -1012,8 +1012,8 @@ export function renderDevPage(routePath: string): { html: string } {
           <a href="https://raggiesoftstudio.com/editions">Studio Editions</a>
           <a href="https://raggiesoftstudio.com/raggiescript">RaggieScript Playground</a>
           <a href="https://raggiesoftstudio.com/download">Studio Download Center</a>
-          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.10.0)</a>
-          <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio (v1.0.1)</a>
+          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.1.0)</a>
+          <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio (v0.1.0)</a>
           <a href="https://raggiesoft.com">RaggieSoft Consumer Hub</a>
           <a href="https://michaelpragsdale.com">Michael P. Ragsdale Portfolio</a>
           <a href="https://raggiesoft.com/about/privacy">Privacy Policy</a>
