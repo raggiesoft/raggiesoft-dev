@@ -50,22 +50,22 @@ const FICTITIOUS_DISCLAIMER =
 function renderHomeBody(): string {
   return `
     <section class="hero" aria-labelledby="dev-hero">
-      <span class="eyebrow">The Code Behind RaggieSoft's Projects • 100% Open Source (MIT Code • CC BY-SA 4.0 Creative)</span>
-      <h1 id="dev-hero">raggiesoft.dev — The Open-Source Code Behind RaggieSoft's Projects</h1>
+      <span class="eyebrow">The Engineering Behind RaggieSoft • Open Languages, Schemas &amp; Studio Architecture</span>
+      <h1 id="dev-hero">raggiesoft.dev — Compilers, Schemas &amp; Open-Source Engineering</h1>
       <p class="lead">
-        Every RaggieSoft software engine, compiler, desktop workstation, and web framework is <strong>100% open source under the
-        MIT License</strong>, paired with <strong>CC BY-SA 4.0</strong> across our novels, music, and worldbuilding. Each language
+        Explore our open-source web frameworks, compilers, and free creator tools under the <strong>MIT License</strong>,
+        open <strong>CC BY 4.0</strong> machine-readable schemas and agent skills, and our proprietary Visual Studio-style
+        <strong><a href="https://raggiesoftstudio.com">RaggieSoft Studio</a></strong> enterprise platform. Each language
         and engineering stack gets its own dedicated <strong><code>&lt;project&gt;.raggiesoft.dev</code></strong> portal—starting with
         <strong><a href="https://raggiescript.raggiesoft.dev"><code>raggiescript.raggiesoft.dev</code></a></strong> and
-        <strong><a href="https://finsharp.raggiesoft.dev"><code>finsharp.raggiesoft.dev</code></a></strong> (both dogfooded &amp;
-        compiled by <strong>RaggieSoft Help Studio v0.1.0</strong>!).
+        <strong><a href="https://finsharp.raggiesoft.dev"><code>finsharp.raggiesoft.dev</code></a></strong>.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/ui-shell">Switchable UI Shell Showcase &rarr;</a>
         <a class="btn btn-outline" href="https://raggiescript.raggiesoft.dev">RaggieScript Docs (raggiescript.raggiesoft.dev)</a>
         <a class="btn btn-outline" href="https://finsharp.raggiesoft.dev">Fin# Docs (finsharp.raggiesoft.dev)</a>
         <a class="btn btn-outline" href="/labs">RaggieSoft Labs</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com">RaggieSoft Studio (10 Tools)</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com">RaggieSoft Studio (Enterprise B2B)</a>
         <a class="btn btn-outline" href="https://github.com/raggiesoft">GitHub (@raggiesoft)</a>
       </div>
     </section>
@@ -159,10 +159,9 @@ function renderHomeBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.1.0) &rarr;</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download/previous-versions">Release Archive (v0.1.0)</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Installer Hub</a>
-            <a class="btn btn-outline" href="https://github.com/raggiesoft/installer-studio">GitHub</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com">Download v0.1.0 Technical Preview &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Installer Studio Overview</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/docs">CLI &amp; Schema Docs</a>
           </div>
         </article>
 
@@ -197,27 +196,25 @@ function renderHomeBody(): string {
           </div>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://raggiescript.raggiesoft.dev">Full Docs (raggiescript.raggiesoft.dev) &rarr;</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/raggiescript">Playground</a>
             <a class="btn btn-outline" href="/raggiescript/llms-raggiescript.txt">llms-raggiescript.txt</a>
           </div>
         </article>
 
         <article class="card" x-show="filter === 'all' || filter === 'desktop'">
           <div>
-            <span class="eyebrow">8-Tool Suite • Community, Essentials, Developer &amp; Architect</span>
-            <h3>RaggieSoft Studio Showcase, Compliance, Help &amp; Training</h3>
+            <span class="eyebrow">8-Tool B2B Platform • Community, Professional &amp; Enterprise + Free Creator Tools</span>
+            <h3>RaggieSoft Studio Platform &amp; Free Creator IDEs</h3>
             <p>
-              Alongside Installer Studio: <strong>Showcase Studio v0.1.0</strong> (static <code>/MT</code> C++20 1990s <code>.BMP</code>,
-              Windows 11 Fluent Mica &amp; <code>_support\\</code> canvas installers sharing DRY <code>RaggieSoftVisualCanvas.hpp</code>),
-              <strong>Accessibility Studio v0.1.0</strong> (.NET 11 + Monaco + SARIF CLI),
-              <strong>Help Studio v0.1.0</strong> (static <code>/MT</code> C++20 9-view IDE, <code>use help;</code> <code>RaggieScript</code>, federated search, <code>.CHM</code> &amp; WinHelp <code>.HLP</code>/<code>.CNT</code> decompilers &amp; <code>&lt;5ms</code> <code>F1</code> IPC),
-              <strong>Training Studio v0.1.0</strong> (<code>&lt;50 KB</code> proxy-proof SCORM 1.2/2004, xAPI &amp; cmi5 + <code>.pptx</code> importer), <strong>Publishing Studio v0.1.0</strong>, <strong>Document Studio</strong>,
-              <strong>Localization Studio</strong>, and <strong>Launcher Studio</strong>.
+              Alongside <strong>Installer Studio v0.1.0</strong> (Open Technical Preview), the 8-tool B2B RaggieSoft Studio
+              platform is expanding across <strong>Accessibility Studio</strong>, <strong>Document Studio</strong> (Tagged <code>PDF/UA-1</code>),
+              <strong>Training Studio</strong> (SCORM/xAPI), <strong>Help Studio</strong>, <strong>Localization Studio</strong>,
+              <strong>Launcher Studio</strong>, and <strong>Showcase Studio</strong>—paired with our <strong>100% Free MIT Creator IDEs</strong>
+              (<strong>Publishing Studio</strong> for Book Reader &amp; <strong>Audio Studio</strong> for The Listening Room).
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/showcase-studio">Showcase Studio</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/editions">8-Tool Editions Matrix</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com">Enterprise B2B Portal &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/licensing">3-Tier Licensing</a>
           </div>
         </article>
 
@@ -572,7 +569,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
               Pairing <strong>Accessibility Studio</strong>'s proven <code>.NET 11 + Monaco</code> workstation shell with a live
               <code>Fin#</code> Language Server (<code>LSP</code>), real-time T-account conservation diagrams, <code>Z-SOX-302</code>
               audit proofs, and <strong>Document Studio</strong> Tagged <code>PDF/UA-1</code> statement generation—following our
-              permanent <code>Community == 100% Architect</code> rule.
+              Visual Studio-style <code>Community</code>, <code>Professional</code>, and <code>Enterprise &amp; CI/CD</code> model.
             </p>
           </div>
         </article>
@@ -608,22 +605,16 @@ function renderReposBody(): string {
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><code>raggiesoft/installer-studio</code></th>
-            <td>Native Win32 C++20 (<code>/MT</code>)</td>
-            <td>Visual IDE (<code>InstallerStudio.exe</code>), <code>DialogSampler.exe</code> 11-style wizard gallery, <code>.rsip</code>/<code>.rsis</code> compiler (<code>instbuild.exe</code>), 11-style <code>SetupWizard.exe</code>, <code>RaggieScript MSI</code> (<code>RsscMsiCa.dll</code>), <code>embedded | side-by-side | web</code> Workload Suites, read-only verified <code>[HostApp]</code> Add-On Installers, <code>RsPatch.exe</code>, &amp; <code>msiprism.exe</code>.</td>
-            <td><a href="https://github.com/raggiesoft/installer-studio">GitHub</a> &bull; <a href="https://raggiesoftstudio.com/installer-studio">Portal</a></td>
+            <th scope="row">RaggieSoft Studio B2B Platform (8 Enterprise Tools)</th>
+            <td>Native Win32 C++20 (<code>/MT</code>) &amp; .NET 11</td>
+            <td>Proprietary Visual Studio-style EULA (<code>Community</code> Free &lt;5 devs &amp; &lt;$1M rev, <code>Professional</code>, <code>Enterprise &amp; CI/CD</code> + royalty-free runtime <code>REDIST</code>). Flagship <strong>Installer Studio v0.1.0</strong> Open Technical Preview available now; 7 sibling Studio tools in active development, backed by open CC BY 4.0 schemas &amp; <code>llms.txt</code> specs.</td>
+            <td><a href="https://raggiesoftstudio.com">Studio Portal</a> &bull; <a href="https://raggiesoftstudio.com/licensing">Licensing</a> &bull; <a href="https://raggiesoftstudio.com/docs">Schemas</a></td>
           </tr>
           <tr>
-            <th scope="row"><code>raggiesoft/accessibility-studio</code></th>
-            <td>C# / .NET 11 WinForms + Monaco</td>
-            <td>Workstation WCAG 2.2 AA &amp; Section 508 IDE, Guided Fix diffs, live contrast/reflow emulator, &amp; SARIF 2.1.0 CLI.</td>
-            <td><a href="https://github.com/raggiesoft/accessibility-studio">GitHub</a> &bull; <a href="https://raggiesoftstudio.com/accessibility-studio">Portal</a></td>
-          </tr>
-          <tr>
-            <th scope="row">RaggieSoft Training, Help, Document, Localization, Launcher &amp; Showcase Studio</th>
-            <td>Win32 C++20 &amp; .NET 11</td>
-            <td>Bandwidth-proof <code>&lt;50 KB</code> SCORM 1.2/2004/xAPI/cmi5 + <code>.pptx</code> import (<code>rstbuild v0.1.0</code>), <code>.CHM</code>/<code>.HLP</code> rescue &amp; 3-column Reference Portals (<code>Help Studio v0.1.0</code>), Tagged <code>PDF/UA-1</code>, multilingual <code>.vtt</code> gates, &amp; <code>_support\\</code> canvas installers (<code>Showcase v0.1.0</code>).</td>
-            <td><a href="https://raggiesoftstudio.com">8-Tool Suite</a> &bull; <a href="https://raggiesoftstudio.com/editions">Editions</a></td>
+            <th scope="row">Free Creator IDEs: Publishing Studio &amp; Audio Studio</th>
+            <td>Static Win32 C++20 (100% Free MIT)</td>
+            <td>Free MIT-licensed creator workstations &amp; CLIs (<code>rspub.exe</code>, <code>rsaudio.exe</code>) enabling independent authors and musicians to package BYO-Authenticode Add-Ons for <em>Book Reader</em> and <em>The Listening Room</em>.</td>
+            <td><a href="/ai-skills">Agent Skills</a> &bull; <a href="https://books.raggiesoft.com">Book Reader</a></td>
           </tr>
           <tr>
             <th scope="row">RaggieSoft Labs: <code>Fin#</code> &amp; <code>RaggieScript</code></th>
@@ -678,7 +669,7 @@ function renderAiSkillsBody(): string {
         <a class="btn btn-primary" href="/llms.txt">Open raggiesoft.dev/llms.txt</a>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/llms.txt">8-Tool Studio /llms.txt</a>
         <a class="btn btn-outline" href="/labs/finsharp/llms-finsharp.txt">Fin# Compiler Spec</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/SKILL.md">Installer SKILL.md</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/SKILL.md">Installer SKILL.md</a>
       </div>
     </section>
 
@@ -703,14 +694,14 @@ function renderAiSkillsBody(): string {
             <tr>
               <th scope="row">RaggieSoft Studio 8-Tool Suite Index</th>
               <td><a href="https://raggiesoftstudio.com/llms.txt">https://raggiesoftstudio.com/llms.txt</a></td>
-              <td>Indexes all 8 Studio tools, 4-tier <code>Community == Architect</code> licensing, and VPAT 2.5 links.</td>
+              <td>Indexes the 8 B2B RaggieSoft Studio tools, Visual Studio-style 3-tier licensing, and VPAT 2.5 links.</td>
             </tr>
             <tr>
               <th scope="row">Installer Studio (<code>.rsip</code> / <code>.rsis</code> / <code>SKILL.md</code>)</th>
               <td>
-                <a href="https://raggiesoftstudio.com/installer-studio/llms-full.txt">llms-full.txt</a> &bull;
-                <a href="https://raggiesoftstudio.com/installer-studio/SKILL.md">SKILL.md</a> &bull;
-                <a href="https://raggiesoftstudio.com/installer-studio/EDITIONS_AND_RAGGIESCRIPT.md">Editions &amp; RaggieScript</a>
+                <a href="https://raggiesoftstudio.com/llms-full.txt">llms-full.txt</a> &bull;
+                <a href="https://raggiesoftstudio.com/SKILL.md">SKILL.md</a> &bull;
+                <a href="https://raggiesoftstudio.com/docs">Developer &amp; Schema Docs</a>
               </td>
               <td>Author, JSON-lint (<code>instbuild --validate --diagnostics=json</code>), and compile <code>x64</code>/<code>ARM64</code> <code>.msi</code>, <code>.msm</code>, <code>.msp</code>, <code>sfx</code>, <code>Engine = raggiescript-msi</code> (<code>RsscMsiCa.dll</code>), read-only verified <code>[HostApp]</code> Add-On Installers, &amp; 11-style <code>embedded | side-by-side | web</code> Workload Suites.</td>
             </tr>
@@ -814,7 +805,7 @@ function renderNotesBody(): string {
             assets, default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 11-style verified Add-Ons.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Studio Suite v0.1.0</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com">Download Installer Studio v0.1.0</a>
       </article>
 
       <article class="card">
@@ -827,7 +818,7 @@ function renderNotesBody(): string {
             <code>RSW_LICENSE_KEY</code> CI secrets—automatically presenting <strong>Community Edition</strong> when no license file is present.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/editions">Read .rswlic Licensing Architecture</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/licensing">Read .rswlic Licensing Architecture</a>
       </article>
 
       <article class="card">
@@ -840,7 +831,7 @@ function renderNotesBody(): string {
             <code>git diff</code> history and AI coding agents.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/docs">Read .rsip Specification</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/docs">Read .rsip Specification</a>
       </article>
 
       <article class="card">
@@ -908,7 +899,7 @@ export const DEV_ROUTES: readonly DevRoute[] = [
     navLabel: 'Repos',
     seoTitle: 'Open-Source GitHub Repositories | raggiesoft.dev',
     seoDescription:
-      'Browse MIT-licensed RaggieSoft repositories on GitHub: 10-tool RaggieSoft Studio, Installer Studio (C++20), Accessibility Studio, and Fin# compiler R&D.',
+      'Browse open-source MIT RaggieSoft repositories on GitHub alongside public schemas and AI specs for RaggieSoft Studio, RaggieScript, and Fin#.',
     renderBody: renderReposBody
   },
   {
@@ -1009,12 +1000,12 @@ export function renderDevPage(routePath: string): { html: string } {
           <a href="/ai-skills">llms.txt &amp; AI Skills</a>
           <a href="/notes">Dev Notes</a>
           <a href="/llms.txt">/llms.txt</a>
-          <a href="https://raggiesoftstudio.com">RaggieSoft Studio (8 Tools)</a>
-          <a href="https://raggiesoftstudio.com/editions">Studio Editions</a>
-          <a href="https://raggiesoftstudio.com/raggiescript">RaggieScript Playground</a>
-          <a href="https://raggiesoftstudio.com/download">Studio Download Center</a>
-          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.1.0)</a>
-          <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio (v0.1.0)</a>
+          <a href="https://raggiesoftstudio.com">RaggieSoft Studio (8 B2B Tools)</a>
+          <a href="https://raggiesoftstudio.com/licensing">Studio Licensing</a>
+          <a href="https://raggiesoftstudio.com/trust">Trust &amp; VPAT 2.5</a>
+          <a href="https://raggiesoftstudio.com/docs">Studio Developer Docs</a>
+          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.1.0 Preview)</a>
+          <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio</a>
           <a href="https://raggiesoft.com">RaggieSoft Consumer Hub</a>
           <a href="https://michaelpragsdale.com">Michael P. Ragsdale Portfolio</a>
           <a href="https://raggiesoft.com/about/privacy">Privacy Policy</a>
@@ -1022,7 +1013,7 @@ export function renderDevPage(routePath: string): { html: string } {
           <a href="https://raggiesoft.com/about/ai-disclaimer">AI &amp; Creative Process | RaggieSoft Governance</a>
         </div>
         <p>
-          Copyright &copy; 2026 Michael P. Ragsdale / RaggieSoft. All RaggieSoft code is open source under the <strong>MIT License</strong>; all creative and narrative works are licensed under <strong>CC BY-SA 4.0</strong>.
+          Copyright &copy; 2026 Michael P. Ragsdale / RaggieSoft. Open-source web frameworks, compilers, and creator tools are licensed under the <strong>MIT License</strong>; the 8 B2B RaggieSoft Studio products are governed by the <a href="https://raggiesoftstudio.com/licensing">RaggieSoft Studio Software License Terms</a> (with CC BY 4.0 schemas &amp; specs); creative and narrative works are licensed under <strong>CC BY-SA 4.0</strong>.
         </p>
         <p class="disclaimer-box">${FICTITIOUS_DISCLAIMER}</p>
       </div>

@@ -1,26 +1,20 @@
 # RaggieSoft Open-Source Code, Compilers & Studio Engineering Hub (https://raggiesoft.dev)
 
-> Official open-source code portal behind RaggieSoft projects (100% MIT License for code; CC BY-SA 4.0 for creative works), indexing `*.raggiesoft.dev` language portals, RaggieSoft Studio (8 Windows 11 x64 & ARM64 developer tools), and AI agent skills.
+> Official engineering portal behind RaggieSoft open-source web frameworks, compilers (`Fin#`, `RaggieScript`), free MIT creator IDEs (`Publishing Studio`, `Audio Studio`), and CC BY 4.0 schemas/AI skills for the proprietary Visual Studio-style RaggieSoft Studio B2B platform.
 
 ## Dedicated `*.raggiesoft.dev` RaggieSoft Reference Portals & Top-Level Showcases
 - [RaggieSoft Switchable UI Shell Showcase (`/ui-shell`)](https://raggiesoft.dev/ui-shell): Live interactive `<rs-ui-shell>` sandbox & architecture reference across Windows static `/MT` Win32 C++20 (`RaggieSoftStudioShell.hpp` + `RaggieSoftStudioIcons.hpp`), Web & Hybrid `WebView2` (`raggiesoft-ui-shell.{js,css}`), and macOS SwiftUI (`RaggieSoftUiShell.swift`) ([Cold-Start Spec](https://raggiesoft.dev/ui-shell/llms-ui-shell.txt)).
 - [RaggieScript v0.1.0 RaggieSoft Reference Portal](https://raggiescript.raggiesoft.dev): Complete three-column searchable reference documenting every function, property, global constant, `defer`, `?.`, `raggiescript.exe test`, **RaggieScript MSI** (`Engine = raggiescript-msi` + `RsscMsiCa.dll` `msi.session.*`), 23-method zero-DLL `archive.*` suite (`.7z`/`LZMA2`, `.zip`, `.rswpak`, `.cab`, `.tar.zst`, `.iso`, `.wim`), Reg-Free COM `com.generateRegFreeManifest`, `StoreScript` (`use storescript;` for StoreTrainer), `Story Crossroads` (`use crossroads;`), two-way `.NET` Host SDK (`RaggieScript.Core`), `RSWBC2` opcode, and `RSW700`-`RSW715` diagnostic across all 31 namespaces ([Portal llms.txt](https://raggiescript.raggiesoft.dev/llms.txt) | [Full Reference llms-full.txt](https://raggiescript.raggiesoft.dev/llms-full.txt)).
 - [Fin# (Financial Sharp) RaggieSoft Reference Portal](https://finsharp.raggiesoft.dev): Linear-type double-entry financial language (`Capital<T>`, `FIN0001`-`FIN0005`) with bidirectional narrative links to *The Eleventh Child* (`https://books.raggiesoft.com/aubrie`) ([Portal llms.txt](https://finsharp.raggiesoft.dev/llms.txt) | [Full Reference llms-full.txt](https://finsharp.raggiesoft.dev/llms-full.txt)).
 
-## RaggieSoft Studio — 8-Product Suite (`Community == 100% Architect Parity`, `Essentials`, `Developer`, `Architect`)
-- [RaggieSoft Studio Suite Portal](https://raggiesoftstudio.com): Umbrella portal for all 8 Studio tools + All-Access Studio Suites (including free Studio Community).
-- [Suite-Wide Editions Matrix](https://raggiesoftstudio.com/editions)
-- [RaggieScript v0.1.0 (.rssc) Language Hub, StoreScript & Two-Way .NET Host SDK](https://raggiesoftstudio.com/raggiescript): Gradual static type binder (`struct`, `enum`, `match`, `=>` closures, `defer`, `?.`, `raggiescript.exe test`, `RSW701`-`RSW715`), `RSWBC2` SHA-256 linear stack bytecode VM, 31 built-in namespaces (incl. `StoreScript` & `Story Crossroads`), 23-method zero-DLL `archive.*` engine, declarative Win32 Wizard UI engine, `fmt`, JSON-RPC 2.0 `lsp`, two-way `.NET` Host SDK (`RaggieScript.Core`), and zero-`eval()` `ES2022` ([Full Docs](https://raggiescript.raggiesoft.dev) | [Cold-Start Spec](https://raggiesoft.dev/raggiescript/llms-raggiescript.txt)).
-- [1. RaggieSoft Installer Studio & Studio Suite (v0.1.0 Shipping)](https://raggiesoftstudio.com/installer-studio): Static `/MT` Win32 C++20 `.msi`, `.msm`, `.mst`, `.msp`, `sfx` (`rswsfx.exe`), **RaggieScript MSI** (`Engine = raggiescript-msi` + `RsscMsiCa.dll`), **RaggieScript EXE**, 11-Style Read-Only Verified Add-On Installers (`PackageKind = addon`), Multi-Step Unified Suites across all 11 Wizard Styles (`embedded | side-by-side | web`, Suite Maintenance Mode & 100% Cancel LIFO rollback), Interactive **Dialog Sampler (`DialogSampler.exe`)**, `RsPatch.exe`, DRY `RsUpdate.exe`, offline `.rswlic` licensing, & standalone read/write **RaggieSoft MSI Prism (`msiprism.exe`)** ([Suite Downloads](https://raggiesoftstudio.com/download) | [Release Archive](https://raggiesoftstudio.com/download/previous-versions)).
-- [2. RaggieSoft Showcase Studio (v0.1.0)](https://raggiesoftstudio.com/showcase-studio): 1990s `.BMP` (with UIA safeguards) & Windows 11 Fluent Mica launchpads + bespoke `_support\` self-extracting canvas installers.
-- [3. RaggieSoft Launcher Studio](https://raggiesoftstudio.com/launcher-studio): Branded zero-account desktop hubs & SHA-256 + Authenticode static-CDN updaters.
-- [4. RaggieSoft Help Studio (v0.1.0)](https://raggiesoftstudio.com/help-studio): Static `/MT` Win32 C++20 9-view IDE, `use help;` RaggieScript sandbox, offline `.rswlic` P-256 licensing, Cross-Suite Federated Search, `.CHM` (`ITSF/LZX`) & WinHelp `.HLP`/`.CNT` (`LZ77`) decompiler, Word `MsoNormal` sanitizer, standalone three-column RaggieSoft Reference Portal exporter, & `<5ms` Named Pipe `F1` help suite (`rshbuild.exe`, `HelpStudio.exe`, `RaggieSoftHelp.exe`).
-- [5. RaggieSoft Training Studio (v0.1.0)](https://raggiesoftstudio.com/training-studio): `<50 KB` proxy-proof WCAG 2.2 AA SCORM 1.2, 2004, xAPI & cmi5 compiler (`rstbuild`).
-- [6. RaggieSoft Document Studio](https://raggiesoftstudio.com/document-studio): Deterministic ISO 14289-1 Tagged `PDF/UA-1` & Section 508 form compiler.
-- [7. RaggieSoft Localization Studio](https://raggiesoftstudio.com/localization-studio): Multilingual `.RESX`, `XLIFF 2.1`, `.rsip`, `.rstp` & `<=22 CPS` WebVTT compliance IDE.
-- [8. RaggieSoft Accessibility Studio (v0.1.0)](https://raggiesoftstudio.com/accessibility-studio): `.NET 11` + Monaco WCAG 2.2 AA refactoring IDE & SARIF 2.1.0 CLI (`a11y.raggiesoft.com` 301s here).
-- [9. RaggieSoft Publishing Studio (v0.1.0 — 100% Free MIT)](https://raggiesoftstudio.com/publishing-studio): Static `/MT` Win32 C++20 creator IDE & CLI (`rspub.exe`) for RaggieSoft Book Reader with `.epub`/`.docx`/Markdown import, Story Crossroads branch graph, and BYO-Authenticode (`RSP040`) Add-On packaging.
-- [10. RaggieSoft Audio Studio (Architecture Preview — 100% Free MIT)](https://raggiesoftstudio.com/audio-studio): Creator IDE & CLI (`rsaudio.exe`) for The Listening Room with visual waveform `.vtt` sync and BYO-Authenticode (`RSA040`) HQ Album Add-On packaging.
+## RaggieSoft Studio — 8-Product Enterprise B2B Platform (`Community` Free <5 Devs & <$1M Rev • `Professional` • `Enterprise & CI/CD`)
+- [RaggieSoft Studio B2B Portal](https://raggiesoftstudio.com): Unified software packaging, compile-time WCAG 2.2 AA / PDF-UA compliance, offline help, and training platform.
+- [Executive & Procurement Brief](https://raggiesoftstudio.com/why-switch)
+- [Trust, Security & VPAT 2.5 Center](https://raggiesoftstudio.com/trust)
+- [Visual Studio-Style Licensing & Path to v1.0 GA](https://raggiesoftstudio.com/licensing)
+- [1. RaggieSoft Installer Studio (v0.1.0 Open Technical Preview — Available Now)](https://raggiesoftstudio.com/installer-studio): Static `/MT` Win32 C++20 `.msi`, `.msm`, `.mst`, `.msp`, `sfx` (`rswsfx.exe`), **RaggieScript MSI** (`RsscMsiCa.dll`), **RaggieScript EXE**, 11-Style Read-Only Verified Add-On Installers, Multi-Step Unified Suites, Interactive **Dialog Sampler (`DialogSampler.exe`)**, `RsPatch.exe`, `RsUpdate.exe`, offline ECDSA P-256 `.rswlic` licensing, & **RaggieSoft MSI Prism (`msiprism.exe`)**.
+- [2–8. Sibling Enterprise Studio Tools (In Active Development)](https://raggiesoftstudio.com/#platform): Accessibility Studio (`/accessibility-studio`), Document Studio (`PDF/UA-1`), Training Studio (SCORM/xAPI), Help Studio (`.CHM`/`.HLP` migration & `F1` IPC), Localization Studio, Launcher Studio, and Showcase Studio.
+- Free MIT Creator Ecosystem Tools: **RaggieSoft Publishing Studio** (`rspub.exe` for Book Reader) and **RaggieSoft Audio Studio** (`rsaudio.exe` for The Listening Room).
 
 ## RaggieSoft Labs (`/labs` & `/labs/finsharp`)
 - [RaggieSoft Labs Overview](https://raggiesoft.dev/labs)
@@ -29,8 +23,8 @@
 
 ## AI Agent Skills & Machine-Readable Endpoints
 - [RaggieSoft Studio Suite Summary](https://raggiesoftstudio.com/llms.txt)
-- [Installer Studio Full Schema Reference](https://raggiesoftstudio.com/installer-studio/llms-full.txt)
-- [Installer Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/installer-studio/SKILL.md)
+- [Installer Studio Full Schema Reference](https://raggiesoftstudio.com/llms-full.txt)
+- [Installer Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/SKILL.md)
 - [Help Studio Full Schema Reference](https://raggiesoftstudio.com/help-studio/llms-full.txt)
 - [Help Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/help-studio/SKILL.md)
 - [Showcase Studio Full Schema Reference](https://raggiesoftstudio.com/showcase-studio/llms-full.txt)
@@ -40,8 +34,6 @@
 - [Training Studio Full Schema Reference](https://raggiesoftstudio.com/training-studio/llms-full.txt)
 
 ## Public GitHub Repositories (@raggiesoft)
-- https://github.com/raggiesoft/installer-studio
-- https://github.com/raggiesoft/accessibility-studio
 - https://github.com/raggiesoft/stardust-engine-cms
 - https://github.com/raggiesoft/storetrainer
 - https://github.com/raggiesoft/raggiesoft-deployment-tools
