@@ -161,7 +161,7 @@ function renderHomeBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com">Download Open Technical Preview &rarr;</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/download">Download Open Technical Preview &rarr;</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Installer Studio Overview</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/docs">CLI &amp; Schema Docs</a>
           </div>
@@ -215,8 +215,10 @@ function renderHomeBody(): string {
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com">Enterprise B2B Portal &rarr;</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/platform">8-Tool Platform Roadmap &rarr;</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/licensing">3-Tier Licensing</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/about">About &amp; Ecosystem</a>
+            <a class="btn btn-outline" href="https://michaelpragsdale.com/raggiesoft-studio">Architect Explainer</a>
           </div>
         </article>
 
