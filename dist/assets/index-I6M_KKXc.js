@@ -555,19 +555,21 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Flagship • Static /MT Win32 C++20 • x64 &amp; ARM64</span>
-            <h3>RaggieSoft Installer Studio &amp; Studio Suite (v0.1.0 Shipping)</h3>
+            <h3>RaggieSoft Installer Studio &amp; Studio Suite (Open Technical Preview 1)</h3>
             <p>
               Zero-dependency Windows packaging &amp; servicing suite: <strong>Live Convertible Commercial UI</strong>
               (<em>Workstation Classic</em>, <em>Fluent Compact <code>Ctrl+P</code></em>, &amp; <em>Tabbed Ribbon</em>),
-              <strong>11 Multi-DPI <code>16px</code>&ndash;<code>256px</code> <code>.ico</code> Assets</strong>,
+              <strong>Welcome Start Page, 7 Templates &amp; 6-Step Project Advisor</strong>,
               <strong>Interactive Dialog Sampler (<code>DialogSampler.exe</code>)</strong>, <strong>All 11 Wizard Styles</strong>,
               <strong>Read-Only Verified Add-Ons</strong>, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>),
               <strong>Multi-Step Unified Suites</strong>, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>,
-              offline ECDSA <code>.rswlic</code> licensing, <code>msiprism.exe</code>, <code>rswsfx.exe</code>, &amp; <code>RaggieSoftHelp.exe</code>.
+              offline ECDSA <code>.rswlic</code> licensing, free <code>MPL-2.0</code> <strong>RaggieSoft Prism</strong>
+              (<code>msiprism.exe</code> SQL &amp; Two-MSI <code>.MSP</code> Patch Builder) + <strong>RaggieSoft Capsule</strong>
+              (<code>rswsfx.exe</code>), &amp; 20-chapter <code>RaggieSoftHelp.exe</code>.
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com">Download v0.1.0 Technical Preview &rarr;</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com">Download Open Technical Preview &rarr;</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Installer Studio Overview</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/docs">CLI &amp; Schema Docs</a>
           </div>
@@ -613,7 +615,7 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
             <span class="eyebrow">8-Tool B2B Platform • Community, Professional &amp; Enterprise + Free Creator Tools</span>
             <h3>RaggieSoft Studio Platform &amp; Free Creator IDEs</h3>
             <p>
-              Alongside <strong>Installer Studio v0.1.0</strong> (Open Technical Preview), the 8-tool B2B RaggieSoft Studio
+              Alongside <strong>Installer Studio (Open Technical Preview 1)</strong>, the 8-tool B2B RaggieSoft Studio
               platform is expanding across <strong>Accessibility Studio</strong>, <strong>Document Studio</strong> (Tagged <code>PDF/UA-1</code>),
               <strong>Training Studio</strong> (SCORM/xAPI), <strong>Help Studio</strong>, <strong>Localization Studio</strong>,
               <strong>Launcher Studio</strong>, and <strong>Showcase Studio</strong>—paired with our <strong>100% Free MIT Creator IDEs</strong>
@@ -734,8 +736,8 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
               Static <code>/MT</code> C++20 compiler &amp; 31-namespace VM enforcing <code>RSW701</code>&ndash;<code>RSW715</code>
               phase &amp; capability isolation (powering zero-upfront-prompt <code>Uac.Deferred</code> elevation, hybrid
               <strong>RaggieScript MSI</strong> <code>RsscMsiCa.dll</code> Custom Actions, <code>StoreScript</code>, &amp;
-              <code>Story Crossroads</code>), direct relational <code>msi.*</code> SQL surgery, standalone read/write
-              <strong>RaggieSoft MSI Prism v0.1.0</strong>, and two-way <code>.NET</code> Host SDK.
+              <code>Story Crossroads</code>), direct relational <code>msi.*</code> SQL surgery, standalone <code>MPL-2.0</code>
+              <strong>RaggieSoft Prism</strong> (64-bit SQL editor &amp; Two-MSI <code>.MSP</code> Patch Builder), and two-way <code>.NET</code> Host SDK.
             </p>
           </div>
           <div class="btn-row">
@@ -762,17 +764,17 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio v0.1.0</span>
+            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio (Open Technical Preview 1)</span>
             <h3>Convertible Commercial UI Shell, 11-Asset <code>.ico</code> Suite, Suites, Add-Ons &amp; <code>DialogSampler.exe</code></h3>
             <p>
-              Combines <code>v0.1.0</code>'s <strong>3-Mode Convertible UI Shell</strong> (per-tool or suite-wide live morphing +
+              Combines the <strong>3-Mode Convertible UI Shell</strong> (per-tool or suite-wide live morphing +
               11 multi-DPI Windows 11 <code>.ico</code> emblems), <strong>Interactive Dialog Sampler</strong> (all 11 Wizard Styles
               &times; 7 personas), <strong>Multi-Step Suite Wizard &amp; Maintenance Hub</strong> (+ 100% Cancel LIFO rollback),
               and <strong>Read-Only Verified Add-On Installers</strong> with <code>RsPatch.exe</code> and DRY <code>RsUpdate.exe</code>!
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (v0.1.0) &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Suite Download Center (Open Preview) &rarr;</a>
           </div>
         </article>
       </div>
@@ -994,7 +996,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
           <tr>
             <th scope="row">RaggieSoft Studio B2B Platform (8 Enterprise Tools)</th>
             <td>Native Win32 C++20 (<code>/MT</code>) &amp; .NET 11</td>
-            <td>Proprietary Commercial &amp; Community EULA (<code>Community</code> Free &lt;5 devs &amp; &lt;$1M rev, <code>Professional</code>, <code>Enterprise &amp; CI/CD</code> + royalty-free runtime <code>REDIST</code>). Flagship <strong>Installer Studio v0.1.0</strong> Open Technical Preview available now; 7 sibling Studio tools in active development, backed by open CC BY 4.0 schemas &amp; <code>llms.txt</code> specs.</td>
+            <td>Common Paper SLA v1.1 (<code>Community</code> Free &lt;5 devs &amp; &lt;$1M rev, <code>Professional</code>, <code>Enterprise &amp; CI/CD</code> + royalty-free runtime <code>REDIST</code>). Flagship <strong>Installer Studio (Open Technical Preview 1)</strong> available now alongside <code>MPL-2.0</code> open-source <strong>RaggieSoft Prism</strong> &amp; <strong>RaggieSoft Capsule</strong> and CC BY 4.0 schemas.</td>
             <td><a href="https://raggiesoftstudio.com">Studio Portal</a> &bull; <a href="https://raggiesoftstudio.com/licensing">Licensing</a> &bull; <a href="https://raggiesoftstudio.com/docs">Schemas</a></td>
           </tr>
           <tr>
@@ -1170,7 +1172,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
 
       <article class="card">
         <div>
-          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Shipped in v0.1.0</span>
+          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Open Technical Preview 1</span>
           <h3>Convertible Commercial UI Shell, Multi-DPI .ico Suite &amp; DialogSampler.exe</h3>
           <p>
             Live zero-restart switching across <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and
@@ -1178,7 +1180,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
             assets, default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 11-style verified Add-Ons.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com">Download Installer Studio v0.1.0</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com">Download Installer Studio Preview</a>
       </article>
 
       <article class="card">
@@ -1304,7 +1306,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
           <a href="https://raggiesoftstudio.com/licensing">Studio Licensing</a>
           <a href="https://raggiesoftstudio.com/trust">Trust &amp; VPAT 2.5</a>
           <a href="https://raggiesoftstudio.com/docs">Studio Developer Docs</a>
-          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (v0.1.0 Preview)</a>
+          <a href="https://raggiesoftstudio.com/installer-studio">Installer Studio (Open Preview)</a>
           <a href="https://raggiesoftstudio.com/accessibility-studio">Accessibility Studio</a>
           <a href="https://raggiesoft.com">RaggieSoft Consumer Hub</a>
           <a href="https://michaelpragsdale.com">Michael P. Ragsdale Portfolio</a>
