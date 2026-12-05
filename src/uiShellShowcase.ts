@@ -463,8 +463,8 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
         </article>
       </div>
       <div class="btn-row" style="margin-top: 1rem;">
-        <a class="btn btn-primary" href="https://raggiesoftstudio.com/installer-studio/screenshots">Full 24-Image v0.1.0 Visual Tour on raggiesoftstudio.com &rarr;</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Installer Studio v0.1.0</a>
+        <a class="btn btn-primary" href="https://raggiesoftstudio.com/installer-studio#gallery">Visual Tour on raggiesoftstudio.com/installer-studio &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/products">All 10 Studio Products</a>
       </div>
     </section>
 

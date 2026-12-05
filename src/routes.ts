@@ -204,20 +204,20 @@ function renderHomeBody(): string {
 
         <article class="card" x-show="filter === 'all' || filter === 'desktop'">
           <div>
-            <span class="eyebrow">8-Tool B2B Platform • Community, Professional &amp; Enterprise + Free Creator Tools</span>
-            <h3>RaggieSoft Studio Platform &amp; Free Creator IDEs</h3>
+            <span class="eyebrow">10-Product Ecosystem • 8 Enterprise B2B Workstations + 2 Free MIT Creator IDEs</span>
+            <h3>RaggieSoft Studio Ecosystem (raggiesoftstudio.com)</h3>
             <p>
-              Alongside <strong>Installer Studio (Open Technical Preview 1)</strong>, the 8-tool B2B RaggieSoft Studio
-              platform is expanding across <strong>Accessibility Studio</strong>, <strong>Document Studio</strong> (Tagged <code>PDF/UA-1</code>),
-              <strong>Training Studio</strong> (SCORM/xAPI), <strong>Help Studio</strong>, <strong>Localization Studio</strong>,
-              <strong>Launcher Studio</strong>, and <strong>Showcase Studio</strong>—paired with our <strong>100% Free MIT Creator IDEs</strong>
-              (<strong>Publishing Studio</strong> for Book Reader &amp; <strong>Audio Studio</strong> for The Listening Room).
+              Cohesive ten-product native Windows 11 <code>x64</code> &amp; <code>ARM64</code> ecosystem: <strong>Installer Studio</strong>
+              (Open Technical Preview 1), <strong>Launcher Studio</strong>, <strong>Showcase Studio</strong>,
+              <strong>Accessibility Studio</strong>, <strong>Document Studio</strong> (Tagged <code>PDF/UA-1</code>),
+              <strong>Training Studio</strong> (SCORM/xAPI/cmi5), <strong>Help Studio</strong>, and <strong>Localization Studio</strong>—paired
+              with <strong>100% Free MIT Creator IDEs</strong> (<strong>Publishing Studio</strong> &amp; <strong>Audio Studio</strong>).
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/platform">8-Tool Platform Roadmap &rarr;</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/licensing">3-Tier Licensing</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/about">About &amp; Ecosystem</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/products">Explore All 10 Products &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/platform">Shared Suite Architecture</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/licensing">Suite Licensing</a>
             <a class="btn btn-outline" href="https://michaelpragsdale.com/raggiesoft-studio">Architect Explainer</a>
           </div>
         </article>
@@ -304,7 +304,7 @@ function renderLabsBody(): string {
       <div class="btn-row">
         <a class="btn btn-primary" href="/labs/finsharp">Enter Fin# (Financial Sharp) Lab &rarr;</a>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/raggiescript">RaggieScript (.rssc) Playground &rarr;</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio/screenshots">v0.1.0 Convertible UI &amp; Icon Tour &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio#gallery">v0.1.0 Convertible UI &amp; Icon Tour &rarr;</a>
       </div>
     </section>
 
@@ -671,9 +671,9 @@ function renderAiSkillsBody(): string {
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/llms.txt">Open raggiesoft.dev/llms.txt</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/llms.txt">8-Tool Studio /llms.txt</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/llms.txt">10-Tool Studio /llms.txt</a>
         <a class="btn btn-outline" href="/labs/finsharp/llms-finsharp.txt">Fin# Compiler Spec</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/SKILL.md">Installer SKILL.md</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/SKILL.md">Studio Ecosystem SKILL.md</a>
       </div>
     </section>
 
@@ -696,16 +696,20 @@ function renderAiSkillsBody(): string {
               <td>Maps all RaggieSoft open-source repositories, 8 Studio tools, RaggieScript, and Labs in one compact token budget.</td>
             </tr>
             <tr>
-              <th scope="row">RaggieSoft Studio 8-Tool Suite Index</th>
-              <td><a href="https://raggiesoftstudio.com/llms.txt">https://raggiesoftstudio.com/llms.txt</a></td>
-              <td>Indexes the 8 B2B RaggieSoft Studio tools, organization-scaled 3-tier licensing, and VPAT 2.5 links.</td>
+              <th scope="row">RaggieSoft Studio 10-Product Ecosystem Index</th>
+              <td>
+                <a href="https://raggiesoftstudio.com/llms.txt">llms.txt</a> &bull;
+                <a href="https://raggiesoftstudio.com/llms-full.txt">llms-full.txt</a> &bull;
+                <a href="https://raggiesoftstudio.com/SKILL.md">SKILL.md</a>
+              </td>
+              <td>Indexes all 10 RaggieSoft Studio products (<code>/products</code>), shared CLI flags, 15 <code>CC BY 4.0</code> schemas, 3-tier B2B + MIT creator licensing, and VPAT 2.5 links.</td>
             </tr>
             <tr>
               <th scope="row">Installer Studio (<code>.rsip</code> / <code>.rsis</code> / <code>SKILL.md</code>)</th>
               <td>
-                <a href="https://raggiesoftstudio.com/llms-full.txt">llms-full.txt</a> &bull;
-                <a href="https://raggiesoftstudio.com/SKILL.md">SKILL.md</a> &bull;
-                <a href="https://raggiesoftstudio.com/docs">Developer &amp; Schema Docs</a>
+                <a href="https://raggiesoftstudio.com/installer-studio/llms-full.txt">llms-full.txt</a> &bull;
+                <a href="https://raggiesoftstudio.com/installer-studio/SKILL.md">SKILL.md</a> &bull;
+                <a href="https://raggiesoftstudio.com/installer-studio">Product Page</a>
               </td>
               <td>Author, JSON-lint (<code>instbuild --validate --diagnostics=json</code>), and compile <code>x64</code>/<code>ARM64</code> <code>.msi</code>, <code>.msm</code>, <code>.msp</code>, <code>sfx</code>, <code>Engine = raggiescript-msi</code> (<code>RsscMsiCa.dll</code>), read-only verified <code>[HostApp]</code> Add-On Installers, &amp; 11-style <code>embedded | side-by-side | web</code> Workload Suites.</td>
             </tr>
@@ -748,7 +752,10 @@ function renderAiSkillsBody(): string {
             </tr>
             <tr>
               <th scope="row">Accessibility Studio Headless SARIF 2.1.0 CLI</th>
-              <td><a href="https://raggiesoftstudio.com/accessibility-studio/docs">raggiesoftstudio.com/accessibility-studio/docs</a></td>
+              <td>
+                <a href="https://raggiesoftstudio.com/accessibility-studio/llms-full.txt">llms-full.txt</a> &bull;
+                <a href="https://raggiesoftstudio.com/accessibility-studio/SKILL.md">SKILL.md</a>
+              </td>
               <td>Integrates headless WCAG 2.2 AA &amp; Section 508 DOM/source audits into agent-driven CI/CD remediation loops.</td>
             </tr>
           </tbody>
@@ -809,7 +816,7 @@ function renderNotesBody(): string {
             assets, default <code>SW_SHOWMAXIMIZED</code> startup, rightmost <code>&amp;Help</code> menus, and 11-style verified Add-Ons.
           </p>
         </div>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com">Download Installer Studio Preview</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Explore Installer Studio</a>
       </article>
 
       <article class="card">
@@ -1004,7 +1011,7 @@ export function renderDevPage(routePath: string): { html: string } {
           <a href="/ai-skills">llms.txt &amp; AI Skills</a>
           <a href="/notes">Dev Notes</a>
           <a href="/llms.txt">/llms.txt</a>
-          <a href="https://raggiesoftstudio.com">RaggieSoft Studio (8 B2B Tools)</a>
+          <a href="https://raggiesoftstudio.com/products">RaggieSoft Studio (10-Tool Suite)</a>
           <a href="https://raggiesoftstudio.com/licensing">Studio Licensing</a>
           <a href="https://raggiesoftstudio.com/trust">Trust &amp; VPAT 2.5</a>
           <a href="https://raggiesoftstudio.com/docs">Studio Developer Docs</a>
