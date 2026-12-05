@@ -230,7 +230,7 @@ async function main() {
   const devLlmsTxt = [
     '# RaggieSoft Open-Source Code, Compilers & Studio Engineering Hub (https://raggiesoft.dev)',
     '',
-    '> Official engineering portal behind RaggieSoft open-source web frameworks, compilers (`Fin#`, `RaggieScript`), free MIT creator IDEs (`Publishing Studio`, `Audio Studio`), and CC BY 4.0 schemas/AI skills for the proprietary Visual Studio-style RaggieSoft Studio B2B platform.',
+    '> Official engineering portal behind RaggieSoft open-source web frameworks, compilers (`Fin#`, `RaggieScript`), free MIT creator IDEs (`Publishing Studio`, `Audio Studio`), and CC BY 4.0 schemas/AI skills for the proprietary RaggieSoft Studio B2B platform.',
     '',
     '## Dedicated `*.raggiesoft.dev` RaggieSoft Reference Portals & Top-Level Showcases',
     '- [RaggieSoft Switchable UI Shell Showcase (`/ui-shell`)](https://raggiesoft.dev/ui-shell): Live interactive `<rs-ui-shell>` sandbox & architecture reference across Windows static `/MT` Win32 C++20 (`RaggieSoftStudioShell.hpp` + `RaggieSoftStudioIcons.hpp`), Web & Hybrid `WebView2` (`raggiesoft-ui-shell.{js,css}`), and macOS SwiftUI (`RaggieSoftUiShell.swift`) ([Cold-Start Spec](https://raggiesoft.dev/ui-shell/llms-ui-shell.txt)).',
@@ -241,7 +241,7 @@ async function main() {
     '- [RaggieSoft Studio B2B Portal](https://raggiesoftstudio.com): Unified software packaging, compile-time WCAG 2.2 AA / PDF-UA compliance, offline help, and training platform.',
     '- [Executive & Procurement Brief](https://raggiesoftstudio.com/why-switch)',
     '- [Trust, Security & VPAT 2.5 Center](https://raggiesoftstudio.com/trust)',
-    '- [Visual Studio-Style Licensing & Path to v1.0 GA](https://raggiesoftstudio.com/licensing)',
+    '- [Commercial & Community Licensing + Path to v1.0 GA](https://raggiesoftstudio.com/licensing)',
     '- [1. RaggieSoft Installer Studio (v0.1.0 Open Technical Preview — Available Now)](https://raggiesoftstudio.com/installer-studio): Static `/MT` Win32 C++20 `.msi`, `.msm`, `.mst`, `.msp`, `sfx` (`rswsfx.exe`), **RaggieScript MSI** (`RsscMsiCa.dll`), **RaggieScript EXE**, 11-Style Read-Only Verified Add-On Installers, Multi-Step Unified Suites, Interactive **Dialog Sampler (`DialogSampler.exe`)**, `RsPatch.exe`, `RsUpdate.exe`, offline ECDSA P-256 `.rswlic` licensing, & **RaggieSoft MSI Prism (`msiprism.exe`)**.',
     '- [2–8. Sibling Enterprise Studio Tools (In Active Development)](https://raggiesoftstudio.com/#platform): Accessibility Studio (`/accessibility-studio`), Document Studio (`PDF/UA-1`), Training Studio (SCORM/xAPI), Help Studio (`.CHM`/`.HLP` migration & `F1` IPC), Localization Studio, Launcher Studio, and Showcase Studio.',
     '- Free MIT Creator Ecosystem Tools: **RaggieSoft Publishing Studio** (`rspub.exe` for Book Reader) and **RaggieSoft Audio Studio** (`rsaudio.exe` for The Listening Room).',

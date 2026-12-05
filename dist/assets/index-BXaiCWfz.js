@@ -462,7 +462,7 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
       <h1 id="dev-hero">raggiesoft.dev — Compilers, Schemas &amp; Open-Source Engineering</h1>
       <p class="lead">
         Explore our open-source web frameworks, compilers, and free creator tools under the <strong>MIT License</strong>,
-        open <strong>CC BY 4.0</strong> machine-readable schemas and agent skills, and our proprietary Visual Studio-style
+        open <strong>CC BY 4.0</strong> machine-readable schemas and agent skills, and our proprietary
         <strong><a href="https://raggiesoftstudio.com">RaggieSoft Studio</a></strong> enterprise platform. Each language
         and engineering stack gets its own dedicated <strong><code>&lt;project&gt;.raggiesoft.dev</code></strong> portal—starting with
         <strong><a href="https://raggiescript.raggiesoft.dev"><code>raggiescript.raggiesoft.dev</code></a></strong> and
@@ -963,7 +963,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
               Pairing <strong>Accessibility Studio</strong>'s proven <code>.NET 11 + Monaco</code> workstation shell with a live
               <code>Fin#</code> Language Server (<code>LSP</code>), real-time T-account conservation diagrams, <code>Z-SOX-302</code>
               audit proofs, and <strong>Document Studio</strong> Tagged <code>PDF/UA-1</code> statement generation—following our
-              Visual Studio-style <code>Community</code>, <code>Professional</code>, and <code>Enterprise &amp; CI/CD</code> model.
+              organization-scaled <code>Community</code>, <code>Professional</code>, and <code>Enterprise &amp; CI/CD</code> model.
             </p>
           </div>
         </article>
@@ -994,7 +994,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
           <tr>
             <th scope="row">RaggieSoft Studio B2B Platform (8 Enterprise Tools)</th>
             <td>Native Win32 C++20 (<code>/MT</code>) &amp; .NET 11</td>
-            <td>Proprietary Visual Studio-style EULA (<code>Community</code> Free &lt;5 devs &amp; &lt;$1M rev, <code>Professional</code>, <code>Enterprise &amp; CI/CD</code> + royalty-free runtime <code>REDIST</code>). Flagship <strong>Installer Studio v0.1.0</strong> Open Technical Preview available now; 7 sibling Studio tools in active development, backed by open CC BY 4.0 schemas &amp; <code>llms.txt</code> specs.</td>
+            <td>Proprietary Commercial &amp; Community EULA (<code>Community</code> Free &lt;5 devs &amp; &lt;$1M rev, <code>Professional</code>, <code>Enterprise &amp; CI/CD</code> + royalty-free runtime <code>REDIST</code>). Flagship <strong>Installer Studio v0.1.0</strong> Open Technical Preview available now; 7 sibling Studio tools in active development, backed by open CC BY 4.0 schemas &amp; <code>llms.txt</code> specs.</td>
             <td><a href="https://raggiesoftstudio.com">Studio Portal</a> &bull; <a href="https://raggiesoftstudio.com/licensing">Licensing</a> &bull; <a href="https://raggiesoftstudio.com/docs">Schemas</a></td>
           </tr>
           <tr>
@@ -1074,7 +1074,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
             <tr>
               <th scope="row">RaggieSoft Studio 8-Tool Suite Index</th>
               <td><a href="https://raggiesoftstudio.com/llms.txt">https://raggiesoftstudio.com/llms.txt</a></td>
-              <td>Indexes the 8 B2B RaggieSoft Studio tools, Visual Studio-style 3-tier licensing, and VPAT 2.5 links.</td>
+              <td>Indexes the 8 B2B RaggieSoft Studio tools, organization-scaled 3-tier licensing, and VPAT 2.5 links.</td>
             </tr>
             <tr>
               <th scope="row">Installer Studio (<code>.rsip</code> / <code>.rsis</code> / <code>SKILL.md</code>)</th>
