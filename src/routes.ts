@@ -224,17 +224,22 @@ function renderHomeBody(): string {
 
         <article class="card" x-show="filter === 'all' || filter === 'desktop'">
           <div>
-            <span class="eyebrow">RaggieSoft Home • Win32 C++20, .NET 11 &amp; SwiftUI</span>
-            <h3>RaggieSoft Home — Everyday Reading, Music &amp; Games</h3>
+            <span class="eyebrow">RaggieSoft Home Flagship &amp; Studio Dogfooding • .NET 11, C++20 &amp; SwiftUI</span>
+            <h3>RaggieSoft Home — Runebreaker &amp; Everyday Apps</h3>
             <p>
-              Our consumer product line alongside RaggieSoft Studio: cross-platform Windows 11 and Apple (macOS, iOS, iPadOS SwiftUI)
-              apps (<em>RaggieSoft Launcher</em>, <em>Book Reader</em>, <em>The Listening Room</em>, <em>Backstage</em>,
-              <em>StoreTrainer 2.0</em>, and portable <em>RaggieSoft Cleanup</em>) engineered to run 100% offline from first boot.
+              Consumer product line led by flagship Collector&rsquo;s Edition game <strong>Runebreaker: The Grand Decree</strong>
+              (framework-dependent <code>C# / .NET 11</code> 60 FPS platformer + <code>/MD</code> C++20 <code>.MSM</code> audio engine
+              architected to battle-test <strong>Installer Studio</strong> runtime prerequisites, live <code>msi.dll</code>
+              <code>MsiConfigureFeatureW</code> Install-on-Demand level transitions, <strong>Showcase Studio</strong> DVD-ROM
+              <code>autorun.exe</code> menus, <strong>Help Studio</strong> player docs, and UDF/Red Book <code>CD-DA</code> mastering)
+              alongside <em>Launcher</em>, <em>Book Reader</em>, <em>The Listening Room</em>, <em>Backstage</em>,
+              <em>StoreTrainer 2.0</em>, and portable <em>RaggieSoft Cleanup</em>.
             </p>
           </div>
           <div class="btn-row">
             <a class="btn btn-outline" href="https://launcher.raggiesoft.com">RaggieSoft Home (Launcher)</a>
             <a class="btn btn-outline" href="https://storetrainer.raggiesoft.com">StoreTrainer 2.0</a>
+            <a class="btn btn-outline" href="https://michaelpragsdale.com/case-studies/runebreaker-collector-delivery">Runebreaker Case Study</a>
           </div>
         </article>
 
@@ -349,7 +354,7 @@ function renderLabsBody(): string {
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 03 • Showcase Studio v0.2 (Universal x64 &amp; ARM64)</span>
+            <span class="status-pill">Lab Track 03 • Showcase Studio v0.1.0 Preview (Universal x64 &amp; ARM64)</span>
             <h3>CPU-Aware Collector <code>autorun.exe</code> &amp; Bespoke <code>_support\\</code> Installers</h3>
             <p>
               Static <code>/MT</code> C++20 runtime (<code>ShowcaseStub.exe</code>) &amp; compiler (<code>rssbuild.exe</code>)
@@ -716,12 +721,12 @@ function renderAiSkillsBody(): string {
               <td>Author, JSON-lint (<code>instbuild --validate --diagnostics=json</code>), and compile <code>x64</code>/<code>ARM64</code> <code>.msi</code>, <code>.msm</code>, <code>.msp</code>, <code>sfx</code>, <code>Engine = raggiescript-msi</code> (<code>RsscMsiCa.dll</code>), read-only verified <code>[HostApp]</code> Add-On Installers, &amp; 11-style <code>embedded | side-by-side | web</code> Workload Suites.</td>
             </tr>
             <tr>
-              <th scope="row">Help Studio (<code>.rshp</code> + <code>.CHM</code> / <code>.HLP</code> Rescue)</th>
+              <th scope="row">Help Studio (<code>.rshp</code> / <code>.rshi</code> + <code>.CHM</code> / <code>.HLP</code> Rescue)</th>
               <td>
                 <a href="https://raggiesoftstudio.com/help-studio/llms-full.txt">llms-full.txt</a> &bull;
                 <a href="https://raggiesoftstudio.com/help-studio/SKILL.md">SKILL.md</a>
               </td>
-              <td>Decompile raw <code>.chm</code> (<code>ITSF/LZX</code>) and WinHelp <code>.hlp</code>/<code>.cnt</code> archives, scrub Word <code>MsoNormal</code> HTML, and compile C++20 <code>F1</code> viewers, SDKs, 3-column RaggieSoft Reference Portals, &amp; VPAT 2.5.</td>
+              <td>Author modular <code>@include "*.rshi"</code> manuals with <code>RSH070</code> version hygiene &amp; <code>AutoIndexMode</code>, clean-room decompile <code>.chm</code>/<code>.hlp</code>/<code>.cnt</code>, and compile white-labeled C++20 <code>F1</code> viewers (<code>OpenKeywordHelp</code> caret IPC, RTF tables, WIC figures), SDKs, 3-column Reference Portals, &amp; VPAT 2.5.</td>
             </tr>
             <tr>
               <th scope="row">Showcase Studio (<code>.rssp</code> + <code>_support\\</code> Canvas Installers)</th>
