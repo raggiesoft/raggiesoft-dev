@@ -555,16 +555,16 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
             <span class="eyebrow">Flagship • Static /MT Win32 C++20 • x64 &amp; ARM64</span>
-            <h3>RaggieSoft Installer Studio &amp; Studio Suite (Open Technical Preview 1)</h3>
+            <h3>RaggieSoft Installer Studio &amp; Studio Suite (Open Technical Preview)</h3>
             <p>
               Zero-dependency Windows packaging &amp; servicing suite: <strong>Live Convertible Commercial UI</strong>
               (<em>Workstation Classic</em>, <em>Fluent Compact <code>Ctrl+P</code></em>, &amp; <em>Tabbed Ribbon</em>),
-              <strong>Welcome Start Page, 7 Templates &amp; 6-Step Project Advisor</strong>,
+              <strong>C ABI <code>[CustomUI]</code> Plugin Host SDK (<code>RaggieSoftSetupUiSdk.h</code> with High-Contrast WCAG fallback)</strong>,
+              <strong><code>SDDL</code>-Hardened <code>%ProgramData%Package Cache</code> &amp; Advertised-Safe <code>.MSP</code> Servicing</strong>,
               <strong>Interactive Dialog Sampler (<code>DialogSampler.exe</code>)</strong>, <strong>All 11 Wizard Styles</strong>,
-              <strong>Read-Only Verified Add-Ons</strong>, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>),
-              <strong>Multi-Step Unified Suites</strong>, <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>,
-              offline ECDSA <code>.rswlic</code> licensing, free <code>MPL-2.0</code> <strong>RaggieSoft Prism</strong>
-              (<code>msiprism.exe</code> SQL &amp; Two-MSI <code>.MSP</code> Patch Builder) + <strong>RaggieSoft Capsule</strong>
+              <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>), <strong>Multi-Step Unified Suites</strong>,
+              <code>RsPatch.exe</code>, DRY <code>RsUpdate.exe</code>, offline ECDSA <code>.rswlic</code> licensing,
+              free <code>MPL-2.0</code> <strong>RaggieSoft Prism</strong> (<code>msiprism.exe</code>) + <strong>RaggieSoft Capsule</strong>
               (<code>rswsfx.exe</code>), &amp; 20-chapter <code>RaggieSoftHelp.exe</code>.
             </p>
           </div>
@@ -616,7 +616,7 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
             <h3>RaggieSoft Studio Ecosystem (raggiesoftstudio.com)</h3>
             <p>
               Cohesive ten-product native Windows 11 <code>x64</code> &amp; <code>ARM64</code> ecosystem: <strong>Installer Studio</strong>
-              (Open Technical Preview 1), <strong>Launcher Studio</strong>, <strong>Showcase Studio</strong>,
+              (Open Technical Preview), <strong>Launcher Studio</strong>, <strong>Showcase Studio</strong>,
               <strong>Accessibility Studio</strong>, <strong>Document Studio</strong> (Tagged <code>PDF/UA-1</code>),
               <strong>Training Studio</strong> (SCORM/xAPI/cmi5), <strong>Help Studio</strong>, and <strong>Localization Studio</strong>—paired
               with <strong>100% Free MIT Creator IDEs</strong> (<strong>Publishing Studio</strong> &amp; <strong>Audio Studio</strong>).
@@ -766,7 +766,7 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio (Open Technical Preview 1)</span>
+            <span class="status-pill">Lab Track 04 • Shipped in Installer Studio (Open Technical Preview)</span>
             <h3>Convertible Commercial UI Shell, 11-Asset <code>.ico</code> Suite, Suites, Add-Ons &amp; <code>DialogSampler.exe</code></h3>
             <p>
               Combines the <strong>3-Mode Convertible UI Shell</strong> (per-tool or suite-wide live morphing +
@@ -998,7 +998,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
           <tr>
             <th scope="row">RaggieSoft Studio B2B Platform (8 Enterprise Tools)</th>
             <td>Native Win32 C++20 (<code>/MT</code>) &amp; .NET 11</td>
-            <td>Common Paper SLA v1.1 (<code>Community</code> Free &lt;5 devs &amp; &lt;$1M rev, <code>Professional</code>, <code>Enterprise &amp; CI/CD</code> + royalty-free runtime <code>REDIST</code>). Flagship <strong>Installer Studio (Open Technical Preview 1)</strong> available now alongside <code>MPL-2.0</code> open-source <strong>RaggieSoft Prism</strong> &amp; <strong>RaggieSoft Capsule</strong> and CC BY 4.0 schemas.</td>
+            <td>Common Paper SLA v1.1 (<code>Community</code> Free &lt;5 devs &amp; &lt;$1M rev, <code>Professional</code>, <code>Enterprise &amp; CI/CD</code> + royalty-free runtime <code>REDIST</code>). Flagship <strong>Installer Studio (Open Technical Preview)</strong> available now alongside <code>MPL-2.0</code> open-source <strong>RaggieSoft Prism</strong> &amp; <strong>RaggieSoft Capsule</strong> and CC BY 4.0 schemas.</td>
             <td><a href="https://raggiesoftstudio.com">Studio Portal</a> &bull; <a href="https://raggiesoftstudio.com/licensing">Licensing</a> &bull; <a href="https://raggiesoftstudio.com/docs">Schemas</a></td>
           </tr>
           <tr>
@@ -1181,7 +1181,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
 
       <article class="card">
         <div>
-          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Open Technical Preview 1</span>
+          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Open Technical Preview</span>
           <h3>Convertible Commercial UI Shell, Multi-DPI .ico Suite &amp; DialogSampler.exe</h3>
           <p>
             Live zero-restart switching across <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and
