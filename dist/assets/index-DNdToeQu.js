@@ -750,13 +750,15 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
 
         <article class="card">
           <div>
-            <span class="status-pill">Lab Track 03 • Shipped in Showcase Studio v0.1.0 (x64 &amp; ARM64)</span>
-            <h3>Bespoke Full-Canvas Self-Extracting Installers (<code>_support\\</code>)</h3>
+            <span class="status-pill">Lab Track 03 • Showcase Studio v0.2 (Universal x64 &amp; ARM64)</span>
+            <h3>CPU-Aware Collector <code>autorun.exe</code> &amp; Bespoke <code>_support\\</code> Installers</h3>
             <p>
               Static <code>/MT</code> C++20 runtime (<code>ShowcaseStub.exe</code>) &amp; compiler (<code>rssbuild.exe</code>)
-              marrying 1990s painted <code>.BMP</code> &amp; Windows 11 <code>FluentMica</code> canvases (rect + polygon hotspots,
-              Media Foundation + <code>.vtt</code> audio) with embedded <code>_support\\</code> staging, <code>RaggieScript</code>
-              <code>RSWBC2</code>, selectable/deferred UAC, and <code>.rsw-rollback.jnl</code> undo journals.
+              marrying 1990s painted <code>.BMP</code>/<code>.PNG</code> <code>ArtStage</code> &amp; Windows 11 <code>FluentMica</code>
+              canvases (<code>IsWow64Process2</code> Prism-piercing dual-arch <code>autorun.exe</code> dispatch, live
+              <em>&ldquo;Install&rdquo; &harr; &ldquo;Play&rdquo;</em> Registry/MSI state switching, <code>32bppPBGRA</code> alpha crests,
+              <code>.wav</code> chimes, Media Foundation + <code>.vtt</code> audio) with embedded <code>_support\\</code> staging,
+              <code>RaggieScript</code> <code>RSWBC2</code>, and <code>.rsw-rollback.jnl</code> undo journals.
             </p>
           </div>
           <div class="btn-row">
