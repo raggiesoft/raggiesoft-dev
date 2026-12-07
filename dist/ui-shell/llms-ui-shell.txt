@@ -1,7 +1,7 @@
 # RaggieSoft Switchable UI Shell — Portfolio Specification (`Windows` • `Web` • `Mac`) (`llms/llms-studio-adaptive-ui-modes.txt`)
 
 > **MANDATORY COLD-START INSTRUCTION FOR ALL RAGGIESOFT APP & WEB SESSIONS**:
-> Every interactive RaggieSoft application across **both** product families—all **10 RaggieSoft Studio tools** AND all **5 RaggieSoft Consumer apps** (*Book Reader*, *The Listening Room*, *Backstage*, *Launcher*, *StoreTrainer*) across **Windows**, **Web**, and **macOS / Apple**—standardizes on the **RaggieSoft Switchable UI Shell**. Never build raw Win32 text-button top grids or ad-hoc multi-row mobile button bars; wire the shared declarative command table into the platform shell below!
+> Every interactive RaggieSoft application across **both** product families—all **8 RaggieSoft Studio tools** AND all **5 RaggieSoft Consumer apps** (*Book Reader*, *The Listening Room*, *Backstage*, *Launcher*, *StoreTrainer*) across **Windows**, **Web**, and **macOS / Apple**—standardizes on the **RaggieSoft Switchable UI Shell**. Never build raw Win32 text-button top grids or ad-hoc multi-row mobile button bars; wire the shared declarative command table into the platform shell below!
 > *(Note: Editorial, hub, and marketing web properties such as `raggiesoft.com`, `lore.`, `corporate.`, and `michaelpragsdale.com` remain on the slim single-row site header + `.rs-network-bar`.)*
 
 ---
@@ -16,7 +16,7 @@
 3. **Strict Studio vs. Consumer Tone Separation (`family: "studio" | "consumer"`)**:
    - Controlled by a single `family` flag on the shell configuration so Consumer apps **never** expose technical jargon (`AMD64`, `ARM64`, `x64`, `Windows 11`, `Registry`, `%LOCALAPPDATA%`, `.7z`, `.vtt`, `WebVTT`, `IPC`, `CDN`, `Flat-File`, `WCAG`, `Section 508`, `localStorage`, or `< / >` code brackets):
 
-| UI Element | **A. RaggieSoft Studio (`family: "studio"` — `10` Tools + `raggiesoft.dev/ui-shell`)** | **B. RaggieSoft Consumer Apps (`family: "consumer"` — `5` Apps, Zero Jargon)** |
+| UI Element | **A. RaggieSoft Studio (`family: "studio"` — `8` Tools + `raggiesoft.dev/ui-shell`)** | **B. RaggieSoft Consumer Apps (`family: "consumer"` — `5` Apps, Zero Jargon)** |
 | :--- | :--- | :--- |
 | **Menu / Trigger** | `View -> User Interface...` (Status Bar: `UI: Workstation ▾`) | `View -> Layout Style...` (Toolbar pill: `Layout ▾`) |
 | **Mode 1 (`workstation_classic`)** | **Workstation Classic** — *Menu Bar + Grouped Vector Icon Toolbar* | **Classic Toolbar** — *Menus & Icon Buttons* |
@@ -30,7 +30,7 @@
 ## 2. Three Canonical Shared Libraries Across the Portfolio
 
 ### Platform 1 — Windows Pure Win32 C++20 (`desktop-apps/studio-shared/include/`)
-Used by all 10 static `/MT` Win32 C++20 Studio IDEs (`InstallerStudio.exe`, `HelpStudio.exe`, `ShowcaseStudio.exe`, `PublishingStudio.exe`, plus `Document`, `Localization`, `Launcher`, `Audio`, and migrated `Accessibility`/`Training` Studios) and pure Win32 C++20 consumer apps (`StoreTrainer.exe`):
+Used by all 8 static `/MT` Win32 C++20 Studio IDEs (`DeliveryStudio.exe`, `HelpStudio.exe`, `PublishingStudio.exe`, plus `Document`, `Localization`, `Audio`, and migrated `Accessibility`/`Training` Studios) and pure Win32 C++20 consumer apps (`StoreTrainer.exe`):
 - **`RaggieSoftStudioIcons.hpp`** (`raggiesoft::studio::icons`):
   - Zero-dependency procedural GDI+ multi-DPI vector icon renderer (`16px`, `20px`, `24px`, `32px` at `100%`–`300%` Per-Monitor V2 DPI) that recolors automatically for Dark Mode, Light Mode, and Windows Contrast Themes (`SPI_GETHIGHCONTRAST`).
   - **Zero Sparkle / Zero AI-Glyph Rule**: Uses crisp geometric domain emblems (`WizardCompass`, `PackageCubeMsi`, `SqlPrism`, `BookOpen`, `AudioWaveform`, `CheckShieldValidate`, `PlayBuild`, `UiLayoutGrid`, etc.)—NEVER `U+2728` sparkles or magic wands!
@@ -76,9 +76,8 @@ Every platform stores preferences in a clean, comment-free JSON/storage model su
   "ribbonShowMenuBar": false,
   "toolbarDensity": "comfortable",
   "perToolOverrides": {
-    "installer-studio": "inherit",
+    "delivery-studio": "inherit",
     "help-studio": "inherit",
-    "showcase-studio": "inherit",
     "publishing-studio": "inherit",
     "book-reader": "inherit",
     "listening-room": "inherit",
@@ -107,6 +106,6 @@ Every platform stores preferences in a clean, comment-free JSON/storage model su
      - **Windows, Web/PWA & Linux Menu Bars**: `File (10) / Library|Catalog|Music (12) -> Edit (20) -> Selection (25) -> View (30) -> Go (40) -> [App-Specific Domain Menus (50)] -> Tools (70) -> Settings/Options (80) -> Window (90) -> Help (100, STRICTLY RIGHTMOST)`.
    - Both `RaggieSoftStudioShell.hpp` and `raggiesoft-ui-shell.js` (`buildCanonicalMenuGroups`) normalize `"Appearance"` into `"View"`, auto-create `"View"` when absent, and run a deterministic stable sort by canonical rank so **`View` NEVER renders after `Help` or domain menus** and **`Help` is ALWAYS the rightmost menu**—enforced fatally at deploy time by `jenna-sync.sh` (`RSG-MENU-ORDER`). Modal dialogs (`View -> User Interface...`) MUST measure button text via `GetTextExtentPoint32W` at active DPI so product-specific labels (`"Apply to RaggieSoft Installer Studio"`) never clip horizontally.
 3. **Default `SW_SHOWMAXIMIZED` Startup Across Studio Tools**:
-   - All RaggieSoft Studio IDEs and desktop tools (`InstallerStudio.exe`, `msiprism.exe`, `DialogSampler.exe`, `rswsfx.exe`, `RaggieSoftHelp.exe`, `HelpStudio.exe`, `PublishingStudio.exe`, `ShowcaseStudio.exe`, `AccessibilityStudio.exe`, `TrainingStudio.exe`) MUST open maximized (`SW_SHOWMAXIMIZED` / `FormWindowState.Maximized`) by default on interactive launches while honoring explicit `SW_SHOWMINIMIZED` / `SW_HIDE` automation flags.
+   - All RaggieSoft Studio IDEs and desktop tools (`DeliveryStudio.exe`, `msiprism.exe`, `DialogSampler.exe`, `rswsfx.exe`, `RaggieSoftHelp.exe`, `HelpStudio.exe`, `PublishingStudio.exe`, `AccessibilityStudio.exe`, `TrainingStudio.exe`) MUST open maximized (`SW_SHOWMAXIMIZED` / `FormWindowState.Maximized`) by default on interactive launches while honoring explicit `SW_SHOWMINIMIZED` / `SW_HIDE` automation flags.
 4. **Stage Strictly to `ai-staging/` First**:
    - Sign all first-party Windows builds with Azure Artifact Signing, pass `*tests.exe` (`x64` + `ARM64`), and stage into `$HOME/Developer/ai-staging/raggiesoft-apps/{studio,consumer}/<slug>/v<X.Y.Z>/` for Michael's hands-on VM inspection **before** promoting any binary to public `raggiesoft-assets`!

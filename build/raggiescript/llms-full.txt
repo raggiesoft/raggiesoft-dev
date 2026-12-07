@@ -8,7 +8,7 @@ TOPIC: Welcome & 60-Second Quick Start [welcome] (Getting Started)
 
 # Welcome to RaggieScript v1.3 (`.rssc`) {#welcome}
 
-**RaggieScript (`v1.3.0`, `.rssc`)** is RaggieSoft's open-source (**MIT License**), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, **StoreScript** trainer DSL, **Story Crossroads** branching narrative engine, and multi-target SDK powering all ten **RaggieSoft Studio** developer tools, consumer desktop apps, and standalone zero-dependency Windows `x64` and `ARM64` micro-applications.
+**RaggieScript (`v1.3.0`, `.rssc`)** is RaggieSoft's open-source (**MIT License**), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, **StoreScript** trainer DSL, **Story Crossroads** branching narrative engine, and multi-target SDK powering all eight **RaggieSoft Studio** developer tools, consumer desktop apps, and standalone zero-dependency Windows `x64` and `ARM64` micro-applications.
 
 > [!TIP] Press `Ctrl+K` (or `/`) anywhere on **raggiescript.raggiesoft.dev** to search every namespace, function signature, property, and `RSW700`–`RSW715` diagnostic instantaneously, or browse the [Master A–Z API Index](api-index.html).
 
@@ -24,7 +24,7 @@ RaggieScript solves those pain points from first principles:
 4. **Automatic LIFO Transactional Rollback (`.rsw-rollback.jnl`)**: Every mutating call inside `install { ... }` backs up overwritten files to `.rswbak` and journals previous Registry/service/shortcut states before mutating, rewinding automatically if an error or user cancellation occurs.
 5. **Three Verified Execution Targets from One Grammar**:
    - **Native Static `/MT` Win32 C++20 Stack VM (`RSWBC2`)** (`x64` & `ARM64`, zero external DLLs)
-   - **Managed `.NET` SDK (`RaggieScript.Core`)** for Accessibility, Localization, Document, and Launcher Studio
+   - **Managed `.NET` SDK (`RaggieScript.Core`)** for Accessibility, Localization, Document, and Delivery Studio App Shelves
    - **CSP-Safe `ES2022` JavaScript Module Transpiler** (`transpile-es2022`) for SCORM 1.2 & 2004 courses in Training Studio
 
 ## 60-Second Quick Start {#quick-start}
@@ -32,7 +32,7 @@ RaggieScript solves those pain points from first principles:
 Create `hello-setup.rssc` and verify, compile, or pack it into a standalone Windows `.exe`:
 
 ```rssc
-use installer;
+use delivery;
 
 package "Sainte-Claire Patch Librarian" {
     id:        "RaggieSoft.SainteClaireLibrarian";
@@ -527,8 +527,7 @@ At the top of a `.rssc` file, `use` statements declare which Studio host capabil
 
 - `use std;` — Core pure computation, strings, arrays, JSON, SemVer, and `sys.*` read-only queries (always implicitly available).
 - `use ui;` — Declarative Wizard UI controls and `TaskDialogIndirect` prompts.
-- `use installer;` — Full Windows packaging standard library (`fs.*`, `reg.*`, `msi.*`, `proc.*`, `ffi.*`, `svc.*`, `shortcut.*`, `arp.*`, `firewall.*`, `acl.*`).
-- `use showcase;` — Interactive Showcase Studio canvas pages, accessible hotspots, and captioned audio.
+- `use delivery;` *(plus backward-compatible `use installer;` & `use showcase;`)* — Unified Windows packaging, Collector DVD launchpad canvas pages, accessible hotspots, captioned audio, and full OS standard library (`fs.*`, `reg.*`, `msi.*`, `proc.*`, `ffi.*`, `svc.*`, `shortcut.*`, `arp.*`, `firewall.*`, `acl.*`).
 - **Sandboxed Studio Profiles (`RSW702` enforced)**: `use training;`, `use a11y;`, `use localization;`, `use document;`, `use launcher;`, `use help;`.
 
 ## Top-Level Header Blocks (`package`, `showcase`, `app`) {#package-header}
@@ -608,7 +607,7 @@ payload CoreFiles {
 4. **`repair(mode) { ... }` & `uninstall(purgeUserData) { ... }`**:
    - Invoked automatically by `<InstallDir>\Uninstall.exe --repair` or `--uninstall` (`Uninstall.rswm`).
 5. **Showcase Event Handlers (`on page("Main").show`, `on hotspot("Btn").click`)**:
-   - Bound directly to keyboard-accessible UI Automation hotspot peers in **RaggieSoft Showcase Studio**.
+   - Bound directly to keyboard-accessible UI Automation hotspot peers in **RaggieSoft Delivery Studio**.
 
 
 ================================================================================
@@ -1020,7 +1019,7 @@ TOPIC: archive.*, crypto.*, net.* & log.* [ns-archive-crypto-net-log] (Windows, 
 Every `archive.*` function in both **`raggiescript.exe` (static `/MT` Win32 C++20)** and **`RaggieScript.Core` (`.NET` v1.2)** runs against **100% EULA-clean, zero-dependency engines built straight into Windows 11 (`x64` & `ARM64`)**:
 
 - **`System32\cabinet.dll` (`COMPRESS_ALGORITHM_LZMS`) + `bcrypt.dll` (`SHA-256`)**: Powers RaggieSoft's solid `.rswpak` (`RSWPAK1`) container in-process with 100% binary wire compatibility between C++20 and `.NET`.
-- **`System32\tar.exe` (`bsdtar 3.8.9` / BSD `libarchive` + `zlib` + Public-Domain `liblzma 5.8.3` + `bz2lib` + `libzstd 1.5.7`)**: Powers `.zip` (plus `.nupkg`, `.vsix`, `.epub`, `.msix`), `.7z` (`LZMA` / `LZMA2` solid), `.tar` (`.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.lzma`, `.tar.zst`), `.zst` (Zstandard bundles), `.iso` (`ISO 9660` Collector's Edition optical disc images for Showcase Studio), `.cpio`, and `.xar`.
+- **`System32\tar.exe` (`bsdtar 3.8.9` / BSD `libarchive` + `zlib` + Public-Domain `liblzma 5.8.3` + `bz2lib` + `libzstd 1.5.7`)**: Powers `.zip` (plus `.nupkg`, `.vsix`, `.epub`, `.msix`), `.7z` (`LZMA` / `LZMA2` solid), `.tar` (`.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.lzma`, `.tar.zst`), `.zst` (Zstandard bundles), `.iso` (`ISO 9660` Collector's Edition optical disc images for Delivery Studio), `.cpio`, and `.xar` *(while `RsWebStub.exe` and `SetupWizard.exe` unpack `.zip` bundles directly in-process via RFC 1951 Deflate for 100% Wine & macOS Whisky compatibility)*.
 - **`System32\makecab.exe` (`LZX:21` multi-folder `.ddf`)**: Builds genuine Windows `.cab` cabinets for `.msi` media and driver packages.
 - **`System32\wimgapi.dll` (`WIMCreateFile` / `WIMCaptureImage` / `WIMApplyImage`)**: Captures and applies Windows `.wim` images when elevated (`Uac.Deferred` / `Uac.RequireAdministrator`), automatically enabling `SeBackupPrivilege` and `SeRestorePrivilege`.
 
@@ -1258,7 +1257,7 @@ RaggieScript gives you **both** worlds: you can write pure zero-MSI native insta
 
 ## `msi.session.*` — Inside-the-MSI Native Custom Action Engine (`RsscMsiCa.dll`, `11` Methods) {#msi-session}
 
-In **RaggieSoft Installer Studio v0.9.1+**, setting `[Package] Engine = raggiescript-msi` (or adding `[CustomAction.<Id>] Type = raggiescript` to `Engine = msi`) embeds our static `/MT` C++20 `Type 1` Custom Action runner (**`RsscMsiCa.dll`**, `x64` & `ARM64`, zero external COM/CRT/PowerShell dependencies) plus your `RSWBC2` bytecode stream directly inside `Product.msi`'s `Binary` table (`RsscCaDll` + `RsscBytecode`). Even when enterprise IT extracts `Product.msi` for headless `msiexec /i Product.msi /qn` GPO or Intune deployment, your Immediate, Deferred, Rollback (`.jnl` LIFO undo + `RollbackFunction`), and Commit actions execute 100% natively inside Windows Installer:
+In **RaggieSoft Delivery Studio**, setting `[Package] Engine = raggiescript-msi` (or adding `[CustomAction.<Id>] Type = raggiescript` to `Engine = msi`) embeds our static `/MT` C++20 `Type 1` Custom Action runner (**`RsscMsiCa.dll`**, `x64` & `ARM64`, zero external COM/CRT/PowerShell dependencies) plus your `RSWBC2` bytecode stream directly inside `Product.msi`'s `Binary` table (`RsscCaDll` + `RsscBytecode`). Even when enterprise IT extracts `Product.msi` for headless `msiexec /i Product.msi /qn` GPO or Intune deployment, your Immediate, Deferred, Rollback (`.jnl` LIFO undo + `RollbackFunction`), and Commit actions execute 100% natively inside Windows Installer:
 
 | Method / Property | Signature | Return | Phase Safety | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1412,21 +1411,21 @@ All modal dialogs auto-bypass cleanly in `/s` silent mode without hanging unatte
 | `ui.pickFolder` | `ui.pickFolder(title?: string, initialDir?: string)` | `path` | Opens modern Explorer `IFileOpenDialog(FOS_PICKFOLDERS)` (`path("")` if cancelled). |
 | `ui.pickFile` | `ui.pickFile(title?: string, initialDir?: string, filterSpec?: string)` | `path` | Opens modern Explorer `IFileOpenDialog` file picker. |
 
-## `wizard.*` & `showcase.*` — Wizard Navigation & Showcase Studio Canvas (`15` Methods) {#wizard-showcase-namespaces}
+## `wizard.*` & `showcase.*` — Wizard Navigation & Delivery Studio Launchpad Canvas (`15` Methods) {#wizard-showcase-namespaces}
 
 | Method | Signature | Return | Description |
 | :--- | :--- | :--- | :--- |
 | `wizard.next` | `wizard.next()` | `null` | Programmatically advances to the next eligible wizard step. |
 | `wizard.back` | `wizard.back()` | `null` | Pops the visited-step stack and rewinds to the previous wizard step. |
 | `wizard.cancel` | `wizard.cancel(exitCode?: int)` | `null` | Cancels setup cleanly with standard user-exit code `1602` (`ERROR_INSTALL_USEREXIT`). |
-| `showcase.navigate` | `showcase.navigate(pageId: string)` | `string` | Switches the active **RaggieSoft Showcase Studio** canvas page (`"Main"`, `"LinerNotes"`, `"ProgressPage"`). |
+| `showcase.navigate` | `showcase.navigate(pageId: string)` | `string` | Switches the active **RaggieSoft Delivery Studio** launchpad/collector canvas page (`"Main"`, `"LinerNotes"`, `"ProgressPage"`). |
 | `showcase.setHotspotEnabled` | `showcase.setHotspotEnabled(hotspotId: string, enabled: bool)` | `bool` | Enables or disables an accessible UIA `BUTTON` hotspot on the Showcase canvas. |
 | `showcase.setHotspotBadge` | `showcase.setHotspotBadge(hotspotId: string, badgeText: string)` | `bool` | Updates dynamic hotspot badge/caption (e.g., toggling `"&Install"` <-> `"&Launch"`). |
 | `showcase.setHotspotVisible` | `showcase.setHotspotVisible(hotspotId: string, visible: bool)` | `bool` | Shows or hides a canvas hotspot cleanly without leaving dead keyboard tab stops. |
 | `showcase.setHotspotLabel` | `showcase.setHotspotLabel(hotspotId: string, labelText: string)` | `bool` | Updates both the rendered caption and UI Automation `Name` property of a hotspot. |
 | `showcase.setHotspotTooltip` | `showcase.setHotspotTooltip(hotspotId: string, tooltipText: string)` | `bool` | Updates keyboard-focus and mouse-hover descriptive help text on a hotspot. |
 | `showcase.focusHotspot` | `showcase.focusHotspot(hotspotId: string)` | `bool` | Moves deterministic keyboard & UIA focus to `hotspotId` after a dialog or install completes. |
-| `showcase.openBooklet` | `showcase.openBooklet(docRelPath: string, page?: int)` | `bool` | Opens Showcase Studio's accessible collector liner-notes / booklet reader at optional `page`. |
+| `showcase.openBooklet` | `showcase.openBooklet(docRelPath: string, page?: int)` | `bool` | Opens Delivery Studio's accessible collector liner-notes / booklet reader at optional `page`. |
 | `showcase.openGallery` | `showcase.openGallery(galleryId: string, initialIndex?: int)` | `bool` | Opens high-DPI collector artwork gallery lightbox with full alt-text narration. |
 | `showcase.announceSr` | `showcase.announceSr(message: string, assertive?: bool)` | `bool` | Broadcasts a polite UI Automation screen-reader live-region announcement (`UiaRaiseNotificationEvent`). |
 | `showcase.playAudio` | `showcase.playAudio(trackRelPath: string, captionVttPath?: string)` | `bool` | Plays captioned Showcase background audio **only** after explicit user unmute (never autoplays per WCAG 1.4.2). |
@@ -1529,11 +1528,11 @@ Executed inside `AccessibilityStudio.exe` and `a11y-studio-cli` via our managed 
 | `document.setMetadata` | `document.setMetadata(key: string, value: string)` | `bool` | **Document Studio**: Stamps XMP / `PDF/UA-1` metadata (`"title"`, `"lang"`, `"author"`, `"subject"`). |
 | `document.validateField` | `document.validateField(fieldName: string, errorMessage: string)` | `bool` | **Document Studio**: Attaches an accessible Section 508 validation message to `fieldName`. |
 | `document.formatCurrency` | `document.formatCurrency(amount: float, symbol?: string)` | `string` | **Document Studio**: Formats numeric totals as deterministic currency strings (`"$1250.00"`). |
-| `launcher.selectChannel` | `launcher.selectChannel(ringSlug: string)` | `string` | **Launcher Studio**: Selects `"stable"`, `"preview"`, or `"lts"` update ring based on hardware/OS policy. |
-| `launcher.bestArchVariant` | `launcher.bestArchVariant(assetUrls: array, preferredArch?: string)` | `string` | **Launcher Studio**: Picks native `arm64` vs `x64` package asset matching physical silicon (`IsWow64Process2`). |
-| `launcher.checkDiskBudgetMB` | `launcher.checkDiskBudgetMB(availableMB: int, requiredMB: int)` | `bool` | **Launcher Studio**: Verifies download + extraction disk budget before fetching delta packs. |
-| `launcher.compareCatalogVersion` | `launcher.compareCatalogVersion(localVer: version, remoteVer: version)` | `int` | **Launcher Studio**: Compares two 4-part catalog versions (`-1`, `0`, `1`). |
-| `launcher.setShelfBadge` | `launcher.setShelfBadge(appSlug: string, badgeLabel: string)` | `bool` | **Launcher Studio**: Sets consumer-friendly shelf status badge (`"Ready to Launch"`, `"Update Available"`). |
+| `launcher.selectChannel` | `launcher.selectChannel(ringSlug: string)` | `string` | **Delivery Studio (App Shelf)**: Selects `"stable"`, `"preview"`, or `"lts"` update ring based on hardware/OS policy. |
+| `launcher.bestArchVariant` | `launcher.bestArchVariant(assetUrls: array, preferredArch?: string)` | `string` | **Delivery Studio (App Shelf)**: Picks native `arm64` vs `x64` package asset matching physical silicon (`IsWow64Process2`). |
+| `launcher.checkDiskBudgetMB` | `launcher.checkDiskBudgetMB(availableMB: int, requiredMB: int)` | `bool` | **Delivery Studio (App Shelf)**: Verifies download + extraction disk budget before fetching delta packs. |
+| `launcher.compareCatalogVersion` | `launcher.compareCatalogVersion(localVer: version, remoteVer: version)` | `int` | **Delivery Studio (App Shelf)**: Compares two 4-part catalog versions (`-1`, `0`, `1`). |
+| `launcher.setShelfBadge` | `launcher.setShelfBadge(appSlug: string, badgeLabel: string)` | `bool` | **Delivery Studio (App Shelf)**: Sets consumer-friendly shelf status badge (`"Ready to Launch"`, `"Update Available"`). |
 | `help.routeContextId` | `help.routeContextId(contextId: int, topicSlugAndAnchor: string)` | `bool` | **Help Studio**: Dynamically maps a Win32 `WM_HELP` numeric `ContextId` to a `topic#anchor` destination. |
 | `help.includeWhen` | `help.includeWhen(topicSlug: string, condition: bool)` | `bool` | **Help Studio**: Conditionally includes or excludes `topicSlug` in edition-filtered `.rshp` builds. |
 | `help.registerSearchAlias` | `help.registerSearchAlias(keyword: string, targetTopicSlug: string)` | `bool` | **Help Studio**: Adds extra `Ctrl+K` instant-search synonyms pointing to `targetTopicSlug`. |

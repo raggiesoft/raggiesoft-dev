@@ -173,7 +173,7 @@
         <span>Language Reference</span>
       </nav>
       <div class="learn-meta-bar">
-        <span class="meta-pill">3 min read</span>
+        <span class="meta-pill">4 min read</span>
         <span class="meta-pill">Module: <code>raggiesoft.raggiescript</code></span>
         <span class="meta-pill">F1: <code>IDH_RSSC_PHASES (0x2005)</code></span>
       </div>
@@ -184,8 +184,7 @@
 <ul>
 <li><code>use std;</code> — Core pure computation, strings, arrays, JSON, SemVer, and <code>sys.*</code> read-only queries (always implicitly available).</li>
 <li><code>use ui;</code> — Declarative Wizard UI controls and <code>TaskDialogIndirect</code> prompts.</li>
-<li><code>use installer;</code> — Full Windows packaging standard library (<code>fs.*</code>, <code>reg.*</code>, <code>msi.*</code>, <code>proc.*</code>, <code>ffi.*</code>, <code>svc.*</code>, <code>shortcut.*</code>, <code>arp.*</code>, <code>firewall.*</code>, <code>acl.*</code>).</li>
-<li><code>use showcase;</code> — Interactive Showcase Studio canvas pages, accessible hotspots, and captioned audio.</li>
+<li><code>use delivery;</code> <em>(plus backward-compatible <code>use installer;</code> &amp; <code>use showcase;</code>)</em> — Unified Windows packaging, Collector DVD launchpad canvas pages, accessible hotspots, captioned audio, and full OS standard library (<code>fs.*</code>, <code>reg.*</code>, <code>msi.*</code>, <code>proc.*</code>, <code>ffi.*</code>, <code>svc.*</code>, <code>shortcut.*</code>, <code>arp.*</code>, <code>firewall.*</code>, <code>acl.*</code>).</li>
 <li><strong>Sandboxed Studio Profiles (<code>RSW702</code> enforced)</strong>: <code>use training;</code>, <code>use a11y;</code>, <code>use localization;</code>, <code>use document;</code>, <code>use launcher;</code>, <code>use help;</code>.</li>
 </ul>
 <h2 id="package-header">Top-Level Header Blocks (<code>package</code>, <code>showcase</code>, <code>app</code>)</h2>
@@ -272,7 +271,7 @@ payload CoreFiles {
 <li><strong>Showcase Event Handlers (<code>on page(&quot;Main&quot;).show</code>, <code>on hotspot(&quot;Btn&quot;).click</code>)</strong>:</li>
 </ol>
 <ul>
-<li>Bound directly to keyboard-accessible UI Automation hotspot peers in <strong>RaggieSoft Showcase Studio</strong>.</li>
+<li>Bound directly to keyboard-accessible UI Automation hotspot peers in <strong>RaggieSoft Delivery Studio</strong>.</li>
 </ul>
 
       <section class="topic-symbols-box" aria-label="Indexed API Symbols on This Page">
@@ -307,8 +306,8 @@ payload CoreFiles {
     <div id="rsh-modal-results" class="search-modal-body" aria-live="polite"></div>
   </dialog>
   <footer class="doc-footer">
-    <p><strong>RaggieScript v0.1.0</strong> &bull; Compiled directly from plain-text <code>.rshp</code> + Markdown sources by <strong>RaggieSoft Help Studio v0.1.0</strong> (WCAG 2.2 Level AA &amp; Revised Section 508 Verified; Code: <strong>MIT License</strong> &bull; Creative Content: <strong>CC BY-SA 4.0</strong>).</p>
-    <p>Fictitious Persons &amp; Entities Disclaimer: All narrative characters (including Zoe and Fin#), bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced across RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated creative imprints of Michael P. Ragsdale.</p>
+    <p><strong>RaggieScript v0.1.0</strong> &bull; Published by <strong>RaggieSoft</strong> &bull; Compiled from plain-text <code>.rshp</code> + Markdown sources by <strong>RaggieSoft Help Studio v0.1.0</strong> (WCAG 2.2 Level AA &amp; Revised Section 508 Verified).</p>
+    <p>Fictitious Persons &amp; Entities Disclaimer: All narrative characters (including Zoe and Fin#), bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced across RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Home, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal brand names of Michael P. Ragsdale.</p>
   </footer>
   <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261127" defer></script>
   <script src="/portal.js" defer></script>

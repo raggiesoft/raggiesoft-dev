@@ -178,7 +178,7 @@
         <span class="meta-pill">F1: <code>IDH_RSSC_WELCOME (0x2001)</code></span>
       </div>
 <h1 id="welcome">Welcome to RaggieScript v1.3 (<code>.rssc</code>)</h1>
-<p><strong>RaggieScript (<code>v1.3.0</code>, <code>.rssc</code>)</strong> is RaggieSoft's open-source (<strong>MIT License</strong>), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, <strong>StoreScript</strong> trainer DSL, <strong>Story Crossroads</strong> branching narrative engine, and multi-target SDK powering all ten <strong>RaggieSoft Studio</strong> developer tools, consumer desktop apps, and standalone zero-dependency Windows <code>x64</code> and <code>ARM64</code> micro-applications.</p>
+<p><strong>RaggieScript (<code>v1.3.0</code>, <code>.rssc</code>)</strong> is RaggieSoft's open-source (<strong>MIT License</strong>), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, <strong>StoreScript</strong> trainer DSL, <strong>Story Crossroads</strong> branching narrative engine, and multi-target SDK powering all eight <strong>RaggieSoft Studio</strong> developer tools, consumer desktop apps, and standalone zero-dependency Windows <code>x64</code> and <code>ARM64</code> micro-applications.</p>
 <aside class="learn-alert learn-alert-tip" role="note">
 <div class="learn-alert-title">Tip</div>
 <p>Press <code>Ctrl+K</code> (or <code>/</code>) anywhere on <strong>raggiescript.raggiesoft.dev</strong> to search every namespace, function signature, property, and <code>RSW700</code>–<code>RSW715</code> diagnostic instantaneously, or browse the <a href="/api-index">Master A–Z API Index</a>.</p>
@@ -195,12 +195,12 @@
 </ol>
 <ul>
 <li><strong>Native Static <code>/MT</code> Win32 C++20 Stack VM (<code>RSWBC2</code>)</strong> (<code>x64</code> &amp; <code>ARM64</code>, zero external DLLs)</li>
-<li><strong>Managed <code>.NET</code> SDK (<code>RaggieScript.Core</code>)</strong> for Accessibility, Localization, Document, and Launcher Studio</li>
+<li><strong>Managed <code>.NET</code> SDK (<code>RaggieScript.Core</code>)</strong> for Accessibility, Localization, Document, and Delivery Studio App Shelves</li>
 <li><strong>CSP-Safe <code>ES2022</code> JavaScript Module Transpiler</strong> (<code>transpile-es2022</code>) for SCORM 1.2 &amp; 2004 courses in Training Studio</li>
 </ul>
 <h2 id="quick-start">60-Second Quick Start</h2>
 <p>Create <code>hello-setup.rssc</code> and verify, compile, or pack it into a standalone Windows <code>.exe</code>:</p>
-<pre class="code-fence" data-lang="rssc"><code class="language-rssc">use installer;
+<pre class="code-fence" data-lang="rssc"><code class="language-rssc">use delivery;
 
 package &quot;Sainte-Claire Patch Librarian&quot; {
     id:        &quot;RaggieSoft.SainteClaireLibrarian&quot;;
@@ -305,8 +305,8 @@ raggiescript.exe pack-exe hello-setup.rssc PatchLibrarianSetup.exe
     <div id="rsh-modal-results" class="search-modal-body" aria-live="polite"></div>
   </dialog>
   <footer class="doc-footer">
-    <p><strong>RaggieScript v0.1.0</strong> &bull; Compiled directly from plain-text <code>.rshp</code> + Markdown sources by <strong>RaggieSoft Help Studio v0.1.0</strong> (WCAG 2.2 Level AA &amp; Revised Section 508 Verified; Code: <strong>MIT License</strong> &bull; Creative Content: <strong>CC BY-SA 4.0</strong>).</p>
-    <p>Fictitious Persons &amp; Entities Disclaimer: All narrative characters (including Zoe and Fin#), bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced across RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated creative imprints of Michael P. Ragsdale.</p>
+    <p><strong>RaggieScript v0.1.0</strong> &bull; Published by <strong>RaggieSoft</strong> &bull; Compiled from plain-text <code>.rshp</code> + Markdown sources by <strong>RaggieSoft Help Studio v0.1.0</strong> (WCAG 2.2 Level AA &amp; Revised Section 508 Verified).</p>
+    <p>Fictitious Persons &amp; Entities Disclaimer: All narrative characters (including Zoe and Fin#), bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced across RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Home, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal brand names of Michael P. Ragsdale.</p>
   </footer>
   <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261127" defer></script>
   <script src="/portal.js" defer></script>

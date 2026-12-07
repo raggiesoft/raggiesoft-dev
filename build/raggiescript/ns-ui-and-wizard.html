@@ -236,19 +236,19 @@ wizard {
 <tr><td><code>ui.pickFolder</code></td><td><code>ui.pickFolder(title?: string, initialDir?: string)</code></td><td><code>path</code></td><td>Opens modern Explorer <code>IFileOpenDialog(FOS_PICKFOLDERS)</code> (<code>path(&quot;&quot;)</code> if cancelled).</td></tr>
 <tr><td><code>ui.pickFile</code></td><td><code>ui.pickFile(title?: string, initialDir?: string, filterSpec?: string)</code></td><td><code>path</code></td><td>Opens modern Explorer <code>IFileOpenDialog</code> file picker.</td></tr>
 </tbody></table></div>
-<h2 id="wizard-showcase-namespaces"><code>wizard.*</code> &amp; <code>showcase.*</code> — Wizard Navigation &amp; Showcase Studio Canvas (<code>15</code> Methods)</h2>
+<h2 id="wizard-showcase-namespaces"><code>wizard.*</code> &amp; <code>showcase.*</code> — Wizard Navigation &amp; Delivery Studio Launchpad Canvas (<code>15</code> Methods)</h2>
 <div class="learn-table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Signature</th><th scope="col">Return</th><th scope="col">Description</th></tr></thead><tbody>
 <tr><td><code>wizard.next</code></td><td><code>wizard.next()</code></td><td><code>null</code></td><td>Programmatically advances to the next eligible wizard step.</td></tr>
 <tr><td><code>wizard.back</code></td><td><code>wizard.back()</code></td><td><code>null</code></td><td>Pops the visited-step stack and rewinds to the previous wizard step.</td></tr>
 <tr><td><code>wizard.cancel</code></td><td><code>wizard.cancel(exitCode?: int)</code></td><td><code>null</code></td><td>Cancels setup cleanly with standard user-exit code <code>1602</code> (<code>ERROR_INSTALL_USEREXIT</code>).</td></tr>
-<tr><td><code>showcase.navigate</code></td><td><code>showcase.navigate(pageId: string)</code></td><td><code>string</code></td><td>Switches the active <strong>RaggieSoft Showcase Studio</strong> canvas page (<code>&quot;Main&quot;</code>, <code>&quot;LinerNotes&quot;</code>, <code>&quot;ProgressPage&quot;</code>).</td></tr>
+<tr><td><code>showcase.navigate</code></td><td><code>showcase.navigate(pageId: string)</code></td><td><code>string</code></td><td>Switches the active <strong>RaggieSoft Delivery Studio</strong> launchpad/collector canvas page (<code>&quot;Main&quot;</code>, <code>&quot;LinerNotes&quot;</code>, <code>&quot;ProgressPage&quot;</code>).</td></tr>
 <tr><td><code>showcase.setHotspotEnabled</code></td><td><code>showcase.setHotspotEnabled(hotspotId: string, enabled: bool)</code></td><td><code>bool</code></td><td>Enables or disables an accessible UIA <code>BUTTON</code> hotspot on the Showcase canvas.</td></tr>
 <tr><td><code>showcase.setHotspotBadge</code></td><td><code>showcase.setHotspotBadge(hotspotId: string, badgeText: string)</code></td><td><code>bool</code></td><td>Updates dynamic hotspot badge/caption (e.g., toggling <code>&quot;&amp;Install&quot;</code> &lt;-&gt; <code>&quot;&amp;Launch&quot;</code>).</td></tr>
 <tr><td><code>showcase.setHotspotVisible</code></td><td><code>showcase.setHotspotVisible(hotspotId: string, visible: bool)</code></td><td><code>bool</code></td><td>Shows or hides a canvas hotspot cleanly without leaving dead keyboard tab stops.</td></tr>
 <tr><td><code>showcase.setHotspotLabel</code></td><td><code>showcase.setHotspotLabel(hotspotId: string, labelText: string)</code></td><td><code>bool</code></td><td>Updates both the rendered caption and UI Automation <code>Name</code> property of a hotspot.</td></tr>
 <tr><td><code>showcase.setHotspotTooltip</code></td><td><code>showcase.setHotspotTooltip(hotspotId: string, tooltipText: string)</code></td><td><code>bool</code></td><td>Updates keyboard-focus and mouse-hover descriptive help text on a hotspot.</td></tr>
 <tr><td><code>showcase.focusHotspot</code></td><td><code>showcase.focusHotspot(hotspotId: string)</code></td><td><code>bool</code></td><td>Moves deterministic keyboard &amp; UIA focus to <code>hotspotId</code> after a dialog or install completes.</td></tr>
-<tr><td><code>showcase.openBooklet</code></td><td><code>showcase.openBooklet(docRelPath: string, page?: int)</code></td><td><code>bool</code></td><td>Opens Showcase Studio's accessible collector liner-notes / booklet reader at optional <code>page</code>.</td></tr>
+<tr><td><code>showcase.openBooklet</code></td><td><code>showcase.openBooklet(docRelPath: string, page?: int)</code></td><td><code>bool</code></td><td>Opens Delivery Studio's accessible collector liner-notes / booklet reader at optional <code>page</code>.</td></tr>
 <tr><td><code>showcase.openGallery</code></td><td><code>showcase.openGallery(galleryId: string, initialIndex?: int)</code></td><td><code>bool</code></td><td>Opens high-DPI collector artwork gallery lightbox with full alt-text narration.</td></tr>
 <tr><td><code>showcase.announceSr</code></td><td><code>showcase.announceSr(message: string, assertive?: bool)</code></td><td><code>bool</code></td><td>Broadcasts a polite UI Automation screen-reader live-region announcement (<code>UiaRaiseNotificationEvent</code>).</td></tr>
 <tr><td><code>showcase.playAudio</code></td><td><code>showcase.playAudio(trackRelPath: string, captionVttPath?: string)</code></td><td><code>bool</code></td><td>Plays captioned Showcase background audio <strong>only</strong> after explicit user unmute (never autoplays per WCAG 1.4.2).</td></tr>
@@ -298,7 +298,7 @@ wizard {
       <ul class="outline-list">
         <li><a class="outline-link lvl-2" href="#declarative-wizard-controls">Declarative In-Window Wizard Controls (14 Controls)</a></li>
         <li><a class="outline-link lvl-2" href="#modal-ui-methods">Modal TaskDialogIndirect, Progress &amp; File Dialogs (9 Methods)</a></li>
-        <li><a class="outline-link lvl-2" href="#wizard-showcase-namespaces">wizard.* &amp; showcase.* — Wizard Navigation &amp; Showcase Studio Canvas (15 Methods)</a></li>
+        <li><a class="outline-link lvl-2" href="#wizard-showcase-namespaces">wizard.* &amp; showcase.* — Wizard Navigation &amp; Delivery Studio Launchpad Canvas (15 Methods)</a></li>
         <li><a class="outline-link lvl-2" href="#wizard-styles">All 11 Built-In WizardStyle Themes</a></li>
       </ul>
     </aside>
@@ -312,8 +312,8 @@ wizard {
     <div id="rsh-modal-results" class="search-modal-body" aria-live="polite"></div>
   </dialog>
   <footer class="doc-footer">
-    <p><strong>RaggieScript v0.1.0</strong> &bull; Compiled directly from plain-text <code>.rshp</code> + Markdown sources by <strong>RaggieSoft Help Studio v0.1.0</strong> (WCAG 2.2 Level AA &amp; Revised Section 508 Verified; Code: <strong>MIT License</strong> &bull; Creative Content: <strong>CC BY-SA 4.0</strong>).</p>
-    <p>Fictitious Persons &amp; Entities Disclaimer: All narrative characters (including Zoe and Fin#), bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced across RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated creative imprints of Michael P. Ragsdale.</p>
+    <p><strong>RaggieScript v0.1.0</strong> &bull; Published by <strong>RaggieSoft</strong> &bull; Compiled from plain-text <code>.rshp</code> + Markdown sources by <strong>RaggieSoft Help Studio v0.1.0</strong> (WCAG 2.2 Level AA &amp; Revised Section 508 Verified).</p>
+    <p>Fictitious Persons &amp; Entities Disclaimer: All narrative characters (including Zoe and Fin#), bands (including The Stardust Engine), biographies, universities (including Commonwealth Polytechnic Institute / CPI, Virginia Dominion University / VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT and CVTA), in-universe legal filings, and events referenced across RaggieSoft sample content packs are works of fiction. In real life, RaggieSoft, RaggieSoft Home, RaggieSoft Studio, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated personal brand names of Michael P. Ragsdale.</p>
   </footer>
   <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261127" defer></script>
   <script src="/portal.js" defer></script>

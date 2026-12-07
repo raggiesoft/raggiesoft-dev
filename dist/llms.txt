@@ -7,16 +7,16 @@
 - [RaggieScript v0.1.0 RaggieSoft Reference Portal](https://raggiescript.raggiesoft.dev): Complete three-column searchable reference documenting every function, property, global constant, `defer`, `?.`, `raggiescript.exe test`, **RaggieScript MSI** (`Engine = raggiescript-msi` + `RsscMsiCa.dll` `msi.session.*`), 23-method zero-DLL `archive.*` suite (`.7z`/`LZMA2`, `.zip`, `.rswpak`, `.cab`, `.tar.zst`, `.iso`, `.wim`), Reg-Free COM `com.generateRegFreeManifest`, `StoreScript` (`use storescript;` for StoreTrainer), `Story Crossroads` (`use crossroads;`), two-way `.NET` Host SDK (`RaggieScript.Core`), `RSWBC2` opcode, and `RSW700`-`RSW715` diagnostic across all 31 namespaces ([Portal llms.txt](https://raggiescript.raggiesoft.dev/llms.txt) | [Full Reference llms-full.txt](https://raggiescript.raggiesoft.dev/llms-full.txt)).
 - [Fin# (Financial Sharp) RaggieSoft Reference Portal](https://finsharp.raggiesoft.dev): Linear-type double-entry financial language (`Capital<T>`, `FIN0001`-`FIN0005`) with bidirectional narrative links to *The Eleventh Child* (`https://books.raggiesoft.com/aubrie`) ([Portal llms.txt](https://finsharp.raggiesoft.dev/llms.txt) | [Full Reference llms-full.txt](https://finsharp.raggiesoft.dev/llms-full.txt)).
 
-## RaggieSoft Studio — 10-Product Ecosystem (8 Enterprise B2B Workstations under Common Paper SLA v1.1 + 2 Free MIT Creator IDEs)
-- [RaggieSoft Studio Ecosystem Overview](https://raggiesoftstudio.com): Unified 10-product Windows x64 & ARM64 software delivery, compile-time WCAG 2.2 AA / PDF/UA-1 compliance, offline F1 help, training, localization, and digital publishing suite.
-- [All 10 Studio Products & Comparison Matrix](https://raggiesoftstudio.com/products)
+## RaggieSoft Studio — 8-Product Ecosystem (6 Enterprise B2B Workstations under Common Paper SLA v1.1 + 2 Free MIT Creator IDEs)
+- [RaggieSoft Studio Ecosystem Overview](https://raggiesoftstudio.com): Unified 8-product Windows x64 & ARM64 software delivery, compile-time WCAG 2.2 AA / PDF/UA-1 compliance, offline F1 help, training, localization, and digital publishing suite.
+- [All 8 Studio Products & Comparison Matrix](https://raggiesoftstudio.com/products)
 - [Shared Static C++20, UI Shell & RaggieScript Architecture](https://raggiesoftstudio.com/platform)
 - [Suite Executive & Procurement Brief](https://raggiesoftstudio.com/why-switch)
 - [Trust, Security & VPAT 2.5 Center](https://raggiesoftstudio.com/trust)
 - [Suite & Per-Product Licensing + Path to v1.0 GA](https://raggiesoftstudio.com/licensing)
-- [1. RaggieSoft Installer Studio (Open Technical Preview — Available Now)](https://raggiesoftstudio.com/installer-studio): Static `/MT` Win32 C++20 `.msi`, `.msm`, `.mst`, `.msp`, C ABI `[CustomUI]` Plugin Host SDK (`RaggieSoftSetupUiSdk.h` with High-Contrast fallback), `SDDL`-hardened Package Cache & `.MSP` servicing, **RaggieScript MSI** (`RsscMsiCa.dll`), **Dialog Sampler**, `RaggieSoftHelp.exe`, `RsPatch.exe`, `RsUpdate.exe`, plus free `MPL-2.0` **RaggieSoft Prism (`msiprism.exe`)** & **RaggieSoft Capsule (`rswsfx.exe`)**.
-- [2–8. Enterprise Studio Workstations (In Active Development)](https://raggiesoftstudio.com/products): Launcher Studio (`/launcher-studio`), Showcase Studio (`/showcase-studio`), Accessibility Studio (`/accessibility-studio`), Document Studio (`/document-studio`), Training Studio (`/training-studio`), Help Studio (`/help-studio`), and Localization Studio (`/localization-studio`).
-- [9–10. Free MIT Creator Workstations](https://raggiesoftstudio.com/products#line-creator): Publishing Studio (`/publishing-studio`) and Audio Studio (`/audio-studio`).
+- [1. RaggieSoft Delivery Studio (Flagship Workstation — Open Technical Preview)](https://raggiesoftstudio.com/delivery-studio): Unifies Windows `.msi`/`.msm`/`.mst`/`.msp` packaging, ~320 KB `.ico`-only Stage 1 Web EXE (`RsWebStub.exe`) -> Stage 2 Full-Screen Immersive `SetupWizard.exe`, Collector DVD Hubs (`disc-manifest.json`), Kiosks, Static-CDN App Shelves, **RaggieScript MSI** (`RsscMsiCa.dll`), `RsPatch.exe`, `RsUpdate.exe`, plus free `MPL-2.0` **RaggieSoft Prism (`msiprism.exe`)** & **RaggieSoft Capsule (`rswsfx.exe`)**.
+- [2–6. Enterprise Studio Workstations (In Active Development)](https://raggiesoftstudio.com/products): Help Studio (`/help-studio`), Accessibility Studio (`/accessibility-studio`), Document Studio (`/document-studio`, `.rsdoc` `PDF/UA-1`), Training Studio (`/training-studio`), and Localization Studio (`/localization-studio`).
+- [7–8. Free MIT Creator Workstations](https://raggiesoftstudio.com/products#line-creator): Publishing Studio (`/publishing-studio`) and Audio Studio (`/audio-studio`).
 
 ## RaggieSoft Labs (`/labs` & `/labs/finsharp`)
 - [RaggieSoft Labs Overview](https://raggiesoft.dev/labs)
@@ -24,15 +24,15 @@
 - [Fin# Cold-Start Compiler Blueprint](https://raggiesoft.dev/labs/finsharp/llms-finsharp.txt)
 
 ## AI Agent Skills & Machine-Readable Endpoints
-- [RaggieSoft Studio 10-Product Ecosystem Summary](https://raggiesoftstudio.com/llms.txt)
+- [RaggieSoft Studio 8-Product Ecosystem Summary](https://raggiesoftstudio.com/llms.txt)
 - [RaggieSoft Studio Complete Suite CLI & Schema Spec](https://raggiesoftstudio.com/llms-full.txt)
 - [RaggieSoft Studio Ecosystem Agent Skill (SKILL.md)](https://raggiesoftstudio.com/SKILL.md)
-- [Installer Studio Full Schema Reference](https://raggiesoftstudio.com/installer-studio/llms-full.txt)
-- [Installer Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/installer-studio/SKILL.md)
+- [Delivery Studio Full Schema Reference](https://raggiesoftstudio.com/delivery-studio/llms-full.txt)
+- [Delivery Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/delivery-studio/SKILL.md)
 - [Help Studio Full Schema Reference](https://raggiesoftstudio.com/help-studio/llms-full.txt)
 - [Help Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/help-studio/SKILL.md)
-- [Showcase Studio Full Schema Reference](https://raggiesoftstudio.com/showcase-studio/llms-full.txt)
-- [Showcase Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/showcase-studio/SKILL.md)
+- [Document Studio Full Schema Reference](https://raggiesoftstudio.com/document-studio/llms-full.txt)
+- [Document Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/document-studio/SKILL.md)
 - [Publishing Studio Full Schema Reference](https://raggiesoftstudio.com/publishing-studio/llms-full.txt)
 - [Publishing Studio Agent Skill (SKILL.md)](https://raggiesoftstudio.com/publishing-studio/SKILL.md)
 - [Training Studio Full Schema Reference](https://raggiesoftstudio.com/training-studio/llms-full.txt)

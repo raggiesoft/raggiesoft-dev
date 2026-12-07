@@ -49,7 +49,7 @@ interface DemoShellView {
 }
 
 interface DemoPresetConfig {
-  readonly key: 'installer-studio' | 'book-reader' | 'listening-room';
+  readonly key: 'delivery-studio' | 'book-reader' | 'listening-room';
   readonly family: 'studio' | 'consumer';
   readonly appSlug: string;
   readonly appName: string;
@@ -70,25 +70,26 @@ interface DemoPresetConfig {
  * everyday consumer experiences (`family="consumer"`).
  */
 const DEMO_PRESETS: Record<DemoPresetConfig['key'], DemoPresetConfig> = {
-  'installer-studio': {
-    key: 'installer-studio',
+  'delivery-studio': {
+    key: 'delivery-studio',
     family: 'studio',
-    appSlug: 'demo-installer-studio',
-    appName: 'RaggieSoft Installer Studio',
+    appSlug: 'demo-delivery-studio',
+    appName: 'RaggieSoft Delivery Studio',
     brandIcon: 'package-cube',
     workspaceEyebrow: 'Simulated Studio Workstation Canvas • Static /MT Win32 C++20 Parity',
-    workspaceHeading: 'installer-studio.rsip — Visual Package Designer & Validator',
+    workspaceHeading: 'delivery-studio.rsdp — Unified Setup, Launchpad & App Shelf Designer',
     workspaceSummary:
       'In Studio apps (family="studio"), the shell exposes technical engineering terminology, compiler shortcuts (F7 Build, F5 Run Setup), target architecture selectors, and multi-DPI procedural vector icons.',
     workspaceCodeOrExcerpt: `[Package]
-Name           = RaggieSoft Installer Studio
+Name           = RaggieSoft Delivery Studio
+WebStubCaption = RaggieSoft Delivery Studio Setup
 Version        = 0.1.0
 Architecture   = $(ARCH)
 BuildUniversal = true
 
 [UI]
-WizardLayout   = aerowizard
-IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico`,
+WizardLayout   = fluentmica
+IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico`,
     statusLeft: 'Ready • 0 Errors, 0 Warnings (RSG001 Clean-Room Guard Active)',
     statusRight: 'Target: Universal (ARM64 + x64) • Static /MT',
     views: [
@@ -183,7 +184,7 @@ export function renderUiShellBody(): string {
       <h1 id="ui-shell-hero">RaggieSoft Switchable UI Shell — One Adaptive Chrome Across Windows, Web &amp; Mac</h1>
       <p class="lead">
         Inspired by LibreOffice's <em>View &rarr; User Interface...</em> chooser and classic desktop engineering craft, the
-        <strong>RaggieSoft Switchable UI Shell</strong> replaces prototype button rows across all <strong>10 RaggieSoft Studio
+        <strong>RaggieSoft Switchable UI Shell</strong> replaces prototype button rows across all <strong>8 RaggieSoft Studio
         workstations</strong> and all <strong>5 RaggieSoft Consumer apps</strong> with three live-switchable layouts—<strong>Workstation
         Classic</strong>, <strong>Fluent Compact (<code>Ctrl+P</code> / <code>Ctrl+K</code> / <code>&#8984;K</code>)</strong>, and
         <strong>Tabbed Ribbon (<code>42px</code> Compact &amp; <code>76px</code> Expanded)</strong>—plus distraction-free
@@ -193,7 +194,7 @@ export function renderUiShellBody(): string {
         <a class="btn btn-primary" href="#ui-shell-playground">Try Live Interactive Shell Below &darr;</a>
         <a class="btn btn-outline" href="/ui-shell/llms-ui-shell.txt">Cold-Start Spec (llms-ui-shell.txt)</a>
         <a class="btn btn-outline" href="https://books.raggiesoft.com/library">Live Consumer Pilot: Book Reader</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/installer-studio">Studio Pilot: Installer Studio</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/delivery-studio">Studio Flagship: Delivery Studio</a>
       </div>
     </section>
 
@@ -211,8 +212,8 @@ export function renderUiShellBody(): string {
         <div class="ui-shell-control-row">
           <span class="ui-shell-control-label" id="preset-group-label">1. App Family &amp; Preset:</span>
           <div class="btn-row" role="group" aria-labelledby="preset-group-label">
-            <button type="button" class="btn btn-primary" data-shell-preset="installer-studio" aria-pressed="true">
-              Studio: Installer Studio
+            <button type="button" class="btn btn-primary" data-shell-preset="delivery-studio" aria-pressed="true">
+              Studio: Delivery Studio
             </button>
             <button type="button" class="btn btn-outline" data-shell-preset="book-reader" aria-pressed="false">
               Consumer: Book Reader (Zero Jargon)
@@ -265,8 +266,8 @@ export function renderUiShellBody(): string {
         <rs-ui-shell
           id="rs-demo-shell"
           family="studio"
-          app-slug="demo-installer-studio"
-          app-name="RaggieSoft Installer Studio"
+          app-slug="demo-delivery-studio"
+          app-name="RaggieSoft Delivery Studio"
           brand-icon="package-cube"
           default-mode="fluent_compact"
           data-rs-shell-theme="dark"
@@ -275,20 +276,21 @@ export function renderUiShellBody(): string {
         <div class="ui-shell-demo-workspace">
           <div class="ui-shell-demo-main">
             <span class="eyebrow" id="demo-ws-eyebrow">Simulated Studio Workstation Canvas • Static /MT Win32 C++20 Parity</span>
-            <h3 id="demo-ws-heading" style="margin-top: 0.2rem;">installer-studio.rsip — Visual Package Designer &amp; Validator</h3>
+            <h3 id="demo-ws-heading" style="margin-top: 0.2rem;">delivery-studio.rsdp — Unified Setup, Launchpad &amp; App Shelf Designer</h3>
             <p id="demo-ws-summary">
               In Studio apps (<code>family="studio"</code>), the shell exposes technical engineering terminology, compiler shortcuts
               (<code>F7</code> Build, <code>F5</code> Run Setup), target architecture selectors, and multi-DPI procedural vector icons.
             </p>
             <pre class="code-block" id="demo-ws-code" style="margin: 0.75rem 0 0;">[Package]
-Name           = RaggieSoft Installer Studio
-Version        = 1.0.0
+Name           = RaggieSoft Delivery Studio
+WebStubCaption = RaggieSoft Delivery Studio Setup
+Version        = 0.1.0
 Architecture   = $(ARCH)
 BuildUniversal = true
 
 [UI]
-WizardLayout   = aerowizard
-IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
+WizardLayout   = fluentmica
+IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
           </div>
 
           <aside class="ui-shell-demo-telemetry" aria-label="Live Shell State and Sync Payload">
@@ -331,7 +333,7 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/installer-studio">Pilot: Installer Studio &rarr;</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/delivery-studio">Flagship: Delivery Studio &rarr;</a>
             <a class="btn btn-outline" href="/ui-shell/llms-ui-shell.txt">Read C++20 API Spec</a>
           </div>
         </article>
@@ -399,10 +401,10 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
       <span class="eyebrow">Shipped in v0.1.0 • Real Native Win32 C++20 Captures &amp; 11 Multi-DPI .ico Assets</span>
       <h2 id="v0100-native-tour-heading" style="margin-top: 0.25rem;">v0.1.0 Visual Tour: Convertible UI Modes &amp; Custom Windows 11 Icon Suite</h2>
       <p>
-        Captured directly from the shipping static <code>/MT</code> Win32 C++20 executables in <strong>RaggieSoft Installer Studio
-        <code>v0.1.0</code></strong> and <strong>MSI Prism <code>v0.1.0</code></strong>—opening maximized by default
+        Captured directly from the shipping static <code>/MT</code> Win32 C++20 executables in <strong>RaggieSoft Delivery Studio
+        <code>v0.1.0</code></strong> and <strong>RaggieSoft Prism <code>v0.1.0</code></strong>—opening maximized by default
         (<code>SW_SHOWMAXIMIZED</code>), enforcing <code>&amp;Help</code> as the rightmost menu across every tool, and embedding
-        7-frame (<code>16px</code>&ndash;<code>256px</code>) 32-bit ARGB icons across all 12 executables and Explorer document types:
+        7-frame (<code>16px</code>&ndash;<code>256px</code>) 32-bit ARGB icons across all 13 executables and Explorer document types:
       </p>
       <div class="lab-grid-2x2">
         <article class="card">
@@ -456,15 +458,15 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
           <span class="eyebrow">11 Bespoke 7-Frame ARGB <code>.ico</code> Assets</span>
           <h3>100% Custom App &amp; Explorer Document Icons</h3>
           <p>
-            Every executable (<code>RT_GROUP_ICON &ge; 1</code> enforced in <code>insttests.exe</code>) and every registered
-            file type (<code>.rsip</code>, <code>.rsis</code>, <code>.rssc</code>) carries crisp <code>16px</code>&ndash;<code>256px</code>
+            Every executable (<code>RT_GROUP_ICON &ge; 1</code> enforced in <code>rsdtests.exe</code>) and every registered
+            file type (<code>.rsdp</code>, <code>.rsds</code>, <code>.rssc</code>) carries crisp <code>16px</code>&ndash;<code>256px</code>
             Windows 11 artwork—zero generic Windows placeholder icons anywhere.
           </p>
         </article>
       </div>
       <div class="btn-row" style="margin-top: 1rem;">
-        <a class="btn btn-primary" href="https://raggiesoftstudio.com/installer-studio#gallery">Visual Tour on raggiesoftstudio.com/installer-studio &rarr;</a>
-        <a class="btn btn-outline" href="https://raggiesoftstudio.com/products">All 10 Studio Products</a>
+        <a class="btn btn-primary" href="https://raggiesoftstudio.com/delivery-studio#gallery">Visual Tour on raggiesoftstudio.com/delivery-studio &rarr;</a>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/products">All 8 Studio Products</a>
       </div>
     </section>
 
@@ -561,25 +563,25 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
     </section>
 
     <section aria-labelledby="rollout-heading">
-      <span class="eyebrow">Portfolio-Wide Adoption • 10 Studio Tools + 5 Consumer Apps</span>
+      <span class="eyebrow">Portfolio-Wide Adoption • 8 Studio Tools + 5 Consumer Apps</span>
       <h2 id="rollout-heading" style="margin-top: 0.25rem;">Portfolio Adoption &amp; Shared Preference Schema (<code>schemaVersion: 2</code>)</h2>
       <div class="lab-grid-2x2">
         <article class="card">
           <div>
             <span class="eyebrow">Phase 1 Pilots Live • Suite-Wide Rollout Ready</span>
-            <h3>15 Interactive Products Standardized</h3>
+            <h3>13 Interactive Products Standardized</h3>
             <p>
-              <strong>Phase 1 Pilots Shipped:</strong> <strong>RaggieSoft Installer Studio <code>v0.1.0</code></strong> &amp;
-              <strong>RaggieSoft MSI Prism <code>v0.1.0</code></strong> (native static <code>/MT</code> Win32 C++20 IDEs opening
-              <code>SW_SHOWMAXIMIZED</code> by default with <code>&amp;Help</code> rightmost + 11 bespoke multi-DPI Windows 11 icons
-              including <code>.rsip</code>/<code>.rsis</code>/<code>.rssc</code> document icons) and <strong>RaggieSoft Book Reader</strong>
+              <strong>Phase 1 Pilots Shipped:</strong> <strong>RaggieSoft Delivery Studio <code>v0.1.0</code></strong> &amp;
+              <strong>RaggieSoft Prism <code>v0.1.0</code></strong> (native static <code>/MT</code> Win32 C++20 IDEs opening
+              <code>SW_SHOWMAXIMIZED</code> by default with <code>&amp;Help</code> rightmost + bespoke multi-DPI Windows 11 icons
+              including <code>.rsdp</code>/<code>.rsds</code>/<code>.rssc</code> document icons) and <strong>RaggieSoft Book Reader</strong>
               in <code>1:1:1</code> lockstep across <code>books.raggiesoft.com</code>, Windows <code>BookReader.exe</code>, and macOS SwiftUI!
             </p>
             <p>
-              <strong>Ready for Remaining Portfolio:</strong> Help Studio, Publishing Studio, Showcase Studio, Training Studio,
-              Accessibility Studio, Document Studio, Localization Studio, Launcher Studio, Audio Studio, The Listening Room,
-              Backstage, RaggieSoft Launcher, and StoreTrainer. (Editorial sites like <code>raggiesoft.com</code> and
-              <code>michaelpragsdale.com</code> intentionally keep their slim single-row site headers.)
+              <strong>Ready for Remaining Portfolio:</strong> Help Studio, Accessibility Studio, Document Studio, Training Studio,
+              Localization Studio, Publishing Studio, Audio Studio, The Listening Room, Backstage, RaggieSoft Launcher, and
+              StoreTrainer. (Editorial sites like <code>raggiesoft.com</code> and <code>michaelpragsdale.com</code> intentionally keep
+              their slim single-row site headers.)
             </p>
           </div>
         </article>
@@ -599,7 +601,7 @@ IconFile       = ..\\..\\..\\assets\\InstallerStudio.ico</pre>
   "consumerDefaultUiMode": "fluent_compact",
   "ribbonExpanded": false,
   "perToolOverrides": {
-    "installer-studio": "workstation_classic",
+    "delivery-studio": "workstation_classic",
     "book-reader": "tabbed_ribbon"
   }
 }</pre>
@@ -628,7 +630,7 @@ export function bootUiShellShowcase(): void {
     return;
   }
 
-  let activePresetKey: DemoPresetConfig['key'] = 'installer-studio';
+  let activePresetKey: DemoPresetConfig['key'] = 'delivery-studio';
   let focusActive = false;
 
   const eyebrowEl = document.getElementById('demo-ws-eyebrow');
