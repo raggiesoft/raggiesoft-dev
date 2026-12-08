@@ -49,7 +49,7 @@ interface DemoShellView {
 }
 
 interface DemoPresetConfig {
-  readonly key: 'delivery-studio' | 'book-reader' | 'listening-room';
+  readonly key: 'delivery-studio' | 'book-reader' | 'listening-room' | 'backstage';
   readonly family: 'studio' | 'consumer';
   readonly appSlug: string;
   readonly appName: string;
@@ -151,25 +151,64 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico`,
     appSlug: 'demo-listening-room',
     appName: 'The Listening Room',
     brandIcon: 'audio-waveform',
-    workspaceEyebrow: 'Simulated Consumer Music Experience • Zero-Jargon Everyday Controls',
+    workspaceEyebrow: 'Simulated Consumer Music Experience • 1:1:1 Web, Windows C++20 & Mac Lockstep',
     workspaceHeading: 'The Stardust Engine — Hard Reset (1997 Studio Album)',
     workspaceSummary:
-      'Listeners switch effortlessly between a traditional menu bar, a clean compact player strip, or category tabs for Albums, Synchronized Lyrics, and Liner Notes—with zero technical terms exposed.',
-    workspaceCodeOrExcerpt: `Now Playing: Track 03 — "Signal Over Progress Street" (04:18)
+      'Listeners switch effortlessly between a traditional menu bar, a clean compact player strip, or category tabs for Music, Listening Stage, Sound Presets, Offline Albums, and Liner Notes—with zero technical terms exposed.',
+    workspaceCodeOrExcerpt: `Now Playing: Track 03 — "Signal Over Progress Street" (04:18) • Sound Preset: Warm Vinyl
 Synchronized Lyrics: "Streetlamps flicker through the autumn rain / Vintage polysynths warm up the mainstage bus again..."`,
-    statusLeft: 'Stopped by Default (Autoplay Off) • Synchronized Lyrics Ready',
-    statusRight: 'Album Booklet & Liner Notes Available',
+    statusLeft: 'Stopped by Default (Autoplay Off) • Gapless Rock-Opera Prebuffer Ready',
+    statusRight: 'Offline Albums • Portable Backup • Album Booklet Available',
     views: [
       { id: 'albums.all', title: 'All Albums & Singles', category: 'Music' },
-      { id: 'lyrics.live', title: 'Synchronized Lyrics View', category: 'Now Playing' },
-      { id: 'booklet.notes', title: 'Digital Album Booklet & Liner Notes', category: 'Now Playing' }
+      { id: 'radio.live', title: 'Listening Room Radio', category: 'Music' },
+      { id: 'playlists.hub', title: 'Story & Custom Playlists', category: 'Music' },
+      { id: 'stage.fullscreen', title: 'Full-Screen Listening Stage', category: 'Playback' },
+      { id: 'booklet.notes', title: 'Digital Album Booklet & Liner Notes', category: 'Companion' }
     ],
     commands: [
-      { id: 'music.catalog', label: 'Browse Albums', shortLabel: 'Albums', menu: 'Catalog', ribbonTab: 'Music', icon: 'cd-disc', toolbar: true, quickStrip: true, primary: true },
-      { id: 'music.saved', label: 'Saved Favorites', shortLabel: 'Favorites', menu: 'Catalog', ribbonTab: 'Music', icon: 'bookmark', toolbar: true, quickStrip: true },
-      { id: 'player.lyrics', label: 'Synchronized Lyrics', shortLabel: 'Lyrics', menu: 'Now Playing', ribbonTab: 'Now Playing', icon: 'audio-waveform', shortcut: 'L', toolbar: true, quickStrip: true },
-      { id: 'player.booklet', label: 'Album Story & Liner Notes', shortLabel: 'Booklet', menu: 'Now Playing', ribbonTab: 'Now Playing', icon: 'book-open', toolbar: true, quickStrip: true },
-      { id: 'view.appearance', label: 'Visual Theme', shortLabel: 'Theme', menu: 'View', ribbonTab: 'Appearance', icon: 'moon-theme', toolbar: true, quickStrip: true }
+      { id: 'music.catalog', label: 'Browse Albums', shortLabel: 'Albums', menu: 'Music', ribbonTab: 'Music', icon: 'cd-disc', toolbar: true, quickStrip: true, primary: true },
+      { id: 'music.radio', label: 'Listening Room Radio', shortLabel: 'Radio', menu: 'Music', ribbonTab: 'Music', icon: 'audio-waveform', toolbar: true, quickStrip: true },
+      { id: 'music.offline', label: 'Offline Albums & Storage...', shortLabel: 'Offline', menu: 'Music', ribbonTab: 'Music', icon: 'download', toolbar: true, quickStrip: true },
+      { id: 'music.saved', label: 'Saved Favorites & Backup...', shortLabel: 'Favorites', menu: 'Music', ribbonTab: 'Music', icon: 'bookmark', toolbar: true },
+      { id: 'view.stage', label: 'Full-Screen Listening Stage', shortLabel: 'Stage', menu: 'View', ribbonTab: 'Appearance', icon: 'ui-layout', shortcut: 'F11', toolbar: true, quickStrip: true },
+      { id: 'view.appearance', label: 'Visual Theme', shortLabel: 'Theme', menu: 'View', ribbonTab: 'Appearance', icon: 'moon-theme', toolbar: true },
+      { id: 'player.lyrics', label: 'Synchronized Lyrics', shortLabel: 'Lyrics', menu: 'Playback', ribbonTab: 'Playback', icon: 'audio-waveform', toolbar: true, quickStrip: true },
+      { id: 'player.sound', label: 'Cycle Sound Preset', shortLabel: 'Sound', menu: 'Playback', ribbonTab: 'Playback', icon: 'sliders', toolbar: true },
+      { id: 'companion.book', label: 'Read Companion Novel', shortLabel: 'Novel', menu: 'Companion', ribbonTab: 'Companion', icon: 'book-open', toolbar: true, quickStrip: true },
+      { id: 'help.search', label: 'Find Songs or Lyrics...', shortLabel: 'Search', menu: 'Help', ribbonTab: 'Companion', icon: 'search', shortcut: 'Ctrl+K' }
+    ]
+  },
+  'backstage': {
+    key: 'backstage',
+    family: 'consumer',
+    appSlug: 'demo-backstage',
+    appName: 'RaggieSoft Backstage',
+    brandIcon: 'book-open',
+    workspaceEyebrow: 'Simulated Consumer Story Companion • 1:1:1 Web, Windows C++20 & Apple Lockstep',
+    workspaceHeading: 'Commonwealth Polytechnic Institute (CPI) — Campus & Poly Pass Transit Guide',
+    workspaceSummary:
+      'Readers explore behind-the-scenes dossiers, Story Arc playlists, Saved Favorites, and one-click companion links to Book Reader and The Listening Room with zero technical jargon.',
+    workspaceCodeOrExcerpt: `Archival Dossier: Commonwealth Green & Keystone Bridge (Blacksburg, VA)
+Companion Links: Open RaggieSoft Book Reader • Open The Listening Room • Save Archive for Offline Reading`,
+    statusLeft: '88 Dossiers & Story Arc Playlists • Saved Favorites Ready',
+    statusRight: 'Offline Archive • Portable Backup • Companion Switcher Active',
+    views: [
+      { id: 'archive.home', title: 'Backstage Archive Home', category: 'Archive' },
+      { id: 'archive.arcs', title: 'Story Arc Reading Playlists', category: 'Archive' },
+      { id: 'collections.rachel', title: 'The Rachel Narrative Dossiers', category: 'Collections' },
+      { id: 'collections.katie', title: 'Katie & Nathaniel Dossiers', category: 'Collections' },
+      { id: 'collections.aubrie', title: 'The Eleventh Child Files', category: 'Collections' }
+    ],
+    commands: [
+      { id: 'bs.home', label: 'Archive Home', shortLabel: 'Archive', menu: 'Library', ribbonTab: 'Archive', icon: 'home', toolbar: true, quickStrip: true, primary: true },
+      { id: 'bs.arcs', label: 'Story Arc Playlists', shortLabel: 'Story Arcs', menu: 'Library', ribbonTab: 'Archive', icon: 'signpost', toolbar: true, quickStrip: true },
+      { id: 'bs.favorites', label: 'Saved Favorites & Backup...', shortLabel: 'Favorites', menu: 'Library', ribbonTab: 'Archive', icon: 'bookmark', toolbar: true, quickStrip: true },
+      { id: 'bs.offline', label: 'Save Archive for Offline Reading', shortLabel: 'Save Offline', menu: 'Library', ribbonTab: 'Archive', icon: 'download', toolbar: true },
+      { id: 'bs.appearance', label: 'Appearance & Color Palette...', shortLabel: 'Appearance', menu: 'View', ribbonTab: 'Appearance', icon: 'moon-theme', toolbar: true, quickStrip: true },
+      { id: 'comp.books', label: 'Open RaggieSoft Book Reader', shortLabel: 'Book Reader', menu: 'Companion', ribbonTab: 'Companion', icon: 'book-open', toolbar: true, quickStrip: true },
+      { id: 'comp.music', label: 'Open The Listening Room', shortLabel: 'Listening Room', menu: 'Companion', ribbonTab: 'Companion', icon: 'audio-waveform', toolbar: true, quickStrip: true },
+      { id: 'bs.search', label: 'Find Dossiers & Guides...', shortLabel: 'Search', menu: 'Help', ribbonTab: 'Companion', icon: 'search', shortcut: 'Ctrl+F' }
     ]
   }
 };
@@ -193,7 +232,9 @@ export function renderUiShellBody(): string {
       <div class="btn-row">
         <a class="btn btn-primary" href="#ui-shell-playground">Try Live Interactive Shell Below &darr;</a>
         <a class="btn btn-outline" href="/ui-shell/llms-ui-shell.txt">Cold-Start Spec (llms-ui-shell.txt)</a>
-        <a class="btn btn-outline" href="https://books.raggiesoft.com/library">Live Consumer Pilot: Book Reader</a>
+        <a class="btn btn-outline" href="https://books.raggiesoft.com/library">Live Consumer: Book Reader</a>
+        <a class="btn btn-outline" href="https://music.raggiesoft.com">Live Consumer: The Listening Room</a>
+        <a class="btn btn-outline" href="https://backstage.raggiesoft.com">Live Consumer: Backstage</a>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/delivery-studio">Studio Flagship: Delivery Studio</a>
       </div>
     </section>
@@ -220,6 +261,9 @@ export function renderUiShellBody(): string {
             </button>
             <button type="button" class="btn btn-outline" data-shell-preset="listening-room" aria-pressed="false">
               Consumer: Listening Room (Zero Jargon)
+            </button>
+            <button type="button" class="btn btn-outline" data-shell-preset="backstage" aria-pressed="false">
+              Consumer: Backstage (Zero Jargon)
             </button>
           </div>
         </div>
@@ -359,7 +403,7 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
 
         <article class="card" style="border: 2px solid var(--primary);">
           <div>
-            <span class="eyebrow">Platform 3 • macOS, iPadOS, iOS &amp; Apple Multiplatform</span>
+            <span class="eyebrow">Platform 3 • macOS, iPadOS, iOS, visionOS &amp; tvOS (Listening Room)</span>
             <h3>Native Apple HIG SwiftUI (<code>RaggieSoftUiShell.swift</code>)</h3>
             <p>
               Respects Apple Human Interface Guidelines by keeping macOS's native top-of-screen system Menu Bar intact via
@@ -571,15 +615,19 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
             <span class="eyebrow">Phase 1 Pilots Live • Suite-Wide Rollout Ready</span>
             <h3>13 Interactive Products Standardized</h3>
             <p>
-              <strong>Phase 1 Pilots Shipped:</strong> <strong>RaggieSoft Delivery Studio <code>v0.1.0</code></strong> &amp;
+              <strong>Production Rollouts Shipped:</strong> <strong>RaggieSoft Delivery Studio <code>v0.1.0</code></strong> &amp;
               <strong>RaggieSoft Prism <code>v0.1.0</code></strong> (native static <code>/MT</code> Win32 C++20 IDEs opening
               <code>SW_SHOWMAXIMIZED</code> by default with <code>&amp;Help</code> rightmost + bespoke multi-DPI Windows 11 icons
-              including <code>.rsdp</code>/<code>.rsds</code>/<code>.rssc</code> document icons) and <strong>RaggieSoft Book Reader</strong>
-              in <code>1:1:1</code> lockstep across <code>books.raggiesoft.com</code>, Windows <code>BookReader.exe</code>, and macOS SwiftUI!
+              including <code>.rsdp</code>/<code>.rsds</code>/<code>.rssc</code> document icons), plus all three companion creative
+              properties—<strong>RaggieSoft Book Reader</strong>, <strong>RaggieSoft The Listening Room</strong>, and
+              <strong>RaggieSoft Backstage</strong>—in <code>1:1:1</code> lockstep across Web/PWA, static <code>/MT</code> Win32
+              C++20 (<code>BookReader.exe</code>, <code>ListeningRoom.exe</code>, <code>Backstage.exe</code>), and Apple
+              multiplatform SwiftUI (<code>macOS</code>, <code>iOS</code>/<code>iPadOS</code>, <code>visionOS</code>, and
+              <code>tvOS</code> for <em>The Listening Room</em>)!
             </p>
             <p>
               <strong>Ready for Remaining Portfolio:</strong> Help Studio, Accessibility Studio, Document Studio, Training Studio,
-              Localization Studio, Publishing Studio, Audio Studio, The Listening Room, Backstage, RaggieSoft Launcher, and
+              Localization Studio, Publishing Studio, Audio Studio, RaggieSoft Launcher, and
               StoreTrainer. (Editorial sites like <code>raggiesoft.com</code> and <code>michaelpragsdale.com</code> intentionally keep
               their slim single-row site headers.)
             </p>

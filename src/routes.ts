@@ -651,8 +651,8 @@ function renderReposBody(): string {
           </tr>
           <tr>
             <th scope="row"><code>raggiesoft/raggiesoft-music</code></th>
-            <td>SvelteKit 2 + Svelte 5 Runes</td>
-            <td>The Listening Room streaming PWA &amp; synchronized WebVTT caption playback engine.</td>
+            <td>SvelteKit 2 + Svelte 5 Runes &bull; Static <code>/MT</code> Win32 C++20 &bull; macOS SwiftUI</td>
+            <td>The Listening Room in 1:1:1 lockstep: Switchable UI Shell, HTTP <code>206</code> offline album &amp; playlist caching, Full-Screen Listening Stage, gapless Rock-Opera prebuffering, Web Audio sound presets, portable <code>raggiesoft-listening-backup.json</code>, and <code>album-addon.json</code> discovery.</td>
             <td><a href="https://github.com/raggiesoft/raggiesoft-music">GitHub</a> &bull; <a href="https://music.raggiesoft.com">Live App</a></td>
           </tr>
         </tbody>
