@@ -991,4 +991,346 @@
         }
         html += '</div>';
         html += '<div class="rs-shell-mobile-section-title">' + escapeHtml(copy.viewMenuUiSubmenu) + '</div>';
-        html += '<button type="button" class="rs-shell-btn" style="width:100%;justify-content:flex-start" data-rs-open-chooser="true">' + renderIconSvg('ui-layout', 16) + '<span>' + escapeHtml(c                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+        html += '<button type="button" class="rs-shell-btn" style="width:100%;justify-content:flex-start" data-rs-open-chooser="true">' + renderIconSvg('ui-layout', 16) + '<span>' + escapeHtml(copy.chooserTitle) + '...</span></button>';
+        html += '</div>';
+
+        /* D. EMBEDDED `<dialog>` 1: QUICK JUMP PALETTE */
+        html += '<dialog class="rs-shell-dialog" data-rs-jump-dialog aria-label="' + escapeHtml(copy.quickJumpTitle) + '">';
+        html += '<div class="rs-shell-dialog-header"><h2 class="rs-shell-dialog-title">' + escapeHtml(copy.quickJumpTitle) + '</h2>';
+        html += '<button type="button" class="rs-shell-btn" data-rs-close-dialog="jump" aria-label="Close">' + renderIconSvg('close-x', 16) + '</button></div>';
+        html += '<div class="rs-shell-dialog-body">';
+        html += '<input type="search" class="rs-shell-search-input" data-rs-jump-input placeholder="' + escapeHtml(copy.searchPlaceholder) + '" autocomplete="off" />';
+        html += '<ul class="rs-shell-jump-list" data-rs-jump-list role="listbox"></ul>';
+        html += '</div></dialog>';
+
+        /* E. EMBEDDED `<dialog>` 2: LIBREOFFICE-STYLE LAYOUT / UI CHOOSER */
+        html += '<dialog class="rs-shell-dialog" data-rs-chooser-dialog aria-label="' + escapeHtml(copy.chooserTitle) + '">';
+        html += '<div class="rs-shell-dialog-header"><h2 class="rs-shell-dialog-title">' + escapeHtml(copy.chooserTitle) + '</h2>';
+        html += '<button type="button" class="rs-shell-btn" data-rs-close-dialog="chooser" aria-label="Close">' + renderIconSvg('close-x', 16) + '</button></div>';
+        html += '<div class="rs-shell-dialog-body">';
+        html += '<p style="margin:0 0 12px;font-size:0.85rem;color:var(--rs-shell-text-muted)">' + escapeHtml(copy.chooserSubtitle) + '</p>';
+        html += '<div class="rs-shell-mode-cards">';
+        for (var md = 0; md < VALID_MODES.length; md++) {
+          var slug = VALID_MODES[md];
+          var isChosen = slug === activeMode;
+          html += '<label class="rs-shell-mode-card" data-rs-mode-card="' + slug + '" data-selected="' + (isChosen ? 'true' : 'false') + '">';
+          html += '<input type="radio" name="rs_shell_mode_radio" value="' + slug + '"' + (isChosen ? ' checked' : '') + ' style="margin-top:3px" />';
+          html += '<span><span class="rs-shell-mode-card-title">' + escapeHtml(copy.modes[slug].title) + '</span>';
+          html += '<span class="rs-shell-mode-card-desc">' + escapeHtml(copy.modes[slug].desc) + '</span></span></label>';
+        }
+        html += '</div>';
+        html += '<label class="rs-shell-checkbox-row"><input type="checkbox" data-rs-chk-expanded' + (this._prefs.ribbonExpanded ? ' checked' : '') + ' /><span>' + escapeHtml(copy.chkExpandedLabel) + '</span></label>';
+        html += '<label class="rs-shell-checkbox-row"><input type="checkbox" data-rs-chk-showmenu' + (this._prefs.ribbonShowMenuBar ? ' checked' : '') + ' /><span>' + escapeHtml(copy.chkShowMenuLabel) + '</span></label>';
+        html += '</div>';
+        html += '<div class="rs-shell-dialog-footer">';
+        html += '<button type="button" class="rs-shell-btn rs-shell-btn--primary" data-rs-apply-scope="app">' + escapeHtml(copy.applyAppPrefix + this._config.appName) + '</button>';
+        html += '<button type="button" class="rs-shell-btn" style="border-color:var(--rs-shell-border)" data-rs-apply-scope="all">' + escapeHtml(copy.applyAllLabel) + '</button>';
+        html += '<button type="button" class="rs-shell-btn" data-rs-close-dialog="chooser">Cancel</button>';
+        html += '</div></dialog>';
+
+        html += '</div>';
+        this.innerHTML = html;
+        this._bindRenderedControls();
+      }
+
+      _bindRenderedControls() {
+        var self = this;
+
+        /* Top Menu Triggers */
+        var menuBtns = this.querySelectorAll('[data-rs-menu-idx]');
+        for (var m = 0; m < menuBtns.length; m++) {
+          menuBtns[m].addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var idx = parseInt(this.getAttribute('data-rs-menu-idx') || '-1', 10);
+            self._openSplitId = '';
+            self._openMenuIdx = self._openMenuIdx === idx ? -1 : idx;
+            self.render();
+          });
+        }
+
+        /* Split-Button Chevrons */
+        var splitBtns = this.querySelectorAll('[data-rs-split]');
+        for (var s = 0; s < splitBtns.length; s++) {
+          splitBtns[s].addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var id = this.getAttribute('data-rs-split') || '';
+            self._openMenuIdx = -1;
+            self._openSplitId = self._openSplitId === id ? '' : id;
+            self.render();
+          });
+        }
+
+        /* Command Buttons & Menu Items */
+        var cmdBtns = this.querySelectorAll('[data-rs-cmd]');
+        for (var c = 0; c < cmdBtns.length; c++) {
+          cmdBtns[c].addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var id = this.getAttribute('data-rs-cmd') || '';
+            if (id.indexOf('__rs_') === 0) {
+              self._triggerCommand({ id: id });
+              return;
+            }
+            var found = self._findCommandById(id);
+            if (found) self._triggerCommand(found);
+          });
+        }
+
+        /* Ribbon Category Tabs */
+        var tabBtns = this.querySelectorAll('[data-rs-ribbon-tab]');
+        for (var t = 0; t < tabBtns.length; t++) {
+          tabBtns[t].addEventListener('click', function () {
+            self._activeRibbonTab = this.getAttribute('data-rs-ribbon-tab') || 'Home';
+            self.render();
+          });
+        }
+
+        /* Ribbon Compact / Expand Toggle */
+        var expBtn = this.querySelector('[data-rs-toggle-ribbon-exp]');
+        if (expBtn) {
+          expBtn.addEventListener('click', function () {
+            self.setMode('tabbed_ribbon', { ribbonExpanded: !self._prefs.ribbonExpanded });
+          });
+        }
+
+        /* Mobile Drawer Toggle */
+        var mobBtn = this.querySelector('[data-rs-mobile-drawer-btn]');
+        if (mobBtn) {
+          mobBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            self._mobileDrawerOpen = !self._mobileDrawerOpen;
+            self.render();
+          });
+        }
+
+        /* Modal Openers */
+        var jumpOpeners = this.querySelectorAll('[data-rs-open-jump]');
+        for (var j = 0; j < jumpOpeners.length; j++) {
+          jumpOpeners[j].addEventListener('click', function () { self.openQuickJumpModal(); });
+        }
+        var chooserOpeners = this.querySelectorAll('[data-rs-open-chooser]');
+        for (var ch = 0; ch < chooserOpeners.length; ch++) {
+          chooserOpeners[ch].addEventListener('click', function () { self.openChooserModal(); });
+        }
+
+        /* Modal Close & Backdrop Click */
+        var closeBtns = this.querySelectorAll('[data-rs-close-dialog]');
+        for (var cb = 0; cb < closeBtns.length; cb++) {
+          closeBtns[cb].addEventListener('click', function () {
+            var which = this.getAttribute('data-rs-close-dialog');
+            var dlg = self.querySelector(which === 'jump' ? '[data-rs-jump-dialog]' : '[data-rs-chooser-dialog]');
+            if (dlg && typeof dlg.close === 'function') dlg.close();
+          });
+        }
+
+        /* Chooser Radio Card Highlighting & Apply Buttons */
+        var radios = this.querySelectorAll('input[name="rs_shell_mode_radio"]');
+        for (var r = 0; r < radios.length; r++) {
+          radios[r].addEventListener('change', function () {
+            var cards = self.querySelectorAll('[data-rs-mode-card]');
+            for (var k = 0; k < cards.length; k++) {
+              cards[k].setAttribute('data-selected', cards[k].getAttribute('data-rs-mode-card') === this.value ? 'true' : 'false');
+            }
+          });
+        }
+
+        var applyBtns = this.querySelectorAll('[data-rs-apply-scope]');
+        for (var ab = 0; ab < applyBtns.length; ab++) {
+          applyBtns[ab].addEventListener('click', function () {
+            var scope = this.getAttribute('data-rs-apply-scope');
+            var checkedRadio = self.querySelector('input[name="rs_shell_mode_radio"]:checked');
+            var chosenMode = checkedRadio ? checkedRadio.value : self.getActiveMode();
+            var chkExp = self.querySelector('[data-rs-chk-expanded]');
+            var chkMenu = self.querySelector('[data-rs-chk-showmenu]');
+            var dlg = self.querySelector('[data-rs-chooser-dialog]');
+            if (dlg && typeof dlg.close === 'function') dlg.close();
+            self.setMode(chosenMode, {
+              ribbonExpanded: chkExp ? chkExp.checked : false,
+              ribbonShowMenuBar: chkMenu ? chkMenu.checked : false,
+              applyAcrossPortfolio: scope === 'all'
+            });
+          });
+        }
+      }
+
+      openQuickJumpModal() {
+        var dlg = this.querySelector('[data-rs-jump-dialog]');
+        var input = this.querySelector('[data-rs-jump-input]');
+        var list = this.querySelector('[data-rs-jump-list]');
+        if (!dlg || !input || !list) return;
+
+        var self = this;
+        var copy = this._copy();
+        var entries = [];
+        var views = this._config.views || [];
+        for (var v = 0; v < views.length; v++) {
+          entries.push({
+            label: views[v].title,
+            category: views[v].category || 'View',
+            icon: views[v].icon || 'dialog-window',
+            shortcut: '',
+            haystack: ((views[v].category || '') + ' ' + views[v].title + ' ' + (views[v].keywords || '')).toLowerCase(),
+            cmd: views[v]
+          });
+        }
+        var cmds = this._config.commands || [];
+        for (var c = 0; c < cmds.length; c++) {
+          if (cmds[c].disabled) continue;
+          entries.push({
+            label: cmds[c].label || cmds[c].shortLabel,
+            category: cmds[c].menu || cmds[c].ribbonTab || 'Action',
+            icon: cmds[c].icon || 'play-build',
+            shortcut: cmds[c].shortcut || '',
+            haystack: ((cmds[c].menu || '') + ' ' + (cmds[c].label || '') + ' ' + (cmds[c].tooltip || '')).toLowerCase(),
+            cmd: cmds[c]
+          });
+        }
+        entries.push({
+          label: copy.chooserTitle + '...',
+          category: 'View',
+          icon: 'ui-layout',
+          shortcut: '',
+          haystack: 'view layout style user interface ribbon compact classic toolbar',
+          cmd: { id: '__rs_ui_chooser__' }
+        });
+
+        var filtered = entries.slice();
+        self._jumpActiveIdx = 0;
+
+        function paintList() {
+          var q = String(input.value || '').trim().toLowerCase();
+          filtered = [];
+          for (var i = 0; i < entries.length; i++) {
+            if (!q || entries[i].haystack.indexOf(q) !== -1) filtered.push(entries[i]);
+          }
+          if (self._jumpActiveIdx >= filtered.length) self._jumpActiveIdx = 0;
+          var out = '';
+          for (var f = 0; f < filtered.length; f++) {
+            var e = filtered[f];
+            out += '<li><button type="button" class="rs-shell-jump-item" data-rs-jump-idx="' + f + '" data-active="' + (f === self._jumpActiveIdx ? 'true' : 'false') + '">';
+            out += '<span class="rs-shell-menu-item-left">' + renderIconSvg(e.icon, 16) + '<span><strong>' + escapeHtml(e.category) + '</strong> &rarr; ' + escapeHtml(e.label) + '</span></span>';
+            if (e.shortcut) out += '<span class="rs-shell-menu-shortcut">' + escapeHtml(e.shortcut) + '</span>';
+            out += '</button></li>';
+          }
+          list.innerHTML = out || '<li style="padding:12px;color:var(--rs-shell-text-muted);font-size:0.85rem">No matching items.</li>';
+
+          var btns = list.querySelectorAll('[data-rs-jump-idx]');
+          for (var b = 0; b < btns.length; b++) {
+            btns[b].addEventListener('click', function () {
+              var idx = parseInt(this.getAttribute('data-rs-jump-idx') || '0', 10);
+              if (filtered[idx]) {
+                dlg.close();
+                self._triggerCommand(filtered[idx].cmd);
+              }
+            });
+          }
+        }
+
+        input.value = '';
+        input.oninput = function () {
+          self._jumpActiveIdx = 0;
+          paintList();
+        };
+        input.onkeydown = function (ev) {
+          if (ev.key === 'ArrowDown') {
+            ev.preventDefault();
+            if (filtered.length > 0) self._jumpActiveIdx = (self._jumpActiveIdx + 1) % filtered.length;
+            paintList();
+          } else if (ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            if (filtered.length > 0) self._jumpActiveIdx = (self._jumpActiveIdx + filtered.length - 1) % filtered.length;
+            paintList();
+          } else if (ev.key === 'Enter') {
+            ev.preventDefault();
+            if (filtered[self._jumpActiveIdx]) {
+              dlg.close();
+              self._triggerCommand(filtered[self._jumpActiveIdx].cmd);
+            }
+          }
+        };
+
+        paintList();
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        setTimeout(function () { input.focus(); }, 20);
+      }
+
+      openChooserModal() {
+        var dlg = this.querySelector('[data-rs-chooser-dialog]');
+        if (dlg && typeof dlg.showModal === 'function') {
+          dlg.showModal();
+        }
+      }
+
+      _handleDocumentClick(ev) {
+        if (this._openMenuIdx !== -1 || this._openSplitId !== '') {
+          if (!this.contains(ev.target)) {
+            this._openMenuIdx = -1;
+            this._openSplitId = '';
+            this.render();
+          }
+        }
+      }
+
+      _handleGlobalKeyDown(ev) {
+        var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
+        var inEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable);
+
+        if (ev.key === 'Escape') {
+          if (this._openMenuIdx !== -1 || this._openSplitId !== '' || this._mobileDrawerOpen) {
+            this._openMenuIdx = -1;
+            this._openSplitId = '';
+            this._mobileDrawerOpen = false;
+            this.render();
+            return;
+          }
+        }
+
+        if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && !ev.shiftKey) {
+          var k = String(ev.key || '').toLowerCase();
+          if (k === 'k' || (k === 'p' && this._config.family === 'studio' && !inEditable)) {
+            ev.preventDefault();
+            this.openQuickJumpModal();
+          }
+        }
+      }
+    }
+
+    customElements.define('rs-ui-shell', RaggieSoftUiShellElement);
+  }
+
+  initShellElementClass();
+
+  /**
+   * --------------------------------------------------------------------------
+   * SECTION 5: PUBLIC `window.RaggieSoftUiShell` CONTROLLER API
+   * --------------------------------------------------------------------------
+   */
+  var publicApi = {
+    VALID_MODES: VALID_MODES.slice(),
+    COPY_BY_FAMILY: COPY_BY_FAMILY,
+    renderIconSvg: renderIconSvg,
+    canonicalMenuOrderRank: canonicalMenuOrderRank,
+    buildCanonicalMenuGroups: buildCanonicalMenuGroups,
+    loadPrefs: loadPrefs,
+    loadPreferences: loadPrefs,
+    savePreferences: function (prefs) { saveAndBroadcastPrefs(prefs, true); },
+    mount: function (target, config) {
+      var el = typeof target === 'string' ? document.querySelector(target) : target;
+      if (!el) return null;
+      if (el.tagName && el.tagName.toLowerCase() === 'rs-ui-shell') {
+        el.setConfig(config || {});
+        return el;
+      }
+      var shell = document.createElement('rs-ui-shell');
+      el.appendChild(shell);
+      shell.setConfig(config || {});
+      return shell;
+    }
+  };
+
+  if (typeof window !== 'undefined') {
+    window.RaggieSoftUiShell = publicApi;
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = publicApi;
+  }
+})();
