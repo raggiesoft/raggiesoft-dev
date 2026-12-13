@@ -577,6 +577,7 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
               Full-Screen Immersive <code>SetupWizard.exe</code></strong> (<code>release-manifest.json</code> vs. offline
               <code>disc-manifest.json</code>), native <code>.MSI</code>/<code>.MSM</code>/<code>.MST</code>/<code>.MSP</code>,
               Collector DVD Hubs, Kiosks, Static-CDN App Shelves, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>),
+              turnkey bundled white-label <code>RsUpdate.exe</code> (<code>BundleUpdater = true</code>),
               free <code>MPL-2.0</code> <strong>RaggieSoft Prism</strong> (<code>msiprism.exe</code>) + <strong>RaggieSoft Capsule</strong>
               (<code>rswsfx.exe</code>), &amp; offline <code>RaggieSoftHelp.exe</code>.
             </p>
