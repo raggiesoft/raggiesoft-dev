@@ -146,24 +146,24 @@ function renderHomeBody(): string {
 
         <article class="card" x-show="filter === 'all' || filter === 'desktop' || filter === 'compilers'" style="border: 2px solid var(--primary);">
           <div>
-            <span class="eyebrow">Flagship • &ldquo;Install Without Limits&rdquo; • Static /MT Win32 C++20 • Coming Soon</span>
-            <h3>RaggieSoft Delivery Studio &amp; Studio Suite (Coming Soon)</h3>
+            <span class="eyebrow">Flagship • &ldquo;Install Without Limits&rdquo; • Static /MT Win32 C++20 • v0.1.0 Public Preview</span>
+            <h3>RaggieSoft Delivery Studio v0.1.0 (Open Technical Preview 1)</h3>
             <p>
               Folding <strong>Installer Studio</strong>, <strong>Launcher Studio</strong>, and <strong>Showcase Studio</strong> into one
-              unified Windows workstation (<code>DeliveryStudio.exe</code> &amp;
+              unified, Azure Artifact&ndash;signed Windows workstation (<code>DeliveryStudio.exe</code> &amp;
               <code>rsdeliver.exe</code>, carrying forward our <strong>&ldquo;Install Without Limits&rdquo;</strong>
               <code>installwithoutlimits.com</code> installer engine): <strong>Two-Stage <code>.ico</code>-Only Web EXE (<code>RsWebStub.exe</code>) &rarr;
-              Full-Screen Immersive <code>SetupWizard.exe</code></strong> (<code>release-manifest.json</code> vs. offline
-              <code>disc-manifest.json</code>), native <code>.MSI</code>/<code>.MSM</code>/<code>.MST</code>/<code>.MSP</code>,
+              Full-Screen Immersive <code>SetupWizard.exe</code></strong>, air-gapped <code>OfflineDistribution = embedded</code>
+              prerequisite bundling, 9-language <code>.rslang</code> multilingual setups, native <code>.MSI</code>/<code>.MSM</code>/<code>.MST</code>/<code>.MSP</code>,
               Collector DVD Hubs, Kiosks, Static-CDN App Shelves, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>),
-              turnkey bundled white-label <code>RsUpdate.exe</code> (<code>BundleUpdater = true</code>),
-              free <code>MPL-2.0</code> <strong>RaggieSoft Prism</strong> (<code>msiprism.exe</code>) + <strong>RaggieSoft Capsule</strong>
-              (<code>rswsfx.exe</code>), &amp; offline <code>RaggieSoftHelp.exe</code>.
+              turnkey bundled white-label <code>RsUpdate.exe</code> (<code>BundleUpdater = true</code>), and free <code>MPL-2.0</code>
+              <strong>RaggieSoft Prism</strong> (<code>msiprism.exe</code>) + <strong>RaggieSoft Capsule</strong> (<code>rswsfx.exe</code>)—powering
+              live deployments including <a href="https://valdaura.raggiesoft.com/learn"><em>Lexic&ograve;n Valdaur&agrave;n</em></a> (fictional worldbuilding dictionary from <em>The Keys to Pieralta</em>).
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://raggiesoftstudio.com/delivery-studio">Explore Delivery Studio &rarr;</a>
-            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Center</a>
+            <a class="btn btn-primary" href="https://raggiesoftstudio.com/delivery-studio">Download Delivery Studio v0.1.0 &rarr;</a>
+            <a class="btn btn-outline" href="https://raggiesoftstudio.com/download">Download Center &amp; SHA-256</a>
             <a class="btn btn-outline" href="https://raggiesoftstudio.com/docs">CLI &amp; Schema Docs</a>
           </div>
         </article>
@@ -814,7 +814,7 @@ function renderNotesBody(): string {
 
       <article class="card">
         <div>
-          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Coming Soon</span>
+          <span class="eyebrow">Win32 UX, Icons &amp; Suite Architecture • Shipped in v0.1.0</span>
           <h3>Convertible Commercial UI Shell, Multi-DPI .ico Suite &amp; DialogSampler.exe</h3>
           <p>
             Live zero-restart switching across <em>Workstation Classic</em>, <em>Fluent Compact (<code>Ctrl+P</code>)</em>, and
