@@ -1,158 +1,156 @@
-# RaggieScript v1.3.0 (`.rssc`) — Language Specification, Type System, Bytecode ISA, Wizard UI DSL, StoreScript, Story Crossroads & Multi-Target SDK (`llms/llms-raggiescript.txt`)
+# RaggieScript v0.1.0 (`.rssc`) — Cross-Platform Language Specification, Gradual Type System, Bytecode ISA, Wizard UI DSL, StoreScript, Story Crossroads & Multi-Target SDK (`llms/llms-raggiescript.txt`)
 
 > **MANDATORY COLD-START INSTRUCTION FOR AI AGENTS**:
 > Whenever authoring, editing, formatting, type-checking, unit-testing, or extending **`RaggieScript` (`.rssc`)**, read **100% of this file** alongside [`.agents/skills/raggiesoft-raggiescript/SKILL.md`](../.agents/skills/raggiesoft-raggiescript/SKILL.md) and [`llms/llms-desktop-and-studio-apps.txt`](llms-desktop-and-studio-apps.txt).
-> **Canonical RaggieSoft Reference Portal**: [`https://raggiescript.raggiesoft.dev`](https://raggiescript.raggiesoft.dev) (17 chapters, 280+ indexed APIs including `sql.*`, `msi.session.*` & **RaggieScript MSI**, compiled by **RaggieSoft Help Studio v0.8.0**).
+> **Canonical RaggieSoft Reference Portal**: [`https://raggiescript.raggiesoft.dev`](https://raggiescript.raggiesoft.dev) • **Formal Grammar (`CC BY 4.0`)**: [`https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf`](https://raggiesoftstudio.com/schemas/v1/raggiescript-v1.ebnf).
 
 ---
 
-## 1. Executive Overview & Mission (Original Clean-Room Scripting & Declarative UI Engine)
+## 1. Executive Overview, Cross-Platform Charter & Single-Source Unification
 
-**`RaggieScript` v1.3.0 (`.rssc`)** is RaggieSoft's MIT-licensed, C# / TypeScript-inspired curly-brace scripting, declarative Wizard UI layout, and micro-application language engineered from scratch as the **single unified scripting engine across all 8 RaggieSoft Studio tools** AND RaggieSoft's consumer applications (**StoreTrainer** via **`StoreScript`** and **Book Reader / Story Crossroads** via **`use crossroads;`**). Every construct—from lexical scoping, gradual static type inference (`RSW701`–`RSW715`), `defer` LIFO cleanup, `?.` optional chaining, built-in `test "..."` suites, and `RSWBC2` linear stack bytecode to Per-Monitor V2 DPI Win32 Wizard pages—is 100% plain-text, Git-diffable, and free of hidden binary form files or unverified string-expansion macros.
+**`RaggieScript` v0.1.0 (`.rssc`, internal Valve-Time build `0.1.0.1`)** is RaggieSoft's MIT-licensed, C# / TypeScript-inspired curly-brace scripting, declarative Wizard UI layout, and micro-application language engineered from scratch as the **single unified scripting engine across all 8 RaggieSoft Studio tools** (6 B2B: *Delivery*, *Help*, *Accessibility*, *Document*, *Training*, *Localization* + 2 MIT Creator: *Publishing*, *Audio*) AND RaggieSoft's consumer applications (**StoreTrainer** via **`StoreScript`** and **Book Reader / Story Crossroads** via **`use crossroads;`**).
+
+### Supported Native OS Targets & Execution Engines
+1. **Cross-Platform C++20 CLI & Stack VM (`raggiescript` / `raggiescript.exe`)**:
+   - **Windows 11 `x64` & `ARM64`**: Zero-dependency static `/MT` Win32 C++20 (`MSVC /std:c++20 /W4 /MT`), native `bcrypt.dll` SHA-256, `cabinet.dll` LZMS, `System32\winsqlite3.dll` + `odbc32.dll`, `LoadLibraryW` 64-bit FFI, Per-Monitor V2 DPI Wizard UI, and PE `#225` `pack-exe`.
+   - **macOS `arm64` & `x64` + Linux `x64` & `arm64`**: Zero-warning portable C++20 (`clang++`/`g++ -std=c++20 -O2 -Wall -Wextra -Werror`, `CMakeLists.txt` & `build-and-verify.sh`), Apple `sysctl.proc_translated` Rosetta 2 detection, POSIX `libsqlite3` + `dlopen`/`dlsym` 64-bit FFI, `bsdtar`/`zstd`/`hdiutil` archiving, and `RSWSELF2` self-contained single-file `pack-exe` binaries.
+2. **Two-Way Managed `.NET 11` SDK (`RaggieScript.Core`)**:
+   - Zero-NuGet-dependency C# compiler, host-aware static type/capability binder (`RSW700`–`RSW716`), async/sync runtime (`Invoke<T>`, `InvokeAsync<T>`, `BindDelegate<TDelegate>`, `RunTests()`), `StoreScript`, `Crossroads`, and in-process `RsscEs2022Transpiler` across Windows, macOS, and Linux (`net11.0` with offline fallback to `net10.0`).
+3. **CSP-Safe `ES2022` JavaScript Module Transpiler (`transpile-es2022`)**:
+   - Compiles verified sandboxed scripts (`use training;`, `use crossroads;`, `use audio;`, `use publishing;`) into static ES2022 modules (`createRaggieScriptModule(host)`) with **zero `eval()` / `new Function()`**.
+4. **Unified Delivery Studio Front-End**:
+   - `desktop-apps/delivery-studio/src/common/RswRaggieScript.hpp` forwards directly to `desktop-apps/raggiescript/include/raggiescript/` (zero duplicate parser/bytecode forks!), and `RswMsiCompiler.hpp` emits `RSWBC2` `RsscBytecode.rswbc` streams directly in-process for `RsscMsiCa.dll`.
 
 ### Canonical Workspace Layout (`$HOME/Developer/desktop-apps/raggiescript/`)
 ```text
 desktop-apps/raggiescript/
-├── include/raggiescript/              # Zero-dependency static /MT C++20 Embeddable SDK (namespace rsw::rssc)
-│   ├── RsscPlatform.hpp               # UTF-8/Wide, SHA-256 (bcrypt.dll), LZMS (cabinet.dll), RtlGetVersion + IsWow64Process2
-│   ├── RsscDomainEngines.hpp          # v1.3 time.*, math.*, Reg-Free COM, Font, Sign/Cert, Mutex, ActiveSetup, StoreScript, WebVTT
-│   ├── RsscArchive.hpp                # v1.2 23-method zero-DLL archive.* (.zip, .7z/LZMA2, .rswpak, .cab, .tar.zst, .iso, .wim)
-│   ├── RsscAstAndLexer.hpp            # Preprocessor, (line,col) Lexer, & Parser (struct, enum, match, =>, defer, ?., test)
-│   ├── RsscTypeBinder.hpp             # Gradual Type-Inferred Static Binder (RSW701–RSW715) & 32-Namespace Signature Catalog
-│   ├── RsscBytecodeIsa.hpp            # Linear Stack Bytecode Compiler, RSWBC2 SHA-256 Codec (+ DEFER_PUSH), & Disassembler
-│   ├── RsscFormatAndLsp.hpp           # Canonical `fmt` Code Formatter, JSON-RPC 2.0 `lsp` Server, & Sandboxed ES2022 Transpiler
-│   ├── RsscWizardUiEngine.hpp         # Native Win32 Multi-Control In-Window Wizard & Custom Dialog Renderer (11 Themes + WCAG 2.2 AA)
-│   └── RaggieScriptSdk.hpp            # Umbrella C++20 SDK + Win32 Runtime, RunTests(), StoreScript, Crossroads, & LIFO Rollback Ledger
-├── src/cli/RaggieScriptMain.cpp       # Standalone `raggiescript.exe` (x64 & ARM64 — incl. `raggiescript.exe test [--json]`)
-├── src/tests/RaggieScriptTests.cpp    # Automated C++20 verification suite (`raggiescript-tests.exe` — 46 assertions across 10 suites)
-├── dotnet/RaggieScript.slnx           # .NET Managed Host (`RaggieScript.Core` v1.3.0 + `RaggieScript.Tests`)
-├── help/source/raggiescript-docs.rshp # Dogfooded Help Studio project powering https://raggiescript.raggiesoft.dev (17 chapters)
-└── examples/*.rssc                    # Canonical v1.3 samples (Wizard DSL, SCORM ES2022, A11y Rules, StoreScript, Story Crossroads)
+├── include/raggiescript/              # Portable C++20 Embeddable SDK (namespace rsw::rssc)
+│   ├── RsscPlatform.hpp               # Cross-platform UTF-8/Paths, SHA-256, LZMS, Win32 Prism & macOS Rosetta 2 probes
+│   ├── RsscDomainEngines.hpp          # time.*, math.*, Reg-Free COM, Font, Sign/Cert, Mutex, StoreScript, Crossroads, ISRC/WebVTT
+│   ├── RsscArchive.hpp                # 23-method cross-platform archive.* (.zip, .7z/LZMA2, .rswpak, .cab, .tar.zst, .iso, .cpio)
+│   ├── RsscAstAndLexer.hpp            # Multi-file span Preprocessor, Lexer, & Parser (UFCS, .., ..=, destructuring, ..., |>, match)
+│   ├── RsscTypeBinder.hpp             # Gradual Static Type Binder (RSW700–RSW716: T[], map<K,V>, T? narrowing, enum exhaustiveness)
+│   ├── RsscBytecodeIsa.hpp            # RSWBC2 Linear Stack Bytecode (LOAD_LOCAL/STORE_LOCAL fast slots, MAKE_RANGE, SLICE_RANGE, CALL_METHOD)
+│   ├── RsscFormatAndLsp.hpp           # Token-aware comment-preserving `fmt`, JSON-RPC 2.0 `lsp`, & ES2022 Transpiler
+│   ├── RsscWizardUiEngine.hpp         # Native Win32 Per-Monitor V2 DPI Wizard UI + portable headless Wizard transcript simulator
+│   └── RaggieScriptSdk.hpp            # Umbrella C++20 SDK + Cross-Platform Stack VM, RunTests(), & LIFO Rollback Ledger
+├── src/cli/RaggieScriptMain.cpp       # CLI (`check`, `test [--watch]`, `repl`, `fmt`, `lsp`, `compile`, `disasm`, `run`, `pack-exe`, `transpile-es2022`)
+├── src/tests/RaggieScriptTests.cpp    # Automated C++20 verification suite (54 assertions across 11 suites)
+├── dotnet/RaggieScript.slnx           # .NET 11 Managed Host (`RaggieScript.Core` + `RaggieScript.Tests` — 48 assertions)
+├── CMakeLists.txt                     # Cross-platform CMake build for Windows MSVC, macOS Clang, & Linux GCC/Clang
+├── build-and-verify.{ps1,sh}          # One-shot Windows PowerShell 7 & macOS/Linux bash build + multi-engine verification runners
+└── examples/*.rssc                    # Canonical samples (Wizard, Training, A11y, StoreScript, Story Crossroads, Audio, Publishing)
 ```
 
 ---
 
-## 2. Lexical & Syntactic Grammar (`Style A` C#/TypeScript Curly-Brace)
+## 2. Lexical, Expressiveness & Syntactic Grammar (`raggiescript-v1.ebnf`)
 
-1. **Comments & Regions**:
-   - Single-line `// ...` and multi-line `/* ... */` comments (100-level read-along teaching comments required top-to-bottom in hand-authored `.rssc` files!).
-   - `#region Title` ... `#endregion` code-folding markers.
-2. **Preprocessor & Modular Includes**:
-   - `include "relative/module.rssc";` or `import "relative/module.rssc";` (idempotent canonical-path cycle guard, automatic `#pragma once` semantics, exact per-file diagnostic tracking).
-   - `#define KEY "VALUE"`, `#ifdef KEY`, `#ifndef KEY`, `#if KEY == "VAL"`, `#elif KEY != "VAL"`, `#else`, `#endif`, and `#error "Message"` (`RSW703`).
-   - Build-time embedded files: `compile.json("manifest.json")` and `compile.text("License.txt")` bake external files directly into `RSWBC2` bytecode constants at compile time!
-3. **Literals & Null-Safe Operators (`v1.3`)**:
-   - **Standard & Interpolated Strings**: `"Installing ${product.name} (${sys.arch()})..."` (supports `\n`, `\r`, `\t`, `\\`, `\"`, `\$`, and nested `${expr}` with accurate column tracking).
-   - **Raw Strings (`r"..."`)**: `r"SOFTWARE\RaggieSoft\Book Reader"` — zero double-backslash escaping for Windows Registry keys, UNC shares, and regexes!
-   - **4-Part Semantic Version Literals (`v"..."` & bare `X.Y.Z`)**: `v"10.0.22000.1"` or `1.3.0` — first-class `version` values supporting `<, <=, ==, !=, >=, >` directly!
-   - **Null-Safe Optional Chaining (`?.` & `?.[`) + Null-Coalescing (`??`)**: `const port = cfg?.network?.port ?? 8443;`, `const first = items?.[0];`, `const ks = overrides?.keys();`.
-   - **Numbers, Booleans, Collections**: 64-bit `int` (`42`, `0x1040`, `500_000`), `float` (`3.14`), `bool` (`true`, `false`), `null`, `array` (`[a, b]`), and `map` (`{ key: val, "strKey": val2 }`).
-4. **User-Defined Types (`struct` & `enum`), Functions (`fn`), `defer` Cleanup, Lambdas (`=>`), Pattern Matching (`match`), & `test` Blocks (`v1.3`)**:
+1. **Multi-File Preprocessor & Exact Source Spans**:
+   - `include "mod.rssc";`, `import "mod.rssc";`, `@include "mod.rssc"`, and `#include "mod.rssc"` resolve idempotently with cycle protection and emit `#__rssc_file` span markers so every diagnostic reports the **exact originating filename and 1-based line/column** across included files!
+   - `#define KEY "VAL"`, `#ifdef`, `#ifndef`, `#if`, `#elif`, `#else`, `#endif`, `#error "..."` (`RSW703`), plus build-time asset embedding via `compile.json("file.json")` and `compile.text("file.txt")`.
+2. **Uniform Receiver Method Chaining (UFCS) & Null-Safe Optional Chaining (`?.` / `?.[`)**:
+   - Call methods directly on values OR via namespace helpers with 100% parity:
+     - `string`: `.len()`, `.isEmpty()`, `.trim()`, `.trimStart()`, `.trimEnd()`, `.lower()`, `.upper()`, `.padLeft(w, ch)`, `.padRight(w, ch)`, `.lines()`, `.contains(s)`, `.startsWith(s)`, `.endsWith(s)`, `.indexOf(s)`, `.replace(a, b)`, `.split(sep)`, `.slice(i, n)`, `.toInt()`, `.toFloat()`, `.toVersion()`, `.toPath()`.
+     - `array<T>` / `T[]`: `.len()`, `.isEmpty()`, `.push(x)`, `.pop()`, `.first()`, `.last()`, `.contains(x)`, `.join(sep)`, `.map(fn)`, `.flatMap(fn)`, `.filter(fn)`, `.find(fn)`, `.any(fn)`, `.all(fn)`, `.reduce(init, fn)`, `.sort()`, `.unique()`, `.slice(s, e)`, `.reverse()`.
+     - `map<K, V>`: `.len()`, `.isEmpty()`, `.keys()`, `.values()`, `.entries()`, `.has(k)`, `.merge(other)`, `.remove(k)`.
+     - `path`: `.exists()`, `.isFile()`, `.isDir()`, `.fileName()`, `.stem()`, `.ext()`, `.parent()`, `.join(seg)`, `.readText()`, `.readJson()`, `.writeText(s)`, `.writeJson(v)`, `.mkdir()`, `.remove()` (OS methods enforce `RSW702` sandbox & `RSW701` wizard checks!).
+     - `version`: `.toString()`, `.major()`, `.minor()`, `.patch()`, `.build()`, `.revision()`.
+   - Optional chaining short-circuits `null` receivers cleanly: `const tag = rawTitle?.trim()?.upper() ?? "UNTITLED";`.
+3. **First-Class Ranges (`..` & `..=`) & Array/String Slicing**:
+   - `0..n` (exclusive `[0, n)`) and `1..=n` (inclusive `[1, n]`):
+     - Zero-allocation fast integer loops in `for (i in 1..=100) { ... }`!
+     - Standalone range arrays: `const seq = 1..=5;` -> `[1, 2, 3, 4, 5]`.
+     - Array & string slicing (supporting negative end indices and `?.[`): `items[1..4]`, `items[0..-1]`, `"RaggieScript"[0..6]`, `"RaggieScript"[6..=11]`.
+4. **Destructuring, Spread Literals (`...`), Shorthand Properties, & Pipe Operator (`|>`)**:
    ```csharp
-   fn patchConfigWithGuarantee(tempDir: path) : bool {
-       fs.mkdir(tempDir);
-       // `defer` blocks run in strict LIFO order on normal return, early return, or thrown error!
-       defer {
-           fs.removeTreeIfExists(tempDir);
-       }
-       const port = net.findFreePort(8400, 8500);
-       return port > 0;
+   const host = "localhost";
+   const defaults = { host, port: 8080, tls: true };                      // Object property shorthand
+   const merged   = { ...defaults, port: 9443, ring: "preview" };         // Map spread
+   const { host: svcHost, port: svcPort = 443, tag = "auto" } = merged;   // Object destructuring + defaults
+
+   const allPorts = [80, ...(8080..=8082), 9443];                         // Array spread
+   const [primaryPort, _, thirdPort, ...backupPorts] = allPorts;          // Array destructuring + rest
+
+   const cleanPort = "  8440  " |> str.trim() |> int() |> addOffset(3);   // Pipe operator (prepends arg 0)
+   ```
+5. **Upgraded `match` Expressions (`|` Multi-Pattern, Range Arms, `when` Guards, & `RSW716` Exhaustiveness)**:
+   ```csharp
+   enum ReadingTheme { PaperLight, SepiaWarm, MidnightInk }
+
+   // RSW716 verifies at compile time that all 3 ReadingTheme variants are handled!
+   fn paletteFor(theme: ReadingTheme): map<string, string> {
+       return match (theme) {
+           ReadingTheme.PaperLight => { fg: "#111827", bg: "#FFFFFF" },
+           ReadingTheme.SepiaWarm  => { fg: "#2C1E12", bg: "#FBF3E4" },
+           ReadingTheme.MidnightInk => { fg: "#F8FAFC", bg: "#0F172A" }
+       };
    }
 
-   test "Math clamp and optional chaining preserve safe defaults" {
-       const cfg = null;
-       assert((cfg?.audio?.scale ?? 1.25) == 1.25, "Expected optional chaining fallback");
-       assert(math.clamp(250, 0, 100) == 100, "Expected clamped ceiling");
+   fn classifyPort(arch: string, port: int, osVer: version): string {
+       const a = match (arch) { "x64" | "arm64" => "64-bit", _ => "other" };
+       const p = match (port) { 80 | 443 => "standard", 1024..=65535 => "unprivileged", _ => "system" };
+       const o = match (osVer) { v when v >= v"10.0.22000" => "win11+", _ => "legacy" };
+       return "${a}:${p}:${o}";
    }
    ```
-5. **Top-Level Lifecycle & Metadata Declarations**:
-   - `use <capability>;` (`std`, `installer`, `showcase`, `ui`, `help`, `launcher`, `document`, `localization`, `a11y`, `training`, **`storescript`**, **`crossroads`**)
-   - `package "<Title>" { ... }`, `showcase "<Title>" { ... }`, or `app "<Title>" { ... }`
-   - `param <name>: <type> = <defaultExpr>;` (supports mutable CLI `KEY=VAL` overrides AND IT policy-locked `KEY:VAL` immutable overrides!)
-   - `feature "<Id>" { title: "..."; description: "..."; inCompact: true; required: false; delivery: Delivery.Embedded; }`
-   - `payload <Id> { from "glob/path" -> destExpr; feature: "Main"; recursive: true; }`
-   - `wizard { step <Id> [when (cond)] { ... } }` (side-effect-free `RSW701`-verified UI phase; auto-skipped in `/s` silent mode)
-   - `install { ... }` (atomic `.rsw-rollback.jnl` LIFO undo-journaled installation phase; supports `Uac.Deferred` `--elevated-rssc-worker`)
-   - `repair(mode) { ... }` and `uninstall(purgeUserData) { ... }`
-   - `on hotspot("BtnId").click { ... }` and `on page("Main").show { ... }` (event-driven Showcase Studio handlers)
-   - `test "<Name>" { ... }` (first-class automated unit tests executed by `raggiescript.exe test [--json]`, `RaggieScriptVm::RunTests()`, and `RsscManagedRuntime.RunTests()`)
 
 ---
 
-## 3. Gradual Type-Inferred Static Type System & Diagnostic Codes (`RSW700`–`RSW715`)
+## 3. Gradual Static Type System & Diagnostic Codes (`RSW700`–`RSW716`)
+
+- **Parameterized Containers**: `int[]` / `array<int>`, `string[]`, `map<string, int>`, with element type propagation through literals, indexing (`arr[i]` -> `T`, `m[k]` -> `V?`), `for (x in arr)`, and contextual lambda parameter inference (`ports.map(p => p + 1)` infers `p: int` and return `int[]`!).
+- **Nullable Types (`T?`) & Flow Narrowing**: `string?` is distinct from `string`. Unguarded `s.trim()` on `string?` triggers `RSW711`. Narrowing succeeds automatically inside `if (s != null) { ... }`, after early-exit guards `if (s == null) { return ...; }`, and across `s ?? "fallback"`!
 
 | Code | Severity | Compile-Time Invariant Enforced |
 | :--- | :---: | :--- |
-| **`RSW700`** | Error | Lexical / parser syntax error or missing `include` / `compile.json` file (`1-based` line & column). |
-| **`RSW701`** | Error | **Wizard Phase Isolation**: Mutating host call (`fs.write*`, `reg.write*`, `shortcut.create`, `com.registerInproc`, `font.install`, `cert.importTrustedPublisher`, `activesetup.register`, etc.) inside `wizard { ... }`, including transitive calls via user `fn`s or lambdas. |
-| **`RSW702`** | Error | **Capability Sandbox**: Forbidden host namespace (`fs`, `reg`, `proc`, `ffi`, `net`, `svc`, `msi`, `env`, `com`, `font`, `cert`, `activesetup`) invoked under a sandboxed Studio or Consumer profile (`use training;`, `use a11y;`, `use localization;`, `use document;`, **`use storescript;`**, **`use crossroads;`**). |
-| **`RSW703`** | Error | Explicit `#error "..."` compile-time directive triggered. |
-| **`RSW704`** | Error | `RSWBC2` / `RSWBC1` binary bytecode header or `SHA-256` digest verification failure. |
-| **`RSW710`** | Error | **Undeclared Identifier**: Variable or function referenced before declaration (with fuzzy *"Did you mean '...'?"* suggestion). |
-| **`RSW711`** | Error | **Static Type Mismatch**: Incompatible assignment, return value, binary comparison (`version < bool`), or operator operand types. |
-| **`RSW712`** | Error | **Signature / Arity Error**: Unknown stdlib method (`reg.writeStrng` -> *"Did you mean 'reg.writeString'?"*), wrong argument count, or incompatible argument type. |
-| **`RSW713`** | Error | **Immutability Violation**: Reassigning a `const` / `enum` binding or passing an immutable `const` variable as `ref constVar`. |
-| **`RSW714`** | Error | **Invalid Struct / Enum Member**: Unknown field on a `struct` literal/member access or unknown variant on an `enum`. |
-| **`RSW715`** | Error | **Control-Flow / Return Error**: `break` / `continue` outside a loop, or non-`void` typed function missing a `return` path. |
+| **`RSW700`** | Error | Lexical / parser syntax error or missing `include` / `compile.json` file (exact originating file, line, & column). |
+| **`RSW701`** | Error | **Wizard Phase Isolation**: Mutating host or `path` call (`fs.write*`, `p.writeText`, `reg.write*`, `sql.exec*`, etc.) inside `wizard { ... }`, including transitive helper functions. |
+| **`RSW702`** | Error | **Capability Sandbox**: Forbidden OS namespace (`fs`, `reg`, `proc`, `ffi`, `net`, `svc`, `msi`, `archive`, `sql`, etc.) or `path` I/O method under sandboxed profiles (`training`, `a11y`, `localization`, `document`, `storescript`, `crossroads`, `audio`, `publishing`). |
+| **`RSW703`** | Error | Explicit `#error "..."` preprocessor directive triggered. |
+| **`RSW704`** | Error | `RSWBC2` / `RSWBC1` binary bytecode header or 32-byte `SHA-256` integrity digest mismatch. |
+| **`RSW710`** | Error | **Undeclared Identifier**: Variable or function referenced before declaration (with Levenshtein *"Did you mean '...'?"* hint). |
+| **`RSW711`** | Error | **Static Type / Nullability Mismatch**: Incompatible assignment/return, `T[]`/`map<K, V>` element mismatch, or unguarded dereference of nullable `T?`. |
+| **`RSW712`** | Error | **Signature / Arity / Receiver Method Error**: Unknown `ns.method()` or `.method()`, wrong argument count, or incompatible argument type. |
+| **`RSW713`** | Error | **Immutability Violation**: Reassigning `const` / `enum` / CLI hard-locked `KEY:VAL` binding, or passing `const` as `ref`. |
+| **`RSW714`** | Error | **Invalid Struct / Enum Member**: Unknown field on a `struct` or unknown variant on an `enum`. |
+| **`RSW715`** | Error | **Control-Flow / Return Error**: `break` / `continue` outside a loop, or non-`void` typed `fn` missing a `return` path. |
+| **`RSW716`** | Error | **Non-Exhaustive Enum `match`**: `match` on a non-nullable `enum` omits one or more variants without an unguarded `_` wildcard arm. |
 
 ---
 
-## 4. Declarative In-Window Wizard & Custom Dialog DSL
+## 4. `RSWBC2` Bytecode Optimization & Cross-Platform CLI Tooling
 
-`wizard { step <Id> [when (cond)] { ... } }` renders **genuine Per-Monitor V2 DPI Win32 controls directly inside a single unified Wizard window** across all 11 RaggieSoft styles (`fluentmica`, `standard`, `aerowizard`, `wizard97`, `wizard95`, `fullscreenblue`, `fullscreenteal`, `autorun16x9`, `oneclick`, `passivetoast`, and `simple` / `WizardStyle.Simple`, plus automatic `SPI_GETHIGHCONTRAST` Windows Contrast Theme override): `ui.welcome`, `ui.license`, `ui.readme`, `ui.heading`, `ui.label`, `ui.notice`, `ui.folderPicker`, `ui.filePicker`, `ui.textBox`, `ui.checkbox`, `ui.radioCards`, `ui.comboBox`, `ui.featureTree`, `ui.readySummary`, plus turnkey `RsWelcome`..`RsFinishReboot` helpers and `ui.taskDialog`. Interactive live previews of all 11 styles + RaggieScript `ui.*` reactive controls can be click-tested without touching disk inside **`DialogSampler.exe`** (`RaggieSoft Dialog Sampler`).
+- **Fast Integer Frame-Slot Locals (`LOAD_LOCAL` `45` / `STORE_LOCAL` `46`)**: Escape analysis in `RsscBytecodeIsa.hpp` assigns non-captured `fn` and `lambda` parameters/locals to direct `std::vector<Value>` frame slots (avoiding hash/tree lookups in hot loops!), while variables captured by closures, `defer`, or `ref` seamlessly use lexical `Scope` frames. Appended opcodes `45`–`51` (`LOAD_LOCAL`, `STORE_LOCAL`, `MAKE_RANGE`, `SLICE_RANGE`, `CALL_METHOD`, `ARRAY_PUSH_SPREAD`, `MAP_MERGE_SPREAD`) preserve 100% `RSWBC2` & `RSWBC1` backward compatibility.
 
----
-
-## 5. Linear Stack Bytecode ISA (`RSWBC2` Container)
-
-Compiled `.rssc` programs lower into a compact, deterministic **Linear Stack Bytecode (`RSWBC2`)** container verified by a 32-byte `bcrypt.dll` `SHA-256` digest (`kResIdScriptBytecode = 225`), supporting `PUSH_CONST`, `LOAD_VAR`, `STORE_VAR`, `DECL_VAR`, `MAKE_REF`, `MAKE_ARRAY`, `MAKE_MAP`, `MAKE_STRUCT`, `MAKE_CLOSURE`, `GET_MEMBER`, `SET_MEMBER`, `GET_INDEX`, `SET_INDEX`, `JMP_IF_NOT_NULL`, `CALL`, `CALL_HOST` (incl. `?`-prefixed optional method calls), `TRY_ENTER`, `TRY_EXIT`, `THROW`, `DEFER_PUSH` (`v1.3` LIFO cleanup), `WIZ_STEP_BEGIN`, `WIZ_STEP_END`, and `RET`.
-
----
-
-## 6. CLI Tooling (`raggiescript.exe`) & Multi-Target Backends
-
-```powershell
-# 1. Static Type, Phase (RSW701), & Capability (RSW702) Verification (Human or JSON for CI/AI):
-raggiescript.exe check [--diagnostics=json] <script.rssc> [-DKEY=VAL]
-
-# 2. Built-In Unit Test Runner (Single .rssc File or Whole Directory, Human or JSON):
-raggiescript.exe test [--json] <script.rssc | directory> [-DKEY=VAL]
-
-# 3. Compile to SHA-256 RSWBC2 Linear Stack Bytecode & Disassemble Opcodes:
-raggiescript.exe compile <script.rssc> <out.rswbc> [-DKEY=VAL]
-raggiescript.exe disasm  <script.rssc | out.rswbc | packed.exe>
-
-# 4. Canonical Code Formatter & JSON-RPC 2.0 Language Server (VS Code / Studio IDE):
-raggiescript.exe fmt [--check] <script.rssc>
-raggiescript.exe lsp
-
-# 5. Execute Directly or Pack Standalone Zero-Dependency Windows Micro-App (.exe):
-raggiescript.exe run <script.rssc | out.rswbc> [--silent] [KEY=VAL] [LOCKED_KEY:VAL]
-raggiescript.exe pack-exe <script.rssc> <Tool.exe> [--support-dir=./_support] [--uac=deferred]
-
-# 6. Transpile Sandboxed `use training;` or `use crossroads;` Script to Browser-Safe ES2022 Module (Zero eval()!):
-raggiescript.exe transpile-es2022 <scenario.rssc> <scenario.mjs>
+```bash
+# Static Verification, Unit Testing (with Watch Mode), Interactive REPL, Formatter, LSP, Packing & ES2022:
+raggiescript check [--diagnostics=json] <script.rssc> [-DKEY=VAL]
+raggiescript test  [--json] [--watch] <script.rssc | directory> [-DKEY=VAL]
+raggiescript repl                                           # Interactive REPL (:help, :type <expr>, :disasm <stmt>, :reset, :quit)
+raggiescript fmt   [--write | --check] <script.rssc>        # Token-aware formatter preserving 100% of // & /* */ comments
+raggiescript lsp                                            # JSON-RPC 2.0 stdio Language Server (Windows, macOS & Linux file:// URIs)
+raggiescript compile <in.rssc> <out.rswbc> && raggiescript disasm <out.rswbc>
+raggiescript pack-exe <app.rssc> <OutBin> [--support-dir=DIR] # Win32 PE #225 .exe OR macOS/Linux RSWSELF2 single-file executable!
+raggiescript transpile-es2022 <in.rssc> <out.mjs>           # Zero-eval() ES2022 module for Training, Crossroads, Audio & Publishing
 ```
 
 ---
 
-## 7. Standard Library, Packaging, Studio & Consumer Namespace Summary (`32` Built-In Namespaces)
+## 5. Standard Library, Studio & Consumer Namespace Summary (`34` Built-In Namespaces)
 
 | Namespace | Capability Profile | Key Methods & Properties |
 | :--- | :--- | :--- |
-| **`sys`, `time`, `math`** | All Profiles | `sys.{arch,isArm64,isEmulatedUnderPrism,isAdmin,osBuild,osVersion,isDarkMode,isHighContrast,freeDiskMB,programFiles,localAppData,supportDir}`, `time.{nowUtc,nowLocal,unixSeconds,unixMillis,stopwatchMs,formatUtc,formatLocal,parseIso,formatScormDuration}`, `math.{min,max,clamp,abs,round,floor,ceil,pow,sqrt,lerp,PI,E}` |
-| **`str`, `regex`, `json`, `array`, `map`, `ini`, `xml`, `crypto`, `log`** | Core / Host | `str.*`, `regex.*`, `json.{parse,stringify}`, `array.{push,contains,map,filter,find,any,all,reduce,sort,unique,slice,reverse}`, `map.{keys,values,entries,has,merge,remove}`, `ini.*`, `xml.*`, `crypto.{sha256,sha256File,newGuid,uuid5,verifyAuthenticode}`, `log.{info,warn,error}` |
-| **`archive`** (`23` methods) | `installer` / `showcase` / `std` | `list`, `verify` (Wizard-safe!), `create`, `extract`, `createZip`/`extractZip`, `create7z`/`extract7z`, `createLzma`/`extractLzma`, `createPak`/`extractPak`/`downloadPak`, `createCab`/`extractCab`, `createTar`/`extractTar`, `createZst`/`extractZst`, `createIso`/`extractIso`, `createWim`/`extractWim` (`.rar` permanently blocked for EULA safety!) |
-| **`sql`** (`6` methods) | `installer` / `std` (`v1.0 GA`) | **`sql.drivers`** (Wizard-safe!), **`sql.querySqlite`**, **`sql.execSqlite`**, **`sql.execSqliteFile`**, **`sql.execOdbc`**, **`sql.execOdbcFile`** (zero-DLL `System32\winsqlite3.dll` & `odbc32.dll` across SQL Server, PostgreSQL, MariaDB, MySQL, Oracle, DB2, Firebird, & cloud DSNs; `RSW701` mutating lock inside `wizard`) |
-| **`fs`, `reg`, `msi`, `rm`, `proc`, `ffi`** | `installer` / `showcase` / `std` | `fs.*` (`.rswbak` rollback), stateless `reg.*` (`RegView.Native64 \| Wow32 \| Both`), `msi.*` (direct SQL + `.mst` + ExternalUI + `setSessionProperty` / `getSessionProperty` / `installEmbedded` + **`msi.session.*`** live `MSIHANDLE` & `CustomActionData` JSON inside `RsscMsiCa.dll`), `rm.*` (`Rstrtmgr.dll`), `proc.*` (`Token.Desktop` de-elevation), `ffi.call` |
-| **`com`, `font`, `sign`, `cert`, `mutex`, `activesetup`, `net`, `shortcut`, `shell`, `env`, `arp`, `svc`, `task`, `firewall`, `acl`** | `installer` / `std` (`v1.3`) | **`com.{inspectTypeLib,generateRegFreeManifest,registerInproc,unregisterInproc}`** (zero-`HKCR` VB6/ActiveX SxS `.manifest`!), **`font.{isInstalled,install,uninstall}`** (`WM_FONTCHANGE`), **`sign.inspect`**, **`cert.{isInstalled,importTrustedPublisher,remove}`**, **`mutex.{isHeld,waitRelease}`**, **`activesetup.{isRegistered,register,unregister}`**, **`net.{download,getJson,isPortFree,findFreePort}`** |
-| **`showcase`** (`12` methods) | `showcase` (`v1.3`) | `navigate`, `setHotspotEnabled`, `setHotspotVisible`, `setHotspotLabel`, `setHotspotBadge`, `setHotspotTooltip`, `focusHotspot`, `openBooklet`, `openGallery`, `announceSr`, `playAudio`, `stopAudio` |
-| **`training`, `a11y`, `localization`, `document`, `launcher`, `help`** | 6 Studio Sandboxes (`RSW702`) | `training.{setScore,completeSlide,branchTo,recordObjective,getState,setState,recordInteraction,announcePolite,unlockNextSlide}`, `a11y.{contrastRatio,reportViolation,suggestFix,queryHtml,parseVttCues,hasAccessibleName,isTouchTargetCompliant}`, `localization.{hasToken,cps,extractTokens,tokensMatch,findMnemonic,isRtl,expansionRatio}`, `document.{bindField,getField,bindTable,setMetadata,validateField,formatCurrency}`, `launcher.{selectChannel,bestArchVariant,checkDiskBudgetMB,compareCatalogVersion,setShelfBadge}`, `help.{routeContextId,includeWhen,registerSearchAlias,reportBrokenAnchor}` |
-| **`storescript`** (`20` methods) | **`use storescript;`** (*StoreTrainer* `RSW702` Sandbox) | `profile`, `backupSave`, `restoreBackup`, `size`, `readU8`/`writeU8`, `readI16LE`/`writeI16LE`, `readI32LE`/`writeI32LE`, `readU32LE`/`writeU32LE`, `readF32LE`/`writeF32LE`, `readAscii`/`writeAscii`, `findPatternHex` (`"??"` wildcards), `crc32Range` (IEEE CRC-32), `getJson`/`setJson` |
-| **`crossroads`** (`8` methods) | **`use crossroads;`** (*Book Reader* & `ES2022` `RSW702` Sandbox) | `visit`, `visited`, `visitCount`, `setFlag`, `getFlag`, `adjustStat`, `offerOption`, `options` (strictly *Story Crossroads* / *interactive novel* / *branching narrative* / *route* / *option* terminology!) |
+| **`sys`, `time`, `math`** | All Profiles | `sys.{os,isWindows,isMacOS,isLinux,arch,isArm64,isX64,isEmulatedUnderPrism,isAdmin,osBuild,osVersion,cpuCores,locale,homeDir,tempDir,programFiles,localAppData}`, `time.{nowUtc,nowLocal,unixSeconds,unixMillis,stopwatchMs,formatUtc,formatLocal,parseIso,formatScormDuration}`, `math.{min,max,clamp,abs,round,floor,ceil,pow,sqrt,lerp,PI,E}` |
+| **`str`, `regex`, `json`, `array`, `map`, `crypto`, `log`** | All Profiles | `str.{len,length,isEmpty,trim,trimStart,trimEnd,lower,upper,padLeft,padRight,lines,contains,startsWith,endsWith,indexOf,replace,split,slice,join}`, `regex.*`, `json.{parse,stringify}`, `array.{len,isEmpty,push,pop,first,last,contains,join,map,flatMap,filter,find,any,all,reduce,sort,unique,slice,reverse}`, `map.{len,isEmpty,keys,values,entries,has,merge,remove}`, `crypto.{sha256,sha256File,newGuid,uuid5}`, `log.*` |
+| **`archive`** (`23` methods) & **`sql`** (`6` methods) | `delivery` / `installer` / `std` | Cross-platform `archive.*` (`.zip`, `.7z`/LZMA2, `.rswpak` LZMS, `.cab`/`.tar.gz`, `.tar.zst`, `.iso` ISO 9660, `.cpio`/`.wim`; `.rar` blocked for EULA safety); Zero-DLL `sql.*` (`System32\winsqlite3.dll` + `odbc32.dll` on Windows, `libsqlite3` on macOS/Linux) |
+| **`fs`, `reg`, `msi`, `rm`, `proc`, `ffi`, `com`, `font`, `sign`, `cert`, `mutex`, `activesetup`, `net`, `ui`, `wizard`, `showcase`** | `delivery` / `installer` / `showcase` | Rollback-journaled `fs.*` (`.rswbak`), `reg.*`, `msi.*` + `msi.session.*` (`RsscMsiCa.dll`), `proc.*` (`Token.Desktop`), 64-bit `ffi.call` (`LoadLibraryW` / `dlopen`), `com.generateRegFreeManifest`, `net.{isPortFree,findFreePort}`, 14 declarative `ui.*` controls, 12 `showcase.*` methods |
+| **`training`, `a11y`, `localization`, `document`, `launcher`, `help`** | 6 B2B Studio Sandboxes (`RSW702`) | `training.*` (SCORM/xAPI + `ES2022`), `a11y.*` (WCAG 2.2 contrast, Guided Fix, WebVTT), `localization.*` (locked tokens, CPS, RTL, mnemonics), `document.*` (`PDF/UA-1`), `launcher.*`, `help.*` (`OEM_FILTER`/`MODULE_ID`/`VERSION` pre-seeded) |
+| **`audio`** (`6` methods) & **`publishing`** (`4` methods) | 2 MIT Creator Studio Sandboxes (`RSW702`) | **`use audio;`**: `audio.{validateIsrc,parseVtt,auditVttCompliance,formatDuration,dbToLinear,linearToDb}` (ISO 3901 `QTAHP` ISRC & `NOTE SYNC_TYPE: HUMAN_VERIFIED` WebVTT gates); **`use publishing;`**: `publishing.{contrastRatio,estimateReadingMinutes,extractFrontmatter,validateSlug}` |
+| **`storescript`** (`20` methods) & **`crossroads`** (`8` methods) | Consumer Sandboxes (`RSW702`) | **`use storescript;`** (*StoreTrainer*): `backupSave`, `restoreBackup`, `findPatternHex` (`"??"`), clamped `U8`/`I16LE`/`I32LE`/`U32LE`/`F32LE`/`Ascii`, `crc32Range`, `getJson`/`setJson`; **`use crossroads;`** (*Book Reader* & `ES2022`): `visit`, `visited`, `visitCount`, `setFlag`, `getFlag`, `adjustStat`, `offerOption`, `options` |
 
 ---
 
-## 8. Fictitious Persons & Entities Disclaimer
+## 6. Legal, Personal Brand & Fictitious Entities Notice
 
-All sample characters (including *Zoë* and *Fin#*), bands (*The Stardust Engine*), universities (*Commonwealth Polytechnic Institute / CPI*, *Virginia Dominion University / VDU*, *The Forgers*, *The Crucible*), corporations (*OmniCorp*, *Apex Records*, *Prairie Coachworks*, *Sainte-Claire*), and transit agencies (*BRT*, *CVTA*) referenced in RaggieSoft documentation and test fixtures are works of fiction.
+**RaggieSoft**, **RaggieSoft Home**, **RaggieSoft Studio**, **RaggieSoft Media**, **Engine Room Records**, **Ocean View Archives**, and **RaggieSoft Story Crossroads** are unincorporated personal brand names of **Michael P. Ragsdale** (an individual developer, not a registered corporation or LLC). All sample characters (*Zoë*, *Rowan & Iris Hawthorne*), bands (*The Stardust Engine*), universities (*Commonwealth Polytechnic Institute / CPI*, *Virginia Dominion University / VDU*, *The Forgers*, *The Crucible*), corporations (*OmniCorp*, *Apex Records*, *Prairie Coachworks*, *Sainte-Claire*), and transit agencies (*BRT*, *CVTA*) referenced in RaggieSoft documentation and test fixtures are works of fiction.

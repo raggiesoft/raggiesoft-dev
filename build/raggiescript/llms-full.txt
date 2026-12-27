@@ -1,16 +1,16 @@
 # RaggieScript v0.1.0 — Complete Technical Reference (llms-full.txt)
 
-> Complete language, gradual type system, defer/optional-chaining/test runner, 32-namespace Standard Library (incl. Zero-DLL sql.*, StoreScript for StoreTrainer, Story Crossroads, 23-method archive.*, & Reg-Free COM), Declarative Win32 Wizard UI, Two-Way .NET Host SDK, RSWBC2 bytecode, and RSW700-RSW715 reference.
+> Complete cross-platform language (Windows, macOS, Linux, .NET 11, & ES2022), gradual type system (T[], map<K,V>, T? flow narrowing, RSW716 enum exhaustiveness), UFCS/ranges/slicing/destructuring/pipes, 34-namespace Standard Library (incl. Zero-DLL sql.*, Audio Studio audio.*, Publishing Studio publishing.*, StoreScript, Story Crossroads, 23-method archive.*, & Reg-Free COM), Declarative Win32 Wizard UI, RSWBC2 bytecode, and RSW700-RSW716 reference.
 
 ================================================================================
 TOPIC: Welcome & 60-Second Quick Start [welcome] (Getting Started)
 ================================================================================
 
-# Welcome to RaggieScript v1.3 (`.rssc`) {#welcome}
+# Welcome to RaggieScript v0.1.0 (`.rssc`) {#welcome}
 
-**RaggieScript (`v1.3.0`, `.rssc`)** is RaggieSoft's open-source (**MIT License**), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, **StoreScript** trainer DSL, **Story Crossroads** branching narrative engine, and multi-target SDK powering all eight **RaggieSoft Studio** developer tools, consumer desktop apps, and standalone zero-dependency Windows `x64` and `ARM64` micro-applications.
+**RaggieScript (`v0.1.0`, `.rssc`)** is RaggieSoft's open-source (**MIT License**), gradually typed, capability-sandboxed curly-brace scripting language, declarative Win32 Wizard UI engine, **StoreScript** trainer DSL, **Story Crossroads** interactive-novel engine, and multi-target SDK powering all eight **RaggieSoft Studio** tools and consumer apps across **Windows 11 (`x64` & `ARM64`)**, **macOS (`arm64` & `x64`)**, **Linux (`x64` & `arm64`)**, **`.NET 11` (`RaggieScript.Core`)**, and **CSP-safe `ES2022`**.
 
-> [!TIP] Press `Ctrl+K` (or `/`) anywhere on **raggiescript.raggiesoft.dev** to search every namespace, function signature, property, and `RSW700`–`RSW715` diagnostic instantaneously, or browse the [Master A–Z API Index](api-index.html).
+> [!TIP] Press `Ctrl+K` (or `/`) anywhere on **raggiescript.raggiesoft.dev** to search every namespace, function signature, property, and `RSW700`–`RSW716` diagnostic instantaneously, or browse the [Master A–Z API Index](api-index.html).
 
 ## Why RaggieScript Exists {#why-raggiescript}
 
@@ -22,10 +22,10 @@ RaggieScript solves those pain points from first principles:
 2. **Compile-Time Wizard Phase Isolation (`RSW701`) & Commit-Time Deferred UAC**: The compiler statically proves `wizard { ... }` cannot mutate files, Registry keys, or services—allowing `uac: Uac.Deferred` setups to run their entire interactive wizard un-elevated (`asInvoker`) and request UAC elevation only at commit time when the user clicks **Install**.
 3. **Compile-Time Capability Sandboxing (`RSW702`)**: A script declaring `use training;` or `use a11y;` is mathematically prevented at compile time from calling `fs.*`, `reg.*`, `proc.*`, `msi.*`, `ffi.*`, or `net.*`.
 4. **Automatic LIFO Transactional Rollback (`.rsw-rollback.jnl`)**: Every mutating call inside `install { ... }` backs up overwritten files to `.rswbak` and journals previous Registry/service/shortcut states before mutating, rewinding automatically if an error or user cancellation occurs.
-5. **Three Verified Execution Targets from One Grammar**:
-   - **Native Static `/MT` Win32 C++20 Stack VM (`RSWBC2`)** (`x64` & `ARM64`, zero external DLLs)
-   - **Managed `.NET` SDK (`RaggieScript.Core`)** for Accessibility, Localization, Document, and Delivery Studio App Shelves
-   - **CSP-Safe `ES2022` JavaScript Module Transpiler** (`transpile-es2022`) for SCORM 1.2 & 2004 courses in Training Studio
+5. **Three Verified Cross-Platform Execution Targets from One Grammar**:
+   - **Native Cross-Platform C++20 Stack VM (`RSWBC2`)** — Windows 11 `x64` & `ARM64` (static `/MT`, PE `#225` `pack-exe`), macOS `arm64` & `x64`, and Linux `x64` & `arm64` (`RSWSELF2` single-file `pack-exe`, `libsqlite3`, `dlopen` FFI)
+   - **Managed `.NET 11` SDK (`RaggieScript.Core`)** across Windows, macOS, and Linux
+   - **CSP-Safe `ES2022` JavaScript Module Transpiler** (`transpile-es2022`) for Training Studio SCORM, Story Crossroads, Audio Studio, and Publishing Studio
 
 ## 60-Second Quick Start {#quick-start}
 
@@ -135,8 +135,9 @@ TOPIC: CLI (raggiescript.exe), LSP, VS Code & SDKs [cli-and-sdk] (Getting Starte
 | `compile` | `raggiescript.exe compile <in.rssc> <out.rswbc> [-DKEY=VAL]` | `0` = Emitted, `1` = Error | Compiles `.rssc` source into a compact, `SHA-256`-authenticated `RSWBC2` linear stack bytecode binary. |
 | `disasm` | `raggiescript.exe disasm <in.rssc \| in.rswbc \| packed.exe>` | `0` = Printed, `1` = Tampered/Invalid | Disassembles `.rssc` source, `.rswbc` bytecode, or an embedded `#225` resource inside a packed `.exe` into human-readable constant pools and stack opcodes. |
 | `run` | `raggiescript.exe run <in.rssc \| in.rswbc> [--silent] [/l=log.txt] [KEY=VAL] [KEY:VAL]` | Script exit code (`0`, `3010`, `1602`, `1603`, etc.) | Executes the full `wizard` -> `install` (or top-level micro-app) lifecycle with automatic `.rsw-rollback.jnl` protection. |
-| `test` | `raggiescript.exe test [--json] <file.rssc \| directory>` | `0` = All passed, `1` = Failure | Discovers and executes top-level `test "<Name>" { ... }` unit-test blocks across a `.rssc` file or directory tree, reporting per-test millisecond timings in human or CI JSON format! |
-| `fmt` | `raggiescript.exe fmt [--write \| --check] <file.rssc>` | `0` = Formatted/Clean, `1` = Needs formatting | Canonicalizes 4-space indentation, brace spacing, and operator alignment while preserving **100%** of `//` and `/* */` comments (`fmt(fmt(x)) == fmt(x)`). |
+| `test` | `raggiescript test [--json] [--watch] <file.rssc \| directory>` | `0` = All passed, `1` = Failure | Discovers and executes top-level `test "<Name>" { ... }` blocks across a `.rssc` file or directory tree (with optional `--watch` continuous polling), reporting per-test millisecond timings in human or CI JSON format! |
+| `repl` | `raggiescript repl` | `0` on `:quit` / EOF | Launches the interactive RaggieScript REPL supporting persistent lexical state, `:type <expr>` static type inspection, `:disasm <stmt>` live `RSWBC2` opcode inspection, `:reset`, and `:help`! |
+| `fmt` | `raggiescript fmt [--write \| --check] <file.rssc>` | `0` = Formatted/Clean, `1` = Needs formatting | Token-aware formatter canonicalizing 4-space indentation, brace spacing, and binary/arrow/comma operator spacing while preserving **100%** of `//` and `/* */` comments (`fmt(fmt(x)) == fmt(x)`). |
 | `lsp` | `raggiescript.exe lsp` | `0` on `shutdown`/`exit` | Starts the JSON-RPC 2.0 Language Server over `stdin`/`stdout` (`Content-Length` framed) for VS Code and LSP-compatible IDEs. |
 | `transpile-es2022` | `raggiescript.exe transpile-es2022 <in.rssc> <out.mjs>` | `0` = Emitted, `1` = Capability/Type error | Compiles a sandboxed `use training;` script into a pure, zero-`eval()` ES2022 JavaScript module for SCORM 1.2 & 2004 web players. |
 | `pack-exe` | `raggiescript.exe pack-exe <in.rssc> <out.exe> [--support-dir=DIR] [--uac=LEVEL] [--icon=ICO]` | `0` = Packed, `1` = Error | Clones the native `raggiescript.exe` host, embeds `LZMS`-compressed `RSWBC2` bytecode (`#225`) + `RSWPAK1` payloads (`#220`), and stamps PE `VERSIONINFO`, `.ico`, and UAC manifest. |
@@ -362,16 +363,31 @@ if (sys.osVersion() >= minWin11) {
 
 | Precedence | Operators | Description |
 | :--- | :--- | :--- |
-| 1 (Postfix) | `obj.prop`, `obj?.prop`, `arr[i]`, `arr?.[i]`, `fn(a, name: b)` | Member access, **v1.3 null-safe optional chaining (`?.` / `?.[`)**, indexing, & calls |
+| 1 (Postfix & UFCS) | `obj.prop`, `obj?.prop`, `val.method(...)`, `val?.method(...)`, `arr[i]`, `arr[a..b]`, `arr?.[i]` | Member access, UFCS value receiver chaining (`string`, `array`, `map`, `path`, `version`), null-safe `?.` / `?.[`, & range slicing |
 | 2 (Unary) | `!x`, `-x`, `ref varName` | Logical NOT, numeric negation, two-way mutable `ref` binding |
 | 3 (Multiplicative) | `*`, `/` (Path Join or Divide), `%` | When either operand is `path`, `a / b` joins path segments cleanly! |
 | 4 (Additive) | `+`, `-` | Numeric add/subtract, string concatenation, or `array + array` merge |
-| 5 (Relational) | `<`, `<=`, `>`, `>=` | Numeric or 4-part `version` (`SemVer`) comparison |
-| 6 (Equality) | `==`, `!=` | Deep structural value equality |
-| 7 (Logical) | `&&`, `\|\|` | Short-circuit boolean AND / OR |
-| 8 (Coalesce) | `lhs ?? rhs` | Evaluates to `rhs` when `lhs` is `null` or empty `""`; otherwise `lhs` |
-| 9 (Conditional) | `cond ? whenTrue : whenFalse` | Ternary conditional expression |
-| 10 (Assignment) | `=`, `+=`, `-=`, `*=`, `/=` | Mutable `let` / `param` assignment (`const` rejected by `RSW713`) |
+| 5 (Ranges) | `a..b`, `a..=b` | Exclusive (`[a, b)`) and inclusive (`[a, b]`) integer ranges (zero-alloc in `for (i in a..b)`!) |
+| 6 (Relational) | `<`, `<=`, `>`, `>=` | Numeric or 4-part `version` (`SemVer`) comparison |
+| 7 (Equality) | `==`, `!=` | Deep structural value equality |
+| 8 (Logical) | `&&`, `\|\|` | Short-circuit boolean AND / OR |
+| 9 (Coalesce) | `lhs ?? rhs` | Evaluates to `rhs` when `lhs` is `null`; narrows `T? ?? T` to non-nullable `T` |
+| 10 (Pipe) | `val \|> fn(b)` / `val \|> fnRef` | Left-to-right data pipeline passing `val` as argument `0` |
+| 11 (Conditional) | `cond ? whenTrue : whenFalse` | Ternary conditional expression |
+| 12 (Assignment) | `=`, `+=`, `-=`, `*=`, `/=` | Mutable `let` / `param` assignment (`const` rejected by `RSW713`) |
+
+## Destructuring, Spread Literals (`...`), & Property Shorthand {#destructuring-and-spread}
+
+```rssc
+const host = "localhost";
+const baseCfg = { host, port: 8080, tls: true };
+const merged  = { ...baseCfg, port: 9443, ring: "preview" };
+const { host: svcHost, port: svcPort = 443, tag = "auto" } = merged;
+
+const ports = [80, ...(8080..=8082), 9443];
+const [primary, _, third, ...backups] = ports;
+const cleanPort = "  8443  " |> str.trim() |> int();
+```
 
 ## Control-Flow Statements {#control-flow}
 
@@ -438,8 +454,9 @@ RaggieScript v1.0 features a **gradual, type-inferred static type checker (`Bind
 | `string` | UTF-8 string | Interoperates cleanly with `path` and string-backed `enum` variants. |
 | `path` | Normalized filesystem path | Supports `/` path-join operator (`sys.programFiles / "RaggieSoft"` -> `path`). |
 | `version` | 4-part `SemVer` (`Major.Minor.Build.Rev`) | Compared component-wise (`v"10.0.22631" > v"10.0.22000"`). |
-| `array` | Ordered list (`T[]` shorthand accepted) | Indexed via `arr[i]`; supports `len(arr)`, `array.map`, `array.filter`. |
-| `map` | Key-value dictionary | Supports dot-property `m.key` and bracket `m["key"]` access. |
+| `array<T>` / `T[]` | Ordered list (`int[]`, `string[]`) | Propagates element type `T` through indexing, `for (x in arr)`, and `.map(x => ...)` / `.filter(x => ...)` lambdas! |
+| `map<K, V>` | Key-value dictionary (`map<string, int>`) | Supports dot-property `m.key`, bracket `m["key"]` (`V?`), `.keys()`, `.values()`, and `{ ...base }` spread. |
+| `T?` | Nullable value (`string?`, `EndpointConfig?`) | Distinct from non-nullable `T`; unguarded `.` / `()` raises `RSW711` until narrowed via `if (x != null)`, early-exit `if (x == null) { return ...; }`, or `??`. |
 | `ref T` | Mutable variable reference | Required by two-way Wizard UI `bind: ref myParam` slots (`const` blocked by `RSW713`). |
 | `any` | Gradual dynamic escape hatch | Compatible with any target or source type. |
 
@@ -1019,7 +1036,7 @@ TOPIC: archive.*, crypto.*, net.* & log.* [ns-archive-crypto-net-log] (Windows, 
 Every `archive.*` function in both **`raggiescript.exe` (static `/MT` Win32 C++20)** and **`RaggieScript.Core` (`.NET` v1.2)** runs against **100% EULA-clean, zero-dependency engines built straight into Windows 11 (`x64` & `ARM64`)**:
 
 - **`System32\cabinet.dll` (`COMPRESS_ALGORITHM_LZMS`) + `bcrypt.dll` (`SHA-256`)**: Powers RaggieSoft's solid `.rswpak` (`RSWPAK1`) container in-process with 100% binary wire compatibility between C++20 and `.NET`.
-- **`System32\tar.exe` (`bsdtar 3.8.9` / BSD `libarchive` + `zlib` + Public-Domain `liblzma 5.8.3` + `bz2lib` + `libzstd 1.5.7`)**: Powers `.zip` (plus `.nupkg`, `.vsix`, `.epub`, `.msix`), `.7z` (`LZMA` / `LZMA2` solid), `.tar` (`.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.lzma`, `.tar.zst`), `.zst` (Zstandard bundles), `.iso` (`ISO 9660` Collector's Edition optical disc images for Delivery Studio), `.cpio`, and `.xar` *(while `RsWebStub.exe` and `SetupWizard.exe` unpack `.zip` bundles directly in-process via RFC 1951 Deflate for 100% Wine & macOS Whisky compatibility)*.
+- **`System32\tar.exe` (`bsdtar 3.8.9` / BSD `libarchive` + `zlib` + Public-Domain `liblzma 5.8.3` + `bz2lib` + `libzstd 1.5.7`)**: Powers `.zip` (plus `.nupkg`, `.vsix`, `.epub`, `.msix`), `.7z` (`LZMA` / `LZMA2` solid), `.tar` (`.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.lzma`, `.tar.zst`), `.zst` (Zstandard bundles), `.iso` (`ISO 9660` Collector's Edition optical disc images for Delivery Studio), `.cpio`, and `.xar` *(while `RsWebStub.exe` and `SetupWizard.exe` unpack `.zip` bundles directly in-process via RFC 1951 Deflate for 100% Wine compatibility on Linux & macOS)*.
 - **`System32\makecab.exe` (`LZX:21` multi-folder `.ddf`)**: Builds genuine Windows `.cab` cabinets for `.msi` media and driver packages.
 - **`System32\wimgapi.dll` (`WIMCreateFile` / `WIMCaptureImage` / `WIMApplyImage`)**: Captures and applies Windows `.wim` images when elevated (`Uac.Deferred` / `Uac.RequireAdministrator`), automatically enabling `SeBackupPrivilege` and `SeRestorePrivilege`.
 
@@ -1447,7 +1464,7 @@ All modal dialogs auto-bypass cleanly in `/s` silent mode without hanging unatte
 
 
 ================================================================================
-TOPIC: Studio Profiles (training.*, a11y.*, localization.*, document.*, launcher.*, help.*) [studio-sandbox-profiles] (Wizard UI & Studio Sandboxes)
+TOPIC: Studio Profiles (training.*, a11y.*, localization.*, document.*, launcher.*, help.*, audio.*, publishing.*) [studio-sandbox-profiles] (Wizard UI & Studio Sandboxes)
 ================================================================================
 
 # Studio Sandbox Profiles (`training.*`, `a11y.*`, `localization.*`, `document.*`, `launcher.*`, `help.*`) {#studio-sandbox-profiles}
@@ -1494,13 +1511,13 @@ fn gradeAssessment(points: int, maxPoints: int) : string {
 
 ## `a11y.*` — RaggieSoft Accessibility Studio Custom Compliance Rules (`7` Methods) {#a11y-namespace}
 
-Executed inside `AccessibilityStudio.exe` and `a11y-studio-cli` via our managed `.NET` `RaggieScript.Core` SDK (and C++20 VM) to enforce organization-specific WCAG 2.2 AA & Section 508 design-system rules outputting OASIS SARIF 2.1.0 and Monaco Guided Fix diffs:
+Executed inside `AccessibilityStudio.exe` and `a11y-studio-cli` via our managed `.NET` `RaggieScript.Core` SDK (and C++20 VM) to enforce organization-specific WCAG 2.2 AA & Section 508 design-system rules outputting OASIS SARIF 2.1.0 and side-by-side Guided Fix diffs:
 
 | Method | Signature | Return | Description |
 | :--- | :--- | :--- | :--- |
 | `a11y.contrastRatio` | `a11y.contrastRatio(fgHex: string, bgHex: string)` | `float` | Computes exact W3C WCAG 2.2 relative luminance contrast ratio (`1.0` .. `21.0`) between two `#RRGGBB` colors. |
 | `a11y.reportViolation` | `a11y.reportViolation(ruleId: string, targetId: string, message: string, severity?: string, line?: int)` | `null` | Appends a structured SARIF 2.1.0 / VPAT diagnostic finding. |
-| `a11y.suggestFix` | `a11y.suggestFix(ruleId: string, title: string, beforeSnippet: string, afterSnippet: string, explanation?: string)` | `map` | Registers a side-by-side Guided Fix diff preview inside Accessibility Studio's Monaco editor. |
+| `a11y.suggestFix` | `a11y.suggestFix(ruleId: string, title: string, beforeSnippet: string, afterSnippet: string, explanation?: string)` | `map` | Registers a side-by-side Guided Fix diff preview inside Accessibility Studio's refactoring editor. |
 | `a11y.queryHtml` | `a11y.queryHtml(markup: string, tagOrAttrSelector: string)` | `array` | Queries HTML/XAML markup for matching elements (`"img"`, `"[aria-hidden]"`, `"*"`) returning `{ tag, attrs, outer }[]`. |
 | `a11y.parseVttCues` | `a11y.parseVttCues(vttText: string)` | `array` | Parses WebVTT captions into `{ index, startSec, endSec, text, cps, lineCount }[]` maps. |
 | `a11y.hasAccessibleName` | `a11y.hasAccessibleName(elementMarkup: string)` | `bool` | Checks whether an element snippet exposes `aria-label`, `aria-labelledby`, or `alt`. |
@@ -1537,6 +1554,21 @@ Executed inside `AccessibilityStudio.exe` and `a11y-studio-cli` via our managed 
 | `help.includeWhen` | `help.includeWhen(topicSlug: string, condition: bool)` | `bool` | **Help Studio**: Conditionally includes or excludes `topicSlug` in edition-filtered `.rshp` builds. |
 | `help.registerSearchAlias` | `help.registerSearchAlias(keyword: string, targetTopicSlug: string)` | `bool` | **Help Studio**: Adds extra `Ctrl+K` instant-search synonyms pointing to `targetTopicSlug`. |
 | `help.reportBrokenAnchor` | `help.reportBrokenAnchor(sourceTopic: string, targetAnchor: string)` | `null` | **Help Studio**: Emits a build-time broken cross-reference diagnostic. |
+
+## `audio.*` & `publishing.*` — Free MIT Creator Studio Profiles (`10` Methods) {#audio-and-publishing-namespaces}
+
+| Method | Signature | Return | Creator Studio Host & Purpose |
+| :--- | :--- | :--- | :--- |
+| `audio.validateIsrc` | `audio.validateIsrc(isrcCode: string)` | `bool` | **Audio Studio**: Validates ISO 3901 12-character alphanumeric ISRC codes (e.g., `QTAHP2600001`, ignoring hyphens). |
+| `audio.parseVtt` | `audio.parseVtt(vttText: string)` | `array` | **Audio Studio**: Parses timed WebVTT lyric/caption cues into `{ index, startSec, endSec, text, cps, lineCount }[]`. |
+| `audio.auditVttCompliance` | `audio.auditVttCompliance(vttText: string, maxCps?: float)` | `map` | **Audio Studio**: Verifies `NOTE SYNC_TYPE: HUMAN_VERIFIED` header presence and `<= 22` CPS reading-speed compliance. |
+| `audio.formatDuration` | `audio.formatDuration(seconds: float)` | `string` | **Audio Studio**: Formats seconds into deterministic `MM:SS.mmm` or `HH:MM:SS.mmm` timecode strings. |
+| `audio.dbToLinear` | `audio.dbToLinear(db: float)` | `float` | **Audio Studio**: Converts decibels (`dBFS`) to linear amplitude multiplier (`10^(db/20)`). |
+| `audio.linearToDb` | `audio.linearToDb(gain: float)` | `float` | **Audio Studio**: Converts linear amplitude multiplier to decibels (`20 * log10(gain)`, `-144.0` floor). |
+| `publishing.contrastRatio` | `publishing.contrastRatio(fgHex: string, bgHex: string)` | `float` | **Publishing Studio**: Computes W3C WCAG 2.2 AA relative luminance contrast ratio (`>= 4.5:1` body text gate). |
+| `publishing.estimateReadingMinutes` | `publishing.estimateReadingMinutes(markdownText: string, wpm?: int)` | `int` | **Publishing Studio**: Estimates chapter reading time in minutes (`225` WPM default). |
+| `publishing.extractFrontmatter` | `publishing.extractFrontmatter(markdownText: string)` | `map<string, string>` | **Publishing Studio**: Extracts leading `---` YAML frontmatter key-value metadata from Markdown manuscripts. |
+| `publishing.validateSlug` | `publishing.validateSlug(slug: string)` | `bool` | **Publishing Studio**: Validates canonical URL-safe lowercase kebab-case book and chapter slugs. |
 
 
 ================================================================================
@@ -1651,7 +1683,7 @@ fn evaluateKeystoneBridgeScene(hasLanternKey: bool) : array {
 
 
 ================================================================================
-TOPIC: Diagnostics Reference (RSW700 – RSW715) [diagnostics-reference] (Diagnostics & Bytecode ISA)
+TOPIC: Diagnostics Reference (RSW700 – RSW716) [diagnostics-reference] (Diagnostics & Bytecode ISA)
 ================================================================================
 
 # Compiler & Verifier Diagnostics Reference (`RSW700` – `RSW715`) {#diagnostics-reference}
@@ -1672,6 +1704,7 @@ Every diagnostic emitted by `raggiescript.exe check`, `raggiescript.exe lsp`, `i
 | `RSW713` | **Immutability Violation** | Type Binder / VM | Reassigning a `const` binding, passing a `const` variable as `ref`, or mutating a CLI hard-locked `KEY:VALUE` parameter. |
 | `RSW714` | **Unknown `struct` Field or `enum` Variant** | Type Binder | Typo in `MyStruct { badField: 1 }` or `MyEnum.BadVariant` (includes fuzzy field/variant suggestion). |
 | `RSW715` | **Control-Flow Violation** | Type Binder | Non-`void` typed `fn` missing a `return` along a code path, or `break;` / `continue;` outside a loop. |
+| `RSW716` | **Non-Exhaustive Enum `match`** | Type Binder | `match` on a non-nullable `enum` omits one or more variants without an unguarded `_` wildcard arm. |
 
 ---
 
@@ -1761,9 +1794,13 @@ Each instruction is a fixed compact tuple `(op: uint8, a: uint32, b: int32, srcL
 | `PUSH_VER` | `a` (const idx) | `+1` | Pushes 4-part `SemVer` `version`. |
 | `POP` | — | `-1` | Discards top of stack. |
 | `LOAD_VAR` | `a` (name idx) | `+1` | Resolves lexical local -> closure upvalue -> global variable. |
+| `LOAD_LOCAL` / `STORE_LOCAL` | `a` (frame slot), `b` (assign op) | `+1` / `0` | Direct `O(1)` integer-indexed frame-slot access for escape-analyzed `fn` & `lambda` locals! |
 | `DECL_VAR` | `a` (name), `b` (`isConst`) | `-1` | Declares variable in current lexical frame with popped initializer. |
 | `STORE_VAR` | `a` (name), `b` (assign op) | `0` (`-1` + push) | Mutates existing mutable binding (enforcing `RSW713` CLI hard-locks!). |
 | `MAKE_REF` | `a` (name idx) | `+1` | Pushes two-way mutable `RefVar` handle for Wizard `bind:` / `TaskDialog` slots. |
+| `MAKE_RANGE` / `SLICE_RANGE` | `a` (`inclusive`), `b` (`optional`) | `-1` / `-2` | Constructs `start..end` / `start..=end` range or slices `arr[a..b]` / `str[a..b]`. |
+| `ARRAY_PUSH_SPREAD` / `MAP_MERGE_SPREAD` | — | `-1` | Expands `...expr` inside array (`[...a, x]`) and map (`{ ...base, k: v }`) literals. |
+| `CALL_METHOD` | `a` (method idx), `b` (`argc` \| opt bit) | `-(argc)` | Dispatches UFCS receiver methods on `string`, `array`, `map`, `path`, and `version` values! |
 | `MAKE_ARRAY` | `a` (`count`) | `-(count) + 1` | Pops `count` elements into a new `array`. |
 | `MAKE_MAP` | `a` (`pairCount`) | `-(2*pairCount) + 1` | Pops `(key, val)` pairs into a `map`. |
 | `MAKE_STRUCT` | `a` (struct idx), `b` (`pairCount`) | `-(2*pairCount) + 1` | Hydrates `struct` defaults and applies explicit field initializers. |

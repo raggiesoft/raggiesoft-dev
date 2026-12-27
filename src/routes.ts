@@ -76,16 +76,18 @@ function renderHomeBody(): string {
       <div class="lab-grid-2x2">
         <article class="card" style="border: 2px solid var(--primary);">
           <div>
-            <span class="eyebrow">Canonical Language Reference • 17 Chapters • 275+ Indexed Calls, RaggieScript MSI, StoreScript &amp; .NET SDK</span>
+            <span class="eyebrow">Canonical Language Reference • Windows, macOS, Linux, .NET 11 &amp; ES2022 • 35 Namespaces</span>
             <h3><a href="https://raggiescript.raggiesoft.dev">raggiescript.raggiesoft.dev</a> — RaggieScript v0.1.0 (<code>.rssc</code>)</h3>
             <p>
-              Complete three-column <strong>RaggieSoft Reference Portal</strong> documenting all <strong>31 built-in namespaces</strong>,
-              <code>defer</code> LIFO cleanup, <code>?.</code> optional chaining, built-in <code>raggiescript.exe test</code> runner,
-              <strong>RaggieScript MSI</strong> (<code>Engine = raggiescript-msi</code> + <code>RsscMsiCa.dll</code> <code>msi.session.*</code>),
-              23-method zero-DLL <code>archive.*</code> suite (<code>.7z</code>/<code>LZMA2</code>, <code>.zip</code>,
-              <code>.rswpak</code>, <code>.cab</code>, <code>.tar.zst</code>, <code>.iso</code>, <code>.wim</code>), Reg-Free COM
-              <code>com.generateRegFreeManifest</code>, <strong>StoreScript (<code>use storescript;</code> for StoreTrainer)</strong>,
-              <strong>Story Crossroads (<code>use crossroads;</code>)</strong>, and the <strong>two-way <code>.NET</code> Host SDK</strong>!
+              Complete three-column <strong>RaggieSoft Reference Portal</strong> documenting all <strong>35 built-in namespaces</strong>,
+              UFCS receiver chaining, <code>0..n</code>/<code>0..=n</code> ranges &amp; slicing, destructuring/spread/pipes,
+              <code>T[]</code> &amp; <code>T?</code> flow narrowing, <code>RSW716</code> enum exhaustiveness,
+              <code>raggiescript test --watch</code> &amp; interactive <code>repl</code>,
+              <strong>Tier 1 Studio Plugins (<code>use studio.plugin;</code> / <code>plugin.*</code>)</strong>,
+              <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>), 23-method cross-platform <code>archive.*</code>,
+              <strong>Audio Studio (<code>use audio;</code>)</strong>, <strong>Publishing Studio (<code>use publishing;</code>)</strong>,
+              <strong>StoreScript (<code>use storescript;</code>)</strong>, <strong>Story Crossroads (<code>use crossroads;</code>)</strong>,
+              and the <strong>two-way <code>.NET 11</code> Host SDK</strong>!
             </p>
           </div>
           <div class="btn-row">
@@ -150,13 +152,14 @@ function renderHomeBody(): string {
             <h3>RaggieSoft Delivery Studio v0.1.0 (Open Technical Preview 1)</h3>
             <p>
               Folding <strong>Installer Studio</strong>, <strong>Launcher Studio</strong>, and <strong>Showcase Studio</strong> into one
-              unified, Azure Artifact&ndash;signed Windows workstation (<code>DeliveryStudio.exe</code> &amp;
-              <code>rsdeliver.exe</code>, carrying forward our <strong>&ldquo;Install Without Limits&rdquo;</strong>
+              unified, Azure Artifact&ndash;signed Windows workstation (<code>DeliveryStudio.exe</code> 14-View IDE &amp;
+              <code>rsdeliver.exe</code> CLI / <code>--mcp</code> server, carrying forward our <strong>&ldquo;Install Without Limits&rdquo;</strong>
               <code>installwithoutlimits.com</code> installer engine): <strong>Two-Stage <code>.ico</code>-Only Web EXE (<code>RsWebStub.exe</code>) &rarr;
               Full-Screen Immersive <code>SetupWizard.exe</code></strong>, air-gapped <code>OfflineDistribution = embedded</code>
-              prerequisite bundling, 9-language <code>.rslang</code> multilingual setups, native <code>.MSI</code>/<code>.MSM</code>/<code>.MST</code>/<code>.MSP</code>,
+              prerequisite bundling, visual <code>.rslang</code> multilingual catalog generator, turnkey Pillar 01 <code>[HelpModule.*]</code>
+              packaging (<code>RSW092</code>), native <code>.MSI</code>/<code>.MSM</code>/<code>.MST</code>/<code>.MSP</code>,
               Collector DVD Hubs, Kiosks, Static-CDN App Shelves, <strong>RaggieScript MSI</strong> (<code>RsscMsiCa.dll</code>),
-              turnkey bundled white-label <code>RsUpdate.exe</code> (<code>BundleUpdater = true</code>), and free <code>MPL-2.0</code>
+              turnkey bundled white-label <code>RsUpdate.exe</code>, and free <code>MPL-2.0</code> Switchable-Shell
               <strong>RaggieSoft Prism</strong> (<code>msiprism.exe</code>) + <strong>RaggieSoft Capsule</strong> (<code>rswsfx.exe</code>)—powering
               live deployments including <a href="https://valdaura.raggiesoft.com/learn"><em>Lexic&ograve;n Valdaur&agrave;n</em></a> (fictional worldbuilding dictionary from <em>The Keys to Pieralta</em>).
             </p>
@@ -188,13 +191,14 @@ function renderHomeBody(): string {
 
         <article class="card" x-show="filter === 'all' || filter === 'compilers' || filter === 'desktop'">
           <div>
-            <span class="eyebrow">Shipped Multi-Target SDK • Static C++20, .NET &amp; ES2022</span>
-            <h3>RaggieScript v0.1.0 (.rssc) — 31-Namespace VM, StoreScript &amp; Wizard UI</h3>
+            <span class="eyebrow">Cross-Platform Multi-Target SDK • Windows, macOS, Linux, .NET 11 &amp; ES2022</span>
+            <h3>RaggieScript v0.1.0 (.rssc) — 35-Namespace VM, Studio Plugins &amp; Wizard UI</h3>
             <p>
-              Gradually typed curly-brace scripting &amp; declarative UI language (<code>struct</code>, <code>enum</code>,
-              <code>match</code>, <code>=&gt;</code> closures, <code>defer</code>, <code>?.</code>, <code>raggiescript.exe test</code>,
-              <code>RSW701</code>&ndash;<code>RSW715</code> static diagnostics, <code>RSWBC2</code> SHA-256 bytecode, Reg-Free COM,
-              <code>StoreScript</code> save-trainer sandbox, <code>Story Crossroads</code>, <code>.NET</code> <code>RaggieScript.Core</code>, &amp; zero-<code>eval()</code> <code>ES2022</code>).
+              Gradually typed cross-platform curly-brace scripting &amp; declarative UI language (UFCS chaining,
+              <code>0..n</code>/<code>0..=n</code> ranges &amp; slicing, destructuring, <code>|&gt;</code> pipes,
+              <code>T[]</code>/<code>map&lt;K,V&gt;</code>, <code>T?</code> flow narrowing, <code>RSW700</code>&ndash;<code>RSW716</code>
+              enum exhaustiveness, fast-slot <code>RSWBC2</code> SHA-256 bytecode, Tier 1 Studio Plugins (<code>use studio.plugin;</code>),
+              <code>audio.*</code>, <code>publishing.*</code>, <code>StoreScript</code>, <code>Story Crossroads</code>, <code>.NET 11</code> <code>RaggieScript.Core</code>, &amp; zero-<code>eval()</code> <code>ES2022</code>).
             </p>
           </div>
           <div class="btn-row">
@@ -205,14 +209,16 @@ function renderHomeBody(): string {
 
         <article class="card" x-show="filter === 'all' || filter === 'desktop'">
           <div>
-            <span class="eyebrow">8-Product Ecosystem (4 &times; 2 Pillars) • 6 Enterprise B2B + 2 Free MIT Creator IDEs</span>
+            <span class="eyebrow">8-Product Ecosystem (4 &times; 2 Pillars) • Blueprints (.rsbp) &amp; 3-Tier Plugins</span>
             <h3>RaggieSoft Studio Ecosystem (raggiesoftstudio.com)</h3>
             <p>
-              Cohesive eight-product native Windows 11 <code>x64</code> &amp; <code>ARM64</code> ecosystem: <strong>Delivery Studio</strong>
-              (Flagship Unified Setup, Launchpad &amp; Shelf), <strong>Help Studio</strong>,
-              <strong>Accessibility Studio</strong>, <strong>Document Studio</strong> (<code>.rsdoc</code> Tagged <code>PDF/UA-1</code>),
-              <strong>Training Studio</strong> (SCORM/xAPI/cmi5), and <strong>Localization Studio</strong>—paired
-              with <strong>100% Free MIT Creator IDEs</strong> (<strong>Publishing Studio</strong> &amp; <strong>Audio Studio</strong>).
+              Cohesive eight-product native Windows 11 <code>x64</code> &amp; <code>ARM64</code> ecosystem orchestrated via
+              topological <strong>Blueprints (<code>.rsbp</code> / <code>RaggieSoftStudio.exe</code> &amp; <code>rsstudio.exe</code>)</strong>,
+              Option A standalone product launchers, and 7-layer Authenticode &amp; Group Policy&ndash;governed
+              <strong>3-Tier Plugins (<code>plugin.rspl.json</code> &amp; C99 <code>RaggieSoftStudioPluginSdk.h</code>)</strong>:
+              <strong>Delivery Studio</strong>, <strong>Help Studio</strong>, <strong>Accessibility Studio</strong>,
+              <strong>Document Studio</strong> (<code>.rsdoc</code> <code>PDF/UA-1</code>), <strong>Training Studio</strong>,
+              and <strong>Localization Studio</strong>—plus <strong>100% Free MIT Creator IDEs</strong> (<strong>Publishing</strong> &amp; <strong>Audio Studio</strong>).
             </p>
           </div>
           <div class="btn-row">
@@ -708,7 +714,7 @@ function renderAiSkillsBody(): string {
                 <a href="https://raggiesoftstudio.com/llms-full.txt">llms-full.txt</a> &bull;
                 <a href="https://raggiesoftstudio.com/SKILL.md">SKILL.md</a>
               </td>
-              <td>Indexes all 8 RaggieSoft Studio products (<code>/products</code>), shared CLI flags, 16 <code>CC BY 4.0</code> schemas, 3-tier B2B + MIT creator licensing, and VPAT 2.5 links.</td>
+              <td>Indexes all 8 RaggieSoft Studio products (<code>/products</code>), topological <code>.rsbp</code> Blueprints (<code>rsstudio.exe</code>), 3-Tier <code>plugin.rspl.json</code> &amp; Group Policy security, 19 <code>CC BY 4.0</code> schemas (including <code>rsbp.ebnf</code>, <code>plugin.schema.json</code>, &amp; <code>workload.schema.json</code>), 3-tier B2B + MIT creator licensing, and VPAT 2.5 links.</td>
             </tr>
             <tr>
               <th scope="row">Delivery Studio (<code>.rsdp</code> / <code>.rsds</code> / <code>SKILL.md</code>)</th>
@@ -717,7 +723,7 @@ function renderAiSkillsBody(): string {
                 <a href="https://raggiesoftstudio.com/delivery-studio/SKILL.md">SKILL.md</a> &bull;
                 <a href="https://raggiesoftstudio.com/delivery-studio">Product Page</a>
               </td>
-              <td>Author, JSON-lint (<code>rsdeliver --validate --diagnostics=json</code>), and compile <code>x64</code>/<code>ARM64</code> <code>.msi</code>, <code>.msm</code>, <code>.msp</code>, Stage 1 <code>.ico</code>-only <code>*-web-setup.exe</code> + <code>release-manifest.json</code>, Stage 2 Collector DVD Hubs (<code>disc-manifest.json</code>), Kiosks, App Shelves, &amp; Multi-Product <code>.rsds</code> Suites.</td>
+              <td>Author, JSON/SARIF-lint (<code>rsdeliver --validate --format=sarif</code> / <code>--mcp</code>), and compile <code>x64</code>/<code>ARM64</code> <code>.msi</code>, <code>.msm</code>, <code>.msp</code>, Stage 1 <code>.ico</code>-only <code>*-web-setup.exe</code> + <code>release-manifest.json</code>, visual <code>.rslang</code> catalogs, turnkey Pillar 01 <code>[HelpModule.*]</code> manuals, Collector DVD Hubs, Kiosks, App Shelves, &amp; Multi-Product <code>.rsds</code> Suites.</td>
             </tr>
             <tr>
               <th scope="row">Help Studio (<code>.rshp</code> / <code>.rshi</code> + <code>.CHM</code> / <code>.HLP</code> Rescue)</th>
@@ -725,7 +731,7 @@ function renderAiSkillsBody(): string {
                 <a href="https://raggiesoftstudio.com/help-studio/llms-full.txt">llms-full.txt</a> &bull;
                 <a href="https://raggiesoftstudio.com/help-studio/SKILL.md">SKILL.md</a>
               </td>
-              <td>Author modular <code>@include "*.rshi"</code> manuals with <code>RSH070</code> version hygiene &amp; <code>AutoIndexMode</code>, clean-room decompile <code>.chm</code>/<code>.hlp</code>/<code>.cnt</code>, and compile white-labeled C++20 <code>F1</code> viewers (<code>OpenKeywordHelp</code> caret IPC, RTF tables, WIC figures), SDKs, 3-column Reference Portals, &amp; VPAT 2.5.</td>
+              <td>Author modular <code>@include "*.rshi"</code> manuals in the 9-view C++20 IDE (live RTF preview, Markdown strip, lossless CRUD, 4-language SDK previewer), run <code>rshbuild --mcp</code> &amp; <code>RSH070</code> version hygiene, clean-room decompile <code>.chm</code>/<code>.hlp</code>/<code>.cnt</code>, and compile Switchable-Shell <code>RaggieSoftHelp.exe</code> viewers, SDKs, 3-column Reference Portals, &amp; VPAT 2.5.</td>
             </tr>
             <tr>
               <th scope="row">Document Studio (<code>.rsdoc</code> / <code>.rsdf</code> PDF/UA-1)</th>
@@ -749,7 +755,7 @@ function renderAiSkillsBody(): string {
                 <a href="/raggiescript/llms-raggiescript.txt">llms-raggiescript.txt</a> &bull;
                 <a href="https://raggiescript.raggiesoft.dev">raggiescript.raggiesoft.dev</a>
               </td>
-              <td>Author, format (<code>fmt</code>), type-check (<code>RSW701</code>&ndash;<code>RSW715</code>), unit-test (<code>raggiescript.exe test</code>), compile <code>RSWBC2</code>, author <code>StoreScript</code> &amp; <code>Story Crossroads</code>, &amp; transpile <code>ES2022</code>.</td>
+              <td>Author, format (<code>fmt</code>), type-check (<code>RSW700</code>&ndash;<code>RSW716</code>), unit-test (<code>raggiescript test --watch</code> &amp; <code>repl</code>), compile <code>RSWBC2</code> across Windows/macOS/Linux/<code>.NET 11</code>, author <code>Audio</code>/<code>Publishing</code>/<code>StoreScript</code>/<code>Story Crossroads</code>, &amp; transpile <code>ES2022</code>.</td>
             </tr>
             <tr>
               <th scope="row">Fin# (Financial Sharp) Compiler Blueprint</th>
@@ -823,6 +829,20 @@ function renderNotesBody(): string {
           </p>
         </div>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/delivery-studio">Explore Delivery Studio</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="eyebrow">Extensibility &amp; Security • Blueprints (.rsbp), 3-Tier Plugins &amp; ADMX GPO</span>
+          <h3>Multi-Workload Blueprints &amp; 7-Layer Hardened Plugin Governance</h3>
+          <p>
+            How <code>RaggieSoftStudio.exe</code> &amp; <code>rsstudio.exe</code> chain heterogeneous Deliverables in Kahn
+            topological order while defending 3-Tier plugins (<code>use studio.plugin;</code>, JSON-RPC <code>stdio</code>, and
+            pure C99 <code>RsStudioPluginInit_v1</code> DLLs) with anti-TOCTOU <code>WinVerifyTrust</code> locks, UAC <code>HKLM</code>
+            8-hour workday leases, and <code>RaggieSoftStudio.admx</code> Group Policy.
+          </p>
+        </div>
+        <a class="btn btn-outline" href="https://raggiesoftstudio.com/trust#plugin-security-and-gpo">Read Security &amp; GPO Spec</a>
       </article>
 
       <article class="card">
