@@ -214,7 +214,7 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
 
         <article class="card" style="border: 2px solid var(--primary);">
           <div>
-            <span class="eyebrow">Platform 3 • macOS, iPadOS, iOS, visionOS &amp; tvOS (RaggieSoft Engine Room)</span>
+            <span class="eyebrow">Platform 3 • macOS, iPadOS, iOS &amp; tvOS (RaggieSoft Engine Room)</span>
             <h3>Native Apple HIG SwiftUI (<code>RaggieSoftUiShell.swift</code>)</h3>
             <p>
               Respects Apple Human Interface Guidelines by keeping macOS's native top-of-screen system Menu Bar intact via
@@ -435,7 +435,7 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
               <code>9</code> languages)—in <code>1:1:1</code> lockstep across Web/PWA (<code>valdaura.raggiesoft.com/learn/lexicon</code>),
               Windows (<code>BookReader.exe</code>, <code>ListeningRoom.exe</code>, <code>Backstage.exe</code>, &amp; .NET 11
               <code>LexiconValdauran.exe</code>), and Apple multiplatform SwiftUI (<code>macOS</code>, <code>iOS</code>/<code>iPadOS</code>,
-              <code>visionOS</code>, and <code>tvOS</code> for <em>RaggieSoft Engine Room</em>)!
+              and <code>tvOS</code> for <em>RaggieSoft Engine Room</em>)!
             </p>
             <p>
               <strong>Ready for Remaining Portfolio:</strong> Help Studio, Accessibility Studio, Document Studio, Training Studio,
