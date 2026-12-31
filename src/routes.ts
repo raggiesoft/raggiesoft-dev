@@ -239,7 +239,7 @@ function renderHomeBody(): string {
               architected to battle-test <strong>Delivery Studio</strong> two-stage <code>*-web-setup.exe</code> &rarr; immersive
               <code>setup.exe</code> handoff, live <code>msi.dll</code> <code>MsiConfigureFeatureW</code> Install-on-Demand,
               <code>disc-manifest.json</code> DVD-ROM hubs, <strong>Help Studio</strong> player docs, and UDF/Red Book <code>CD-DA</code> mastering)
-              alongside <em>Launcher</em>, <em>Book Reader</em>, <em>The Listening Room</em>, <em>Backstage</em>,
+              alongside <em>Launcher</em>, <em>Book Reader</em>, <em>RaggieSoft Engine Room</em>, <em>Backstage</em>,
               <em>StoreTrainer 2.0</em>, and portable <em>RaggieSoft Cleanup</em>.
             </p>
           </div>
@@ -629,7 +629,7 @@ function renderReposBody(): string {
           <tr>
             <th scope="row">Free Creator IDEs: Publishing Studio &amp; Audio Studio</th>
             <td>Static Win32 C++20 (100% Free MIT)</td>
-            <td>Free MIT-licensed creator workstations &amp; CLIs (<code>rspub.exe</code>, <code>rsaudio.exe</code>) enabling independent authors and musicians to package BYO-Authenticode Add-Ons for <em>Book Reader</em> and <em>The Listening Room</em>.</td>
+            <td>Free MIT-licensed creator workstations &amp; CLIs (<code>rspub.exe</code>, <code>rsaudio.exe</code>) enabling independent authors and musicians to package BYO-Authenticode Add-Ons for <em>Book Reader</em> and <em>RaggieSoft Engine Room</em>.</td>
             <td><a href="/ai-skills">Agent Skills</a> &bull; <a href="https://books.raggiesoft.com">Book Reader</a></td>
           </tr>
           <tr>
@@ -659,7 +659,7 @@ function renderReposBody(): string {
           <tr>
             <th scope="row"><code>raggiesoft/raggiesoft-music</code></th>
             <td>SvelteKit 2 + Svelte 5 Runes &bull; Static <code>/MT</code> Win32 C++20 &bull; macOS SwiftUI</td>
-            <td>The Listening Room in 1:1:1 lockstep: Switchable UI Shell, HTTP <code>206</code> offline album &amp; playlist caching, Full-Screen Listening Stage, gapless Rock-Opera prebuffering, Web Audio sound presets, portable <code>raggiesoft-listening-backup.json</code>, and <code>album-addon.json</code> discovery.</td>
+            <td>RaggieSoft Engine Room in 1:1:1 lockstep: Switchable UI Shell, HTTP <code>206</code> offline album &amp; playlist caching, Full-Screen Listening Stage, gapless Rock-Opera prebuffering, Web Audio sound presets, portable <code>raggiesoft-listening-backup.json</code>, and <code>album-addon.json</code> discovery.</td>
             <td><a href="https://github.com/raggiesoft/raggiesoft-music">GitHub</a> &bull; <a href="https://music.raggiesoft.com">Live App</a></td>
           </tr>
         </tbody>

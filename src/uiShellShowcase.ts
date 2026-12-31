@@ -149,7 +149,7 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico`,
     key: 'listening-room',
     family: 'consumer',
     appSlug: 'demo-listening-room',
-    appName: 'The Listening Room',
+    appName: 'RaggieSoft Engine Room',
     brandIcon: 'audio-waveform',
     workspaceEyebrow: 'Simulated Consumer Music Experience • 1:1:1 Web, Windows C++20 & Mac Lockstep',
     workspaceHeading: 'The Stardust Engine — Hard Reset (1997 Studio Album)',
@@ -161,14 +161,14 @@ Synchronized Lyrics: "Streetlamps flicker through the autumn rain / Vintage poly
     statusRight: 'Offline Albums • Portable Backup • Album Booklet Available',
     views: [
       { id: 'albums.all', title: 'All Albums & Singles', category: 'Music' },
-      { id: 'radio.live', title: 'Listening Room Radio', category: 'Music' },
+      { id: 'radio.live', title: 'Engine Room Radio', category: 'Music' },
       { id: 'playlists.hub', title: 'Story & Custom Playlists', category: 'Music' },
       { id: 'stage.fullscreen', title: 'Full-Screen Listening Stage', category: 'Playback' },
       { id: 'booklet.notes', title: 'Digital Album Booklet & Liner Notes', category: 'Companion' }
     ],
     commands: [
       { id: 'music.catalog', label: 'Browse Albums', shortLabel: 'Albums', menu: 'Music', ribbonTab: 'Music', icon: 'cd-disc', toolbar: true, quickStrip: true, primary: true },
-      { id: 'music.radio', label: 'Listening Room Radio', shortLabel: 'Radio', menu: 'Music', ribbonTab: 'Music', icon: 'audio-waveform', toolbar: true, quickStrip: true },
+      { id: 'music.radio', label: 'Engine Room Radio', shortLabel: 'Radio', menu: 'Music', ribbonTab: 'Music', icon: 'audio-waveform', toolbar: true, quickStrip: true },
       { id: 'music.offline', label: 'Offline Albums & Storage...', shortLabel: 'Offline', menu: 'Music', ribbonTab: 'Music', icon: 'download', toolbar: true, quickStrip: true },
       { id: 'music.saved', label: 'Saved Favorites & Backup...', shortLabel: 'Favorites', menu: 'Music', ribbonTab: 'Music', icon: 'bookmark', toolbar: true },
       { id: 'view.stage', label: 'Full-Screen Listening Stage', shortLabel: 'Stage', menu: 'View', ribbonTab: 'Appearance', icon: 'ui-layout', shortcut: 'F11', toolbar: true, quickStrip: true },
@@ -188,9 +188,9 @@ Synchronized Lyrics: "Streetlamps flicker through the autumn rain / Vintage poly
     workspaceEyebrow: 'Simulated Consumer Story Companion • 1:1:1 Web, Windows C++20 & Apple Lockstep',
     workspaceHeading: 'Commonwealth Polytechnic Institute (CPI) — Campus & Poly Pass Transit Guide',
     workspaceSummary:
-      'Readers explore behind-the-scenes dossiers, Story Arc playlists, Saved Favorites, and one-click companion links to Book Reader and The Listening Room with zero technical jargon.',
+      'Readers explore behind-the-scenes dossiers, Story Arc playlists, Saved Favorites, and one-click companion links to Book Reader and RaggieSoft Engine Room with zero technical jargon.',
     workspaceCodeOrExcerpt: `Archival Dossier: Commonwealth Green & Keystone Bridge (Blacksburg, VA)
-Companion Links: Open RaggieSoft Book Reader • Open The Listening Room • Save Archive for Offline Reading`,
+Companion Links: Open RaggieSoft Book Reader • Open RaggieSoft Engine Room • Save Archive for Offline Reading`,
     statusLeft: '88 Dossiers & Story Arc Playlists • Saved Favorites Ready',
     statusRight: 'Offline Archive • Portable Backup • Companion Switcher Active',
     views: [
@@ -207,7 +207,7 @@ Companion Links: Open RaggieSoft Book Reader • Open The Listening Room • Sav
       { id: 'bs.offline', label: 'Save Archive for Offline Reading', shortLabel: 'Save Offline', menu: 'Library', ribbonTab: 'Archive', icon: 'download', toolbar: true },
       { id: 'bs.appearance', label: 'Appearance & Color Palette...', shortLabel: 'Appearance', menu: 'View', ribbonTab: 'Appearance', icon: 'moon-theme', toolbar: true, quickStrip: true },
       { id: 'comp.books', label: 'Open RaggieSoft Book Reader', shortLabel: 'Book Reader', menu: 'Companion', ribbonTab: 'Companion', icon: 'book-open', toolbar: true, quickStrip: true },
-      { id: 'comp.music', label: 'Open The Listening Room', shortLabel: 'Listening Room', menu: 'Companion', ribbonTab: 'Companion', icon: 'audio-waveform', toolbar: true, quickStrip: true },
+      { id: 'comp.music', label: 'Open RaggieSoft Engine Room', shortLabel: 'Engine Room', menu: 'Companion', ribbonTab: 'Companion', icon: 'audio-waveform', toolbar: true, quickStrip: true },
       { id: 'bs.search', label: 'Find Dossiers & Guides...', shortLabel: 'Search', menu: 'Help', ribbonTab: 'Companion', icon: 'search', shortcut: 'Ctrl+F' }
     ]
   }
@@ -233,7 +233,7 @@ export function renderUiShellBody(): string {
         <a class="btn btn-primary" href="#ui-shell-playground">Try Live Interactive Shell Below &darr;</a>
         <a class="btn btn-outline" href="/ui-shell/llms-ui-shell.txt">Cold-Start Spec (llms-ui-shell.txt)</a>
         <a class="btn btn-outline" href="https://books.raggiesoft.com/library">Live Consumer: Book Reader</a>
-        <a class="btn btn-outline" href="https://music.raggiesoft.com">Live Consumer: The Listening Room</a>
+        <a class="btn btn-outline" href="https://music.raggiesoft.com">Live Consumer: RaggieSoft Engine Room</a>
         <a class="btn btn-outline" href="https://backstage.raggiesoft.com">Live Consumer: Backstage</a>
         <a class="btn btn-outline" href="https://raggiesoftstudio.com/delivery-studio">Studio Flagship: Delivery Studio</a>
       </div>
@@ -260,7 +260,7 @@ export function renderUiShellBody(): string {
               Consumer: Book Reader (Zero Jargon)
             </button>
             <button type="button" class="btn btn-outline" data-shell-preset="listening-room" aria-pressed="false">
-              Consumer: Listening Room (Zero Jargon)
+              Consumer: RaggieSoft Engine Room (Zero Jargon)
             </button>
             <button type="button" class="btn btn-outline" data-shell-preset="backstage" aria-pressed="false">
               Consumer: Backstage (Zero Jargon)
@@ -388,7 +388,7 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
             <h3>Framework-Agnostic Custom Element (<code>&lt;rs-ui-shell&gt;</code>)</h3>
             <p>
               Zero-dependency Vanilla ES2022 + CSS Custom Element (<code>raggiesoft-ui-shell.{js,css}</code>) mounting cleanly inside
-              PHP 8.5 SSR (<em>Book Reader</em>), SvelteKit 2 (<em>The Listening Room</em>), Web Awesome PWA (<em>Backstage</em>),
+              PHP 8.5 SSR (<em>Book Reader</em>), SvelteKit 2 (<em>RaggieSoft Engine Room</em>), Web Awesome PWA (<em>Backstage</em>),
               Fluent UI WC (<em>Launcher</em>), and TypeScript (<em>StoreTrainer</em>). Implements WAI-ARIA <code>menubar</code>,
               <code>toolbar</code>, and <code>tablist</code> roving <code>tabindex</code>, collapses cleanly below <code>768px</code>
               into our single-hamburger mobile drawer, and bridges <code>window.chrome.webview</code> in hybrid Windows apps directly to
@@ -403,7 +403,7 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
 
         <article class="card" style="border: 2px solid var(--primary);">
           <div>
-            <span class="eyebrow">Platform 3 • macOS, iPadOS, iOS, visionOS &amp; tvOS (Listening Room)</span>
+            <span class="eyebrow">Platform 3 • macOS, iPadOS, iOS, visionOS &amp; tvOS (RaggieSoft Engine Room)</span>
             <h3>Native Apple HIG SwiftUI (<code>RaggieSoftUiShell.swift</code>)</h3>
             <p>
               Respects Apple Human Interface Guidelines by keeping macOS's native top-of-screen system Menu Bar intact via
@@ -619,12 +619,12 @@ IconFile       = ..\\..\\..\\assets\\DeliveryStudio.ico</pre>
               <strong>RaggieSoft Prism <code>v0.1.0</code></strong> (native static <code>/MT</code> Win32 C++20 IDEs opening
               <code>SW_SHOWMAXIMIZED</code> by default with <code>&amp;Help</code> rightmost + bespoke multi-DPI Windows 11 icons
               including <code>.rsdp</code>/<code>.rsds</code>/<code>.rssc</code> document icons), plus all four companion creative &amp;
-              language properties—<strong>RaggieSoft Book Reader</strong>, <strong>RaggieSoft The Listening Room</strong>,
+              language properties—<strong>RaggieSoft Book Reader</strong>, <strong>RaggieSoft Engine Room</strong>,
               <strong>RaggieSoft Backstage</strong>, and <strong>Lexicòn Valdauràn</strong> (<code>459</code> headwords &times;
               <code>9</code> languages)—in <code>1:1:1</code> lockstep across Web/PWA (<code>valdaura.raggiesoft.com/learn/lexicon</code>),
               Windows (<code>BookReader.exe</code>, <code>ListeningRoom.exe</code>, <code>Backstage.exe</code>, &amp; .NET 11
               <code>LexiconValdauran.exe</code>), and Apple multiplatform SwiftUI (<code>macOS</code>, <code>iOS</code>/<code>iPadOS</code>,
-              <code>visionOS</code>, and <code>tvOS</code> for <em>The Listening Room</em>)!
+              <code>visionOS</code>, and <code>tvOS</code> for <em>RaggieSoft Engine Room</em>)!
             </p>
             <p>
               <strong>Ready for Remaining Portfolio:</strong> Help Studio, Accessibility Studio, Document Studio, Training Studio,
