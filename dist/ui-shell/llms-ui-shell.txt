@@ -1,7 +1,7 @@
 # RaggieSoft Switchable UI Shell — Portfolio Specification (`Windows` • `Web` • `Mac`) (`llms/llms-studio-adaptive-ui-modes.txt`)
 
 > **MANDATORY COLD-START INSTRUCTION FOR ALL RAGGIESOFT APP & WEB SESSIONS**:
-> Every interactive RaggieSoft application across **both** product families—all **8 RaggieSoft Studio tools** AND all **5 RaggieSoft Consumer apps** (*Book Reader*, *The Listening Room*, *Backstage*, *Launcher*, *StoreTrainer*) across **Windows**, **Web**, and **macOS / Apple**—standardizes on the **RaggieSoft Switchable UI Shell**. Never build raw Win32 text-button top grids or ad-hoc multi-row mobile button bars; wire the shared declarative command table into the platform shell below!
+> Every interactive RaggieSoft application across **both** product families—all **8 RaggieSoft Studio tools** AND all **5 RaggieSoft Consumer apps** (*Book Reader*, *RaggieSoft Engine Room*, *Backstage*, *Launcher*, *StoreTrainer*) across **Windows**, **Web**, and **macOS / Apple**—standardizes on the **RaggieSoft Switchable UI Shell**. Never build raw Win32 text-button top grids or ad-hoc multi-row mobile button bars; wire the shared declarative command table into the platform shell below!
 > *(Note: Editorial, hub, and marketing web properties such as `raggiesoft.com`, `lore.`, `corporate.`, and `michaelpragsdale.com` remain on the slim single-row site header + `.rs-network-bar`.)*
 
 ---
