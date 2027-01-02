@@ -1056,7 +1056,7 @@ export function renderDevPage(routePath: string): { html: string } {
               10
             );
             return Number.isFinite(nyYr) && nyYr > 2026 ? `2026&ndash;${nyYr}` : '2026';
-          })()}</span> Michael P. Ragsdale / RaggieSoft. Open-source web frameworks, compilers, and creator tools are licensed under the <strong>MIT License</strong>; the 6 B2B RaggieSoft Studio products are governed by the <a href="https://raggiesoftstudio.com/licensing">Common Paper Software License Agreement v1.1</a> (with CC BY 4.0 schemas &amp; specs); creative and narrative works are licensed under <strong>CC BY-SA 4.0</strong>.
+          })()}</span> Michael P. Ragsdale / RaggieSoft. Open-source web frameworks, compilers, and creator tools are licensed under the <strong>MIT License</strong>; the 6 B2B RaggieSoft Studio products are governed by the <a href="https://raggiesoftstudio.com/licensing">Common Paper Software License Agreement v1.1</a> (with CC BY 4.0 schemas &amp; specs); literary novels, lyrics, and 128 kbps MP3 Community Editions are licensed under <strong>CC BY-SA 4.0</strong> (with higher-bitrate/lossless Studio Masters &amp; Story Cinema&trade; All Rights Reserved).
         </p>
         <p class="disclaimer-box">${FICTITIOUS_DISCLAIMER}</p>
       </div>

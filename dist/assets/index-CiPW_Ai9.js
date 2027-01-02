@@ -1363,7 +1363,7 @@ fn RecordMonthlyKeytag(books: ref HouseholdLedger&lt;USD&gt;) {
           <a href="https://raggiesoft.com/about/ai-disclaimer">AI &amp; Creative Process | RaggieSoft Governance</a>
         </div>
         <p>
-          Copyright &copy; <span data-rs-copyright-start="2026">${(()=>{const n=Number.parseInt(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric"}).format(new Date),10);return Number.isFinite(n)&&n>2026?`2026&ndash;${n}`:"2026"})()}</span> Michael P. Ragsdale / RaggieSoft. Open-source web frameworks, compilers, and creator tools are licensed under the <strong>MIT License</strong>; the 6 B2B RaggieSoft Studio products are governed by the <a href="https://raggiesoftstudio.com/licensing">Common Paper Software License Agreement v1.1</a> (with CC BY 4.0 schemas &amp; specs); creative and narrative works are licensed under <strong>CC BY-SA 4.0</strong>.
+          Copyright &copy; <span data-rs-copyright-start="2026">${(()=>{const n=Number.parseInt(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric"}).format(new Date),10);return Number.isFinite(n)&&n>2026?`2026&ndash;${n}`:"2026"})()}</span> Michael P. Ragsdale / RaggieSoft. Open-source web frameworks, compilers, and creator tools are licensed under the <strong>MIT License</strong>; the 6 B2B RaggieSoft Studio products are governed by the <a href="https://raggiesoftstudio.com/licensing">Common Paper Software License Agreement v1.1</a> (with CC BY 4.0 schemas &amp; specs); literary novels, lyrics, and 128 kbps MP3 Community Editions are licensed under <strong>CC BY-SA 4.0</strong> (with higher-bitrate/lossless Studio Masters &amp; Story Cinema&trade; All Rights Reserved).
         </p>
         <p class="disclaimer-box">${tn}</p>
       </div>
